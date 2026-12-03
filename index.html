@@ -961,5 +961,97 @@ if(window.db) db.ref('videos').on('value', showVideos);
 },1500);
 });
   </script>
+  <style>
+/* TikTok Style Feed */
+#tiktokFeed{ width:100%; height:calc(100vh - 110px); overflow-y:scroll; scroll-snap-type:y mandatory; scrollbar-width:none; background:#000; }
+#tiktokFeed::-webkit-scrollbar{ display:none; }
+.tikCard{ width:100%; height:calc(100vh - 110px); scroll-snap-align:start; position:relative; background:#000; overflow:hidden; }
+.tikCard video{ width:100%; height:100%; object-fit:cover; }
+.tikInfo{ position:absolute; bottom:20px; left:12px; color:#fff; z-index:5; text-shadow:1px 1px 4px #000; width:70%; }
+.tikRight{ position:absolute; right:10px; bottom:90px; color:#fff; text-align:center; z-index:5; }
+.tikRight div{ margin-top:14px; }
+</style>
+
+<script>
+// TIKTOK FINAL - Auto Play + Swipe + Sound Auto Change
+document.addEventListener("DOMContentLoaded", ()=>{
+setTimeout(()=>{
+if(window.firebase && !window.db){ try{ window.db=firebase.database(); }catch(e){} }
+
+// 1. Check বাটন লুকানো
+let cb=document.getElementById("checkVideoBtn"); if(cb) cb.style.display="none";
+let oldFeed=document.getElementById("realFeed"); if(oldFeed) oldFeed.style.display="none";
+
+// 2. TikTok Feed বানানো
+let feed=document.getElementById("tiktokFeed");
+if(!feed){
+feed=document.createElement("div");
+feed.id="tiktokFeed";
+document.body.insertBefore(feed, document.body.children[1]);
+}
+
+// 3. ১ বার ট্যাপ করলেই সাউন্ড Unlock - ব্রাউজারের নিয়ম
+let soundUnlocked=false;
+document.addEventListener("click", ()=>{
+soundUnlocked=true;
+let v=document.querySelector(".tikCard.active video");
+if(v){ v.muted=false; v.volume=1; v.play(); }
+}, {once:false});
+document.addEventListener("touchstart", ()=>{ soundUnlocked=true; }, {once:true});
+
+// 4. ভিডিও লোড + দেখানো
+async function loadTikTok(){
+if(!window.db) return;
+let snap=await db.ref('videos').once('value');
+let data=snap.val(); if(!data) return;
+let videos=Object.values(data).sort((a,b)=>b.time-a.time);
+feed.innerHTML="";
+videos.forEach(v=>{
+let url=v.videoUrl||v.video||""; if(!url) return;
+let card=document.createElement("div");
+card.className="tikCard";
+card.innerHTML=`
+<video src="${url}" loop playsinline preload="auto" muted></video>
+<div class="tikInfo">
+<div style="font-weight:bold;font-size:16px">@${v.name||"User"}</div>
+<div style="font-size:14px;margin-top:4px">${v.caption||""}</div>
+<div style="font-size:12px;margin-top:6px;color:#ddd">🎵 Original Sound - ${v.name||"User"}</div>
+</div>
+<div class="tikRight">
+<div><div style="font-size:30px">❤️</div><div>${v.likes||0}</div></div>
+<div><div style="font-size:30px">💬</div><div>${v.comments||0}</div></div>
+<div><div style="font-size:30px">↗️</div><div>Share</div></div>
+<div style="font-size:26px;margin-top:18px">🔊</div>
+</div>`;
+feed.appendChild(card);
+});
+// 5. কোন ভিডিওটা স্ক্রিনে আছে দেখা - ওইটাই চলবো, বাকিগুলা বন্ধ
+let obs=new IntersectionObserver((entries)=>{
+entries.forEach(en=>{
+let video=en.target.querySelector("video");
+let card=en.target;
+if(en.isIntersecting && en.intersectionRatio>0.6){
+card.classList.add("active");
+// বাকি সব বন্ধ
+document.querySelectorAll(".tikCard video").forEach(other=>{
+if(other!==video){ other.pause(); other.muted=true; }
+});
+video.muted=!soundUnlocked; // ১ বার ট্যাপের আগে muted, ট্যাপের পর সাউন্ড সহ
+if(soundUnlocked){ video.muted=false; video.volume=1; }
+video.play().catch(()=>{});
+}else{
+card.classList.remove("active");
+video.pause();
+video.muted=true;
+}
+});
+},{threshold:[0.6]});
+document.querySelectorAll(".tikCard").forEach(c=>obs.observe(c));
+}
+loadTikTok();
+if(window.db) db.ref('videos').on('value', loadTikTok);
+},1500);
+});
+</script>
 </body>
 </html>
