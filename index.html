@@ -1159,5 +1159,165 @@ if(window.db) db.ref('videos').on('value', load);
 },1200);
 });
 </script>
+  <style>
+#dreamFeed{ width:100%; height:calc(100vh - 72px) !important; overflow-y:scroll; scroll-snap-type:y mandatory; background:#000; }
+.dreamCard{ height:calc(100vh - 72px) !important; }
+.dBottom{ bottom:18px !important; }
+.dRight{ bottom:30px !important; }
+.dNav div{ cursor:pointer; }
+.likeActive{ transform:scale(1.3); filter:drop-shadow(0 0 8px #EC4899); }
+.heartAnim{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) scale(0); font-size:100px; z-index:30; transition:0.2s; pointer-events:none; }
+.heartAnim.show{ transform:translate(-50%,-50%) scale(1.2); }
+#commentSheet{ position:fixed; bottom:0; left:0; width:100%; height:65vh; background:#111; border-radius:20px 20px 0 0; z-index:999; display:none; flex-direction:column; }
+#commentList{ flex:1; overflow-y:auto; padding:12px; color:#fff; }
+.cRow{ display:flex; gap:10px; margin-bottom:14px; }
+.cAvatar{ width:36px; height:36px; border-radius:50%; background:#7C3AED; display:flex; align-items:center; justify-content:center; }
+</style>
+
+<div id="commentSheet">
+<div style="text-align:center;color:#fff;padding:12px;border-bottom:1px solid #333"><b>Comments</b> <span style="float:right" onclick="document.getElementById('commentSheet').style.display='none'" >✖️</span></div>
+<div id="commentList"></div>
+<div style="display:flex;padding:10px;gap:8px;border-top:1px solid #333">
+<input id="commentInput" placeholder="Add comment..." style="flex:1;padding:12px;border-radius:20px;border:none;background:#222;color:#fff">
+<button id="commentSend" style="background:#FE2C55;color:#fff;border:none;padding:10px 18px;border-radius:20px">Send</button>
+</div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", ()=>{
+setTimeout(()=>{
+if(window.firebase && !window.db){ try{ window.db=firebase.database(); }catch(e){} }
+let soundUnlocked=false;
+document.addEventListener("click", ()=>{ soundUnlocked=true; });
+
+let currentVideoKey=null;
+let currentVideoData=null;
+
+// LIKE / COMMENT / SHARE / FOLLOW / GIFT সব চালু করা
+function makeProfessional(){
+document.querySelectorAll(".dreamCard").forEach(card=>{
+if(card.dataset.done) return; card.dataset.done="1";
+let video=card.querySelector("video");
+let key=card.dataset.key;
+
+// ডাবল ট্যাপে লাইক - TikTok এর মতো
+let lastTap=0;
+video.addEventListener("click", ()=>{
+let now=Date.now();
+if(now-lastTap<300){
+let h=card.querySelector(".heartAnim"); if(h){ h.classList.add("show"); setTimeout(()=>h.classList.remove("show"),600); }
+toggleLike(card, true);
+}
+lastTap=now;
+});
+
+// ডানের বাটনগুলা খুঁজা
+let rightBtns=card.querySelectorAll(".dRight > div");
+ // rightBtns[0]=Avatar, [1]=Like, [2]=Comment, [3]=Share, [4]=Gift
+if(rightBtns[1]){
+rightBtns[1].style.cursor="pointer";
+rightBtns[1].onclick=()=>toggleLike(card, false);
+}
+if(rightBtns[2]){
+rightBtns[2].style.cursor="pointer";
+rightBtns[2].onclick=()=>{
+currentVideoKey=key; currentVideoData=card;
+openComments(key);
+};
+}
+if(rightBtns[3]){
+rightBtns[3].style.cursor="pointer";
+rightBtns[3].onclick=()=>{
+let url=video.src;
+if(navigator.share){ navigator.share({text:"NoorTik Video", url:location.href}); }
+else{ navigator.clipboard.writeText(location.href); alert("Link Copy হইছে ✅"); }
+};
+}
+if(rightBtns[4]){
+rightBtns[4].style.cursor="pointer";
+rightBtns[4].onclick=()=>{ alert("🎁 Gift পাঠাইতে চাও?\n\n১. Rose - 10 Coin\n২. Diamond - 100 Coin\n৩. Crown - 1000 Coin\n\nএখন Gift সিস্টেম লাগাইতে চাইলে কও, বানাই দিমু"); };
+}
+// Follow বাটন
+let followBtn=card.querySelector(".dFollow");
+if(followBtn){
+followBtn.style.cursor="pointer";
+followBtn.onclick=()=>{
+if(followBtn.innerText=="Follow"){ followBtn.innerText="Following"; followBtn.style.background="#FE2C55"; }
+else{ followBtn.innerText="Follow"; followBtn.style.background="transparent"; }
+};
+}
+});
+}
+
+async function toggleLike(card, fromDouble){
+let countEl=card.querySelectorAll(".dRight > div")[1]?.querySelector(".dCount");
+let icon=card.querySelectorAll(".dRight > div")[1]?.querySelector(".dIcon");
+if(!countEl) return;
+let isLiked=card.dataset.liked=="1";
+let count=parseFloat(countEl.innerText)||0;
+if(isLiked){ card.dataset.liked="0"; if(icon) icon.classList.remove("likeActive"); countEl.innerText=(count-1).toFixed(1)+"K"; }
+else{ card.dataset.liked="1"; if(icon) icon.classList.add("likeActive"); countEl.innerText=(count+1).toFixed(1)+"K"; }
+if(window.db && card.dataset.key){
+let ref=db.ref('videos/'+card.dataset.key+'/likes');
+let snap=await ref.once('value'); let l=snap.val()||0;
+await ref.set(isLiked?Math.max(0,l-1):l+1);
+}
+}
+
+function openComments(key){
+let sheet=document.getElementById("commentSheet");
+sheet.style.display="flex";
+let list=document.getElementById("commentList");
+list.innerHTML="<div style='text-align:center;color:#888'>Loading comments...</div>";
+if(!window.db) return;
+db.ref('videos/'+key+'/allComments').on('value', snap=>{
+let d=snap.val(); list.innerHTML="";
+if(!d){ list.innerHTML="<div style='text-align:center;color:#888;margin-top:30px'>No comments yet<br>First comment করো!</div>"; return; }
+Object.values(d).forEach(c=>{
+let row=document.createElement("div"); row.className="cRow";
+row.innerHTML=`<div class="cAvatar">👤</div><div><b>${c.name||"User"}</b> <span style="color:#888;font-size:12px">${c.time?new Date(c.time).toLocaleTimeString(): ""}</span><br>${c.text}</div>`;
+list.appendChild(row);
+});
+list.scrollTop=list.scrollHeight;
+});
+}
+document.getElementById("commentSend").onclick=async()=>{
+let inp=document.getElementById("commentInput");
+let txt=inp.value.trim(); if(!txt || !currentVideoKey) return;
+await db.ref('videos/'+currentVideoKey+'/allComments').push({name:(window.myData&&window.myData.name)?window.myData.name:"User", text:txt, time:Date.now()});
+inp.value="";
+};
+
+// NAV - Profile / Inbox / Home / Discover ঠিক করা
+document.querySelectorAll(".dNav > div").forEach(nav=>{
+nav.onclick=()=>{
+let t=nav.innerText;
+if(t.includes("Profile")){
+let p=document.getElementById("profilePage")||document.getElementById("myProfilePage");
+if(p){ document.getElementById("dreamFeed").style.display="none"; p.style.display="block"; p.scrollIntoView(); }
+else{ alert("Profile Page পাই নাই - তোমার Profile Page এর ID টা কও, আমি লাগাই দিমু"); }
+}
+if(t.includes("Inbox")){
+let ib=document.getElementById("chatPage")||document.getElementById("inboxPage")||document.getElementById("chatList");
+if(ib){ document.getElementById("dreamFeed").style.display="none"; ib.style.display="block"; }
+else{ alert("Inbox Page পাই নাই - তোমার Chat List Page এর ID টা কও"); }
+}
+if(t.includes("Home")){ document.getElementById("dreamFeed").style.display="block"; let p=document.getElementById("profilePage"); if(p) p.style.display="none"; }
+if(t.includes("Discover")){ alert("Discover - Trending ভিডিও আসতাছে, এইটা পরে লাগাই দিমু"); }
+if(nav.classList.contains("dCenter")){ let up=document.getElementById("videoUploadPage"); if(up) up.style.display="block"; }
+};
+});
+
+// Feed এ Heart Animation + Key লাগানো
+setInterval(()=>{
+document.querySelectorAll(".dreamCard").forEach(c=>{
+if(!c.querySelector(".heartAnim")){ let h=document.createElement("div"); h.className="heartAnim"; h.innerText="❤️"; c.appendChild(h); }
+});
+makeProfessional();
+},1000);
+
+},1200);
+});
+</script>
 </body>
 </html>
