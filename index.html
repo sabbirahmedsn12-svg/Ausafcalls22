@@ -566,5 +566,37 @@ setTimeout(()=>{ location.reload(); },800);
 reader.readAsDataURL(selectedVideoFile);
 };
 </script>
+  <script>
+// পুরান "Upload পরে" Alert মেরে ফেলা + আসল Upload Page খোলা
+document.addEventListener("DOMContentLoaded", ()=>{
+setTimeout(()=>{
+
+// 1. যত বাটনে Upload পরে Alert আছে সব খুঁজে বের করে বন্ধ করা
+document.querySelectorAll("button, div, span").forEach(el=>{
+let t=(el.innerText||"").trim();
+if(t==="+" || t.includes("Upload")){
+el.onclick=(e)=>{ e.stopPropagation(); e.preventDefault(); window.openVideoUploadPage(); return false; };
+}
+});
+
+// 2. নিচের + বাটনটা ১০০% ঠিক করা
+let plusBtn=document.querySelector('div[style*="bottom"]');
+let allBtns=document.querySelectorAll("div");
+allBtns.forEach(b=>{
+if(b.innerText.trim()==="+"){
+b.onclick=(e)=>{ e.stopPropagation(); window.openVideoUploadPage(); };
+}
+});
+
+// 3. alert কে ব্লক করা - "Upload পরে" আর দেখাবে না
+let oldAlert=window.alert;
+window.alert=(msg)=>{
+if(String(msg).includes("Upload পরে")){ window.openVideoUploadPage(); return; }
+oldAlert(msg);
+};
+
+},800);
+});
+  </script>
 </body>
 </html>
