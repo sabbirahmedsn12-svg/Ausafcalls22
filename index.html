@@ -598,5 +598,82 @@ oldAlert(msg);
 },800);
 });
   </script>
+  <script>
+// FIX 8 - Back কাজ করবো + Upload হইয়া Home এ যাইবো
+document.addEventListener("DOMContentLoaded", ()=>{
+setTimeout(()=>{
+
+// 1. উপরের X / Back বাটন ১০০% ঠিক করা
+let uploadPage=document.getElementById("videoUploadPage");
+if(uploadPage){
+let closeBtn=uploadPage.querySelector(".closeBtn");
+if(closeBtn){
+closeBtn.onclick=()=>{ uploadPage.style.display="none"; window.goBackHome && window.goBackHome(); };
+}
+// পুরা পেজের উপরের X টাও ধরা
+let allX=uploadPage.querySelectorAll("button");
+allX.forEach(b=>{ if(b.innerText.trim()==="×"){ b.onclick=()=>{ uploadPage.style.display="none"; }; } });
+}
+
+// 2. Upload Video বাটনটা আবার নতুন কইরা লাগানো
+if(uploadPage){
+let upBtns=[...uploadPage.querySelectorAll("div")].filter(d=>d.innerText.includes("Upload Video"));
+upBtns.forEach(btn=>{
+btn.onclick=async()=>{
+let capInput=document.getElementById("videoCaptionInput");
+let cap=capInput?capInput.value:"";
+let fileInput=document.getElementById("realVideoInput");
+let f=fileInput && fileInput.files[0] ? fileInput.files[0] : window.selectedVideoFile;
+
+if(!f){ alert("আগে ভিডিও সিলেক্ট করো! উপরে ছবিতে চাপ দাও"); return; }
+
+btn.innerText="Uploading... 0%";
+btn.style.opacity="0.7";
+
+try{
+let reader=new FileReader();
+reader.onprogress=(e)=>{ if(e.lengthComputable){ let p=Math.floor(e.loaded/e.total*100); btn.innerText="Uploading... "+p+"%"; } };
+reader.onload=async()=>{
+try{
+let base64Data=reader.result;
+let myName=(window.myData&&window.myData.name)?window.myData.name:"User";
+let myPhoto=(window.myData&&window.myData.photo)?window.myData.photo:"";
+let myEmail=(window.currentUser&&window.currentUser.email)?window.currentUser.email:"";
+let postData={email:myEmail,name:myName,photo:myPhoto,video:base64Data,caption:cap,likes:0,comments:0,time:Date.now()};
+
+// Firebase এ পাঠানো
+if(window.db){
+await db.ref('videos').push(postData);
+await db.ref('posts').push(postData);
+} else {
+let old=JSON.parse(localStorage.getItem("myVideos")||"[]");
+old.push(postData); localStorage.setItem("myVideos", JSON.stringify(old));
+}
+
+btn.innerText="Upload হইছে! ✅";
+alert("Upload হইছে! Home এ যাইতাছে ✅");
+
+// Upload Page বন্ধ + Home এ যাওয়া
+uploadPage.style.display="none";
+if(window.goBackHome) window.goBackHome();
+let home=document.getElementById("homePage")||document.getElementById("feedPage")||document.getElementById("home");
+if(home){ document.querySelectorAll(".page").forEach(p=>p.style.display="none"); home.style.display="block"; }
+window.scrollTo(0,0);
+setTimeout(()=>{ location.reload(); },800);
+
+}catch(e){
+btn.innerText="Upload Video";
+alert("ভিডিওটা অনেক বড়! ছোট ভিডিও (10 সেকেন্ডের নিচে) দিয়া চেষ্টা করো। Error: "+e.message);
+}
+};
+reader.readAsDataURL(f);
+}catch(e){ btn.innerText="Upload Video"; alert("Error: "+e.message); }
+};
+});
+}
+
+},1000);
+});
+  </script>
 </body>
 </html>
