@@ -889,5 +889,77 @@ else{ alert("Firebase এখনো পাই নাই। তোমার কো
 },500);
 },2000);
   </script>
+  <script>
+// MEGA FINAL - Upload + Home একসাথে - Firebase পাওয়ার পর
+document.addEventListener("DOMContentLoaded", ()=>{
+setTimeout(()=>{
+// 1. Firebase কে db বানানো
+if(window.firebase && !window.db){
+try{ window.db = firebase.database(); }catch(e){}
+}
+const CLOUD_NAME = "d6nlunwu";
+const UPLOAD_PRESET = "chat_app";
+
+// 2. UPLOAD বাটন
+let uploadPage=document.getElementById("videoUploadPage");
+if(uploadPage){
+let closeBtn=uploadPage.querySelector(".closeBtn");
+if(closeBtn) closeBtn.onclick=()=>{ uploadPage.style.display="none"; };
+let upBtns=[...uploadPage.querySelectorAll("div")].filter(d=>d.innerText.includes("Upload Video"));
+upBtns.forEach(btn=>{
+btn.onclick=async()=>{
+let cap=document.getElementById("videoCaptionInput")?.value||"";
+let f=document.getElementById("realVideoInput")?.files[0] || window.selectedVideoFile;
+if(!f){ alert("আগে ভিডিও সিলেক্ট করো!"); return; }
+if(!window.db){ alert("Firebase পাই নাই, Reload দাও"); return; }
+btn.innerText="Uploading... 0%";
+let formData=new FormData();
+formData.append("file", f);
+formData.append("upload_preset", UPLOAD_PRESET);
+let xhr=new XMLHttpRequest();
+xhr.open("POST", `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/video/upload`);
+xhr.upload.onprogress=(e)=>{ if(e.lengthComputable) btn.innerText="Uploading... "+Math.floor(e.loaded/e.total*100)+"%"; };
+xhr.onload=async()=>{
+let res=JSON.parse(xhr.responseText);
+if(!res.secure_url){ btn.innerText="Upload Video"; alert("Fail: "+(res.error?.message||"Error")); return; }
+let postData={email:(window.currentUser&&window.currentUser.email)?window.currentUser.email:"",name:(window.myData&&window.myData.name)?window.myData.name:"User",photo:(window.myData&&window.myData.photo)?window.myData.photo:"",video:res.secure_url,videoUrl:res.secure_url,caption:cap,likes:0,comments:0,time:Date.now()};
+await db.ref('videos').push(postData);
+await db.ref('posts').push(postData);
+btn.innerText="Upload হইছে! ✅";
+alert("Upload হইছে! এবার Home এ দেখবা ✅");
+uploadPage.style.display="none";
+setTimeout(()=>{ location.reload(); },800);
+};
+xhr.send(formData);
+};
+});
+}
+
+// 3. HOME এ আসল ভিডিও দেখানো
+async function showVideos(){
+if(!window.db) return;
+let snap=await db.ref('videos').once('value');
+let data=snap.val(); if(!data) return;
+let videos=Object.values(data).sort((a,b)=>b.time-a.time);
+let feed=document.getElementById("realFeed");
+if(!feed){ feed=document.createElement("div"); feed.id="realFeed"; feed.style.cssText="width:100%;"; document.body.insertBefore(feed, document.body.children[1]); }
+feed.innerHTML="";
+videos.forEach(v=>{
+let url=v.videoUrl||v.video||""; if(!url) return;
+let card=document.createElement("div");
+card.style.cssText="width:100%;height:75vh;background:#000;position:relative;margin-bottom:5px;";
+card.innerHTML=`<video src="${url}" controls autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover"></video>
+<div style="position:absolute;bottom:80px;left:12px;color:#fff;z-index:5"><b>@${v.name||"User"}</b><br>${v.caption||""}</div>
+<div style="position:absolute;right:12px;bottom:90px;color:#fff;text-align:center;z-index:5"><div style="font-size:28px">❤️</div><div>${v.likes||0}</div></div>`;
+feed.appendChild(card);
+});
+}
+showVideos();
+setTimeout(showVideos, 2000);
+if(window.db) db.ref('videos').on('value', showVideos);
+
+},1500);
+});
+  </script>
 </body>
 </html>
