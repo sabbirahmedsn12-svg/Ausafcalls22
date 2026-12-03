@@ -719,5 +719,85 @@ xhr.send(formData);
 },1000);
 });
   </script>
+  <script>
+// FIX - Demo বন্ধ + আসল Upload করা ভিডিও Home এ দেখানো
+document.addEventListener("DOMContentLoaded", ()=>{
+setTimeout(()=>{
+
+// 1. Demo ভিডিওর ডাটা বন্ধ করা
+window.demoVideos = [];
+window.fakeVideos = [];
+window.sampleVideos = [];
+
+// 2. Demo কার্ডটা খুঁজে ডিলেট করা (400x800 / noortik)
+function removeDemo(){
+document.querySelectorAll("div, img, video").forEach(el=>{
+let t=(el.innerText||"")+" "+(el.src||"")+" "+(el.alt||"");
+if(t.includes("400 x 800") || t.includes("@noortik") || t.includes("NoorTik এ স্বাগতম")){
+let card=el.closest("div");
+if(card && card.parentElement) { /* শুধু ছবিটা লুকানো */ }
+}
+// আসল Demo ছবিটা সরাসরি লুকানো
+if(el.tagName==="IMG" && (el.src.includes("400x800") || el.src.includes("placeholder"))){
+el.style.display="none";
+let p=el.parentElement; if(p) p.style.display="none";
+}
+});
+}
+setInterval(removeDemo, 1000);
+removeDemo();
+
+// 3. আসল ভিডিও Home Feed এ দেখানো
+async function loadRealVideos(){
+if(!window.db) return;
+try{
+let snap=await db.ref('videos').once('value');
+let data=snap.val();
+if(!data) return;
+let videos=Object.values(data).sort((a,b)=>b.time-a.time);
+console.log("আসল ভিডিও পাইছি:", videos.length);
+
+// Feed এর জায়গা খোঁজা - যেখানে Demo ছিল
+let feed=document.getElementById("feed") || document.getElementById("homePage") || document.getElementById("videoFeed") || document.body;
+let container=document.getElementById("realFeed");
+if(!container){
+container=document.createElement("div");
+container.id="realFeed";
+container.style.cssText="width:100%;";
+// Feed এর একদম উপরে বসানো
+let homeFeed=document.querySelector("#homePage, #feed");
+if(homeFeed) homeFeed.prepend(container);
+else feed.prepend(container);
+}
+container.innerHTML="";
+
+videos.forEach(v=>{
+let url=v.videoUrl||v.video||"";
+if(!url || url.startsWith("data:")) return; // পুরান Base64 ভিডিও বাদ, খালি Cloudinary লিংক
+let card=document.createElement("div");
+card.style.cssText="width:100%;height:80vh;background:#000;position:relative;margin-bottom:10px;";
+card.innerHTML=`
+<video src="${url}" controls autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover"></video>
+<div style="position:absolute;bottom:70px;left:12px;color:#fff;z-index:5">
+<div style="font-weight:bold">@${v.name||"User"}</div>
+<div>${v.caption||""}</div>
+</div>
+<div style="position:absolute;right:12px;bottom:80px;color:#fff;text-align:center;z-index:5">
+<div style="font-size:28px">❤️</div><div>${v.likes||0}</div>
+<div style="font-size:28px;margin-top:12px">💬</div><div>${v.comments||0}</div>
+</div>`;
+container.appendChild(card);
+});
+}catch(e){ console.log("Feed Error:", e); }
+}
+loadRealVideos();
+setTimeout(loadRealVideos, 2000);
+
+// 4. Firebase এ নতুন ভিডিও আসলেই Home আপডেট
+if(window.db){ db.ref('videos').on('value', ()=>{ loadRealVideos(); }); }
+
+},1200);
+});
+  </script>
 </body>
 </html>
