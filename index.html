@@ -28,7 +28,6 @@ button{cursor:pointer;font-family:inherit}
 .page{display:none;min-height:100vh}
 .page.active{display:block}
 </style>
-
 <style>
 :root{--gold:#f5c842;--gold2:#ffe58a;--bg:#08090d;--panel:#12141b;--line:rgba(255,255,255,.09);--muted:#9da3b2}
 body{background:radial-gradient(ellipse at 50% -15%,rgba(245,200,66,.12),transparent 42%),var(--bg);color:#f7f7fa;letter-spacing:.1px}
@@ -54,71 +53,38 @@ body{background:radial-gradient(ellipse at 50% -15%,rgba(245,200,66,.12),transpa
 input,textarea,button{font:inherit}button{transition:transform .16s ease,filter .16s ease}button:active{transform:scale(.98)}
 @media(min-width:700px){.page{max-width:560px;margin:0 auto}.videoCard{margin:16px 0 22px}.videoMedia{height:min(68vh,620px)}#bottomNav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,560px);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}}
 </style>
-
 </head>
 <body>
-<div id="splash">
-  <div class="logo">Noor<span>Tik</span></div>
-  <div class="loadBar"><div id="loadFill"></div></div>
-</div>
-<div id="entry">
-  <div class="logo">Noor<span>Tik</span></div>
-  <div class="entryBox">
-    <button class="btnWhite" onclick="showGmailV2()">Google অ্যাকাউন্ট দিয়ে লগইন</button>
-    <p style="color:#999;text-align:center;font-size:12px;margin-top:14px">অ্যাকাউন্ট ছাড়া NoorTik ব্যবহার করা যাবে না</p>
-  </div>
-</div>
+<div id="splash"><div class="logo">Noor<span>Tik</span></div><div class="loadBar"><div id="loadFill"></div></div></div>
+<div id="entry"><div class="logo">Noor<span>Tik</span></div><div class="entryBox"><button class="btnWhite" onclick="showGmailV2()">Google অ্যাকাউন্ট দিয়ে লগইন</button><p style="color:#999;text-align:center;font-size:12px;margin-top:14px">অ্যাকাউন্ট ছাড়া NoorTik ব্যবহার করা যাবে না</p></div></div>
 <div id="p4" class="page"></div>
 <div id="p6" class="page"></div>
 <div id="bottomNav">
-  <button class="navItem active" onclick="goV2('p4',this)"><span class="ic">🏠</span>Home</button>
-  <button class="navItem" onclick="goV2('search',this)"><span class="ic">🔍</span>Search</button>
-  <div class="navCenter"><button onclick="goV2('upload',this)">＋</button></div>
-  <button class="navItem" onclick="goV2('inbox',this)"><span class="ic">💬</span>Inbox</button>
-  <button class="navItem" onclick="goV2('p6',this)"><span class="ic">👤</span>Profile</button>
+<button class="navItem active" onclick="goV2('p4',this)"><span class="ic">🏠</span>Home</button>
+<button class="navItem" onclick="goV2('search',this)"><span class="ic">🔍</span>Search</button>
+<div class="navCenter"><button onclick="goV2('upload',this)">＋</button></div>
+<button class="navItem" onclick="goV2('inbox',this)"><span class="ic">💬</span>Inbox</button>
+<button class="navItem" onclick="goV2('p6',this)"><span class="ic">👤</span>Profile</button>
 </div>
-<!-- লোডিং আটকে গেলে নিরাপদ fallback: Firebase CDN না এলেও লগইন স্ক্রিন দেখাবে -->
-<script>
-(function(){
-  window.__noorTikFallbackTimer = setTimeout(function(){
-    var splash=document.getElementById('splash');
-    var entry=document.getElementById('entry');
-    if(splash) splash.style.display='none';
-    if(entry) entry.style.display='flex';
-    if(typeof window.showGmailV2 !== 'function'){
-      window.showGmailV2=function(){
-        var box=document.getElementById('gmailBox');
-        if(box) box.style.display='flex';
-        else alert('লগইন সিস্টেম লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে পেজটি আবার খুলুন।');
-      };
-    }
-  },4000);
-})();
-</script>
-<!-- ===== পর্ব ২: Gmail Login - FIXED ===== -->
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
-
 <style>
 #gmailBox{display:none;position:fixed;inset:0;background:#0A0A0F;z-index:9998;flex-direction:column;align-items:center;justify-content:center;padding:24px}
 .gmailCard{width:100%;max-width:340px;margin-top:30px}
 .gmailPic{width:80px;height:80px;border-radius:50%;object-fit:cover}
 </style>
-
 <div id="gmailBox">
-  <div class="logo">Noor<span>Tik</span></div>
-  <div class="gmailCard">
-    <div style="text-align:center"><img id="gmailPic" class="gmailPic" src="https://ui-avatars.com/api/?name=G&background=FFD700&color=000&size=200"></div>
-    <button class="btnWhite" style="margin-top:24px" onclick="loginWithGmail()">Continue with Gmail</button>
-    <button class="btnDark" onclick="closeGmailBox()">Back</button>
-    <p style="text-align:center;color:#888;font-size:12px;margin-top:12px">Google অ্যাকাউন্ট নির্বাচন করে লগইন করুন</p>
-  </div>
+<div class="logo">Noor<span>Tik</span></div>
+<div class="gmailCard">
+<div style="text-align:center"><img id="gmailPic" class="gmailPic" src="https://ui-avatars.com/api/?name=G&background=FFD700&color=000&size=200"></div>
+<button class="btnWhite" style="margin-top:24px" onclick="loginWithGmail()">Continue with Gmail</button>
+<button class="btnDark" onclick="closeGmailBox()">Back</button>
+<p style="text-align:center;color:#888;font-size:12px;margin-top:12px">Google অ্যাকাউন্ট নির্বাচন করে লগইন করুন</p>
 </div>
-
+</div>
 <script>
-// ===== Firebase - আসল Config =====
 var firebaseConfig = {
   apiKey: "AIzaSyAqjh0wVy12bg8ZqOExgd23nKz1bMsLpo8",
   authDomain: "noortik-fb633.firebaseapp.com",
@@ -129,52 +95,32 @@ var firebaseConfig = {
   appId: "1:634756583073:web:390cb8b669409c55302ae0",
   measurementId: "G-C9XJEXPQ3P"
 };
-var db = null;
-var auth = null;
-var storage = null;
-var redirectCheckDone = false;
-var authStateReady = false;
-var authStartupError = null;
-if (typeof firebase !== "undefined" && firebase.apps) {
+var db=null, auth=null, storage=null;
+var redirectCheckDone=false, authStateReady=false;
+if(typeof firebase!=="undefined" && firebase.apps){
   if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-  db = firebase.database();
-  auth = firebase.auth();
-  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(e){ console.warn("Auth persistence সেট করা যায়নি:",e); });
-  try {
-    storage = firebase.storage();
-  } catch (storageError) {
-    console.error("Firebase Storage initialize হয়নি:", storageError);
-    storage = null;
-  }
-} else {
-  console.error("Firebase SDK লোড হয়নি। CDN/ইন্টারনেট সংযোগ পরীক্ষা করুন।");
+  db=firebase.database(); auth=firebase.auth();
+  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(e){});
+  try{ storage=firebase.storage(); }catch(e){ storage=null; }
 }
-
 let myUid=null, myName="", myPhone="", myPic="", myId="";
-
-// Firebase Auth is the source of truth (not localStorage flags).
-let splashDone = false;
+// FIX: Splash আর আটকাবে না - 1.2s পর যাবেই
+let splashDone=false;
 function finishSplash(){
-  if(splashDone) return;
-  splashDone = true;
+  if(splashDone) return; splashDone=true;
   document.getElementById("loadFill").style.width="100%";
   setTimeout(()=>{
     document.getElementById("splash").style.display="none";
-    if(auth.currentUser){
-      // Auth observer below restores the verified Firebase session.
-      return;
-    }
-    if(!authStateReady || !redirectCheckDone) return;
+    if(auth && auth.currentUser) return;
     document.getElementById("entry").style.display="flex";
-  },250);
+  },300);
 }
-setTimeout(finishSplash, 900);
-
-if (auth) auth.onAuthStateChanged(async (user)=>{
-  authStateReady = true;
+setTimeout(()=>{ document.getElementById("loadFill").style.width="70%"; },200);
+setTimeout(finishSplash,1200);
+setTimeout(finishSplash,3500);
+if(auth) auth.onAuthStateChanged(async (user)=>{
+  authStateReady=true;
   if(!user){
-    // Firebase-এর প্রাথমিক auth state ও Google redirect result—দুটিই যাচাই না হওয়া পর্যন্ত
-    // লগইন পেজ দেখাব না; এতে পুরোনো সেশনকে ভুল করে লগআউট মনে হবে না।
     if(!redirectCheckDone) return;
     if(splashDone){
       document.getElementById("entry").style.display="flex";
@@ -183,102 +129,68 @@ if (auth) auth.onAuthStateChanged(async (user)=>{
     }
     return;
   }
-  myUid = user.uid; // Firebase's stable, authenticated UID
-  myName = user.displayName || (user.email ? user.email.split("@")[0] : "User");
-  myPhone = user.email || "";
-  myPic = user.photoURL || "https://ui-avatars.com/api/?name="+encodeURIComponent(myName)+"&background=FFD700&color=000&size=200";
+  myUid=user.uid;
+  myName=user.displayName || (user.email?user.email.split("@")[0]:"User");
+  myPhone=user.email||"";
+  myPic=user.photoURL || "https://ui-avatars.com/api/?name="+encodeURIComponent(myName)+"&background=FFD700&color=000&size=200";
   try{
-    const userRef = db.ref("users/"+myUid);
-    const snap = await userRef.once("value");
-    const old = snap.val() || {};
-    myName = old.name || myName;
-    myPic = old.pic || myPic;
-    myId = old.callId || localStorage.getItem("noortik_v2_callid") || ("NT-"+Math.floor(10000000+Math.random()*90000000));
-    await userRef.update({uid:myUid, name:myName, email:myPhone, pic:myPic, callId:myId, online:true, lastSeen:Date.now()});
-    userRef.onDisconnect().update({online:false, lastSeen:Date.now()});
-    localStorage.setItem("noortik_v2_callid", myId);
-  }catch(err){
-    console.error("NoorTik profile sync failed:",err);
-    myId = localStorage.getItem("noortik_v2_callid") || "NT-"+Math.floor(10000000+Math.random()*90000000);
-  }
+    const userRef=db.ref("users/"+myUid);
+    const snap=await userRef.once("value");
+    const old=snap.val()||{};
+    myName=old.name||myName; myPic=old.pic||myPic;
+    myId=old.callId||localStorage.getItem("noortik_v2_callid")||("NT-"+Math.floor(10000000+Math.random()*90000000));
+    await userRef.update({uid:myUid,name:myName,email:myPhone,pic:myPic,callId:myId,online:true,lastSeen:Date.now()});
+    userRef.onDisconnect().update({online:false,lastSeen:Date.now()});
+    localStorage.setItem("noortik_v2_callid",myId);
+  }catch(err){ myId=localStorage.getItem("noortik_v2_callid")||"NT-"+Math.floor(10000000+Math.random()*90000000); }
   document.getElementById("entry").style.display="none";
   document.getElementById("gmailBox").style.display="none";
   document.getElementById("bottomNav").classList.add("show");
   finishSplash();
-  // এই অ্যাকাউন্টের Follow তালিকা Firebase থেকে পড়ি
-  try{
-    const fSnap=await db.ref("follows/"+myUid).once("value");
-    followedSet = new Set(Object.keys(fSnap.val()||{}));
-  }catch(e){ console.warn("Follow list load failed",e); }
-  enterFreeV2();
-  initPeer(); listenIncoming();
+  try{ const fSnap=await db.ref("follows/"+myUid).once("value"); followedSet=new Set(Object.keys(fSnap.val()||{})); }catch(e){}
+  enterFreeV2(); initPeer(); listenIncoming();
 });
-
 function enterFreeV2(){
-  if(!auth.currentUser){
-    document.getElementById("entry").style.display="flex";
-    document.getElementById("bottomNav").classList.remove("show");
-    return;
-  }
+  if(!auth.currentUser){ document.getElementById("entry").style.display="flex"; document.getElementById("bottomNav").classList.remove("show"); return; }
   document.getElementById("entry").style.display="none";
   document.getElementById("gmailBox").style.display="none";
   document.getElementById("bottomNav").classList.add("show");
   goV2("p4");
 }
-
-function showGmailV2(){
-  document.getElementById("entry").style.display="none";
-  document.getElementById("gmailBox").style.display="flex";
-}
-function closeGmailBox(){
-  document.getElementById("gmailBox").style.display="none";
-  document.getElementById("entry").style.display="flex";
-}
-
-// আগের Google redirect-এর ফল যাচাই করি; সফল হলে Auth observer অ্যাপ খুলবে
+function showGmailV2(){ document.getElementById("entry").style.display="none"; document.getElementById("gmailBox").style.display="flex"; }
+function closeGmailBox(){ document.getElementById("gmailBox").style.display="none"; document.getElementById("entry").style.display="flex"; }
 if(auth){
   auth.getRedirectResult().then(function(result){
-    if(result && result.user) console.log("Google redirect login সফল:",result.user.email);
+    if(result && result.user) console.log("Google redirect login সফল");
   }).catch(function(err){
-    console.error("Google redirect result error:",err);
-    alert("আগের Gmail দিয়ে লগইন সম্পন্ন হয়নি।\nকারণ: "+(err.code||"")+" "+(err.message||""));
+    console.error(err);
+    if(err.code!=="auth/operation-not-allowed") alert("আগের Gmail লগইন সম্পন্ন হয়নি: "+(err.message||""));
   }).finally(function(){
     redirectCheckDone=true;
     if(authStateReady && !auth.currentUser && splashDone){
       document.getElementById("entry").style.display="flex";
-      document.getElementById("gmailBox").style.display="none";
-      document.getElementById("bottomNav").classList.remove("show");
     }
   });
 }
-
 function loginWithGmail(){
-  if (!auth || typeof firebase === "undefined") {
-    alert("Google লগইন লোড হয়নি। ইন্টারনেট চালু আছে কি না দেখুন, তারপর পেজটি রিফ্রেশ করুন。");
-    return;
-  }
+  if(!auth || typeof firebase==="undefined"){ alert("Google লগইন লোড হয়নি। ইন্টারনেট দেখে Refresh দাও।"); return; }
   const btn=document.querySelector('#gmailBox .btnWhite');
   if(btn){btn.disabled=true;btn.textContent="Connecting to Google…";}
   const provider=new firebase.auth.GoogleAuthProvider();
   provider.addScope("email"); provider.addScope("profile");
   provider.setCustomParameters({prompt:"select_account"});
-  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(function(){
-    return auth.signInWithPopup(provider);
-  }).catch(function(err){
+  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(function(){ return auth.signInWithPopup(provider); })
+  .catch(function(err){
     if(err.code==="auth/popup-blocked") return auth.signInWithRedirect(provider);
     throw err;
   }).catch(function(err){
-    console.error("Google sign-in error:",err);
-    var message=err.message||"অজানা সমস্যা";
-    if(err.code==="auth/unauthorized-domain") message+="\nFirebase Console > Authentication > Settings > Authorized domains-এ GitHub Pages domain যোগ করুন।";
-    if(err.code==="auth/operation-not-allowed") message+="\nFirebase Console > Authentication > Sign-in method-এ Google চালু করুন।";
-    alert("আগের Gmail দিয়ে লগইন করা যায়নি।\n"+(err.code||"")+"\n"+message);
-  }).finally(function(){
-    if(btn){btn.disabled=false;btn.textContent="Continue with Gmail";}
-  });
+    console.error(err);
+    var msg=err.message||"অজানা সমস্যা";
+    if(err.code==="auth/operation-not-allowed") msg="Firebase Console > Authentication > Sign-in method > Google > Enable করো নাই। এইটা অন না করলে লগইন হবে না।";
+    if(err.code==="auth/unauthorized-domain") msg+="\nFirebase > Authentication > Settings > Authorized domains-এ তোমার GitHub Pages domain যোগ করো।";
+    alert("Gmail দিয়ে লগইন করা যায়নি।\n"+(err.code||"")+"\n"+msg);
+  }).finally(function(){ if(btn){btn.disabled=false;btn.textContent="Continue with Gmail";} });
 }
-
-// একটাই goV2 থাকবো - পরে পর্ব ৭ এ পুরা হইবো
 function goV2(page,btn){
   document.querySelectorAll(".navItem").forEach(b=>b.classList.remove("active"));
   if(btn) btn.classList.add("active");
@@ -286,763 +198,578 @@ function goV2(page,btn){
   let el=document.getElementById(page); if(el) el.classList.add("active");
 }
 </script>
-<!-- ===== পর্ব ৩: Home - FIXED ===== -->
+<!-- ===== পর্ব ১ শেষ ===== -->
+  <!-- ===== পর্ব ২ শুরু - Home + Profile ===== -->
 <style>
-#topTabs{position:sticky;top:0;z-index:100;background:#0A0A0F;display:flex;justify-content:center;gap:24px;padding:12px 0 8px;border-bottom:1px solid #1A1A22}
-.tabBtn{background:none;border:none;color:#888;font-size:15px;font-weight:700;padding:4px 2px}
-.tabBtn.active{color:#fff;border-bottom:2px solid #FFD700}
-.feed{padding:0 0 20px}
-.videoCard{position:relative;margin:12px 12px 20px;background:#14141C;border-radius:18px;overflow:hidden;border:1px solid #222}
-.videoMedia{width:100%;height:480px;object-fit:cover;background:#000;display:block}
-.videoBottom{padding:12px}
-.uRow{display:flex;align-items:center;gap:10px}
-.uPic{width:38px;height:38px;border-radius:50%;object-fit:cover}
-.uName{font-weight:800;font-size:14px}
-.uTime{color:#888;font-size:11px}
+#topTabs{position:sticky;top:0;background:#0A0A0F;z-index:100;display:flex;justify-content:center;gap:20px;border-bottom:1px solid #222}
+.tabBtn{background:none;border:none;color:#888;font-size:14px;padding:14px 6px;border-bottom:2px solid transparent}
+.tabBtn.active{color:#FFD700;border-bottom-color:#FFD700}
+.feed{max-width:480px;margin:0 auto;padding:10px 10px 90px}
+.videoCard{background:#14141C;border-radius:18px;overflow:hidden;margin-bottom:18px;border:1px solid #1F1F2A}
+.videoMedia{position:relative;background:#000;aspect-ratio:9/12;overflow:hidden}
+.videoMedia video{width:100%;height:100%;object-fit:cover}
+.videoMedia img{width:100%;height:100%;object-fit:cover}
+.uRow{display:flex;align-items:center;gap:10px;padding:12px}
+.uRow img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid #333}
+.uName{font-weight:700;font-size:14px}
+.uHandle{color:#888;font-size:12px}
 .followBtn{margin-left:auto;background:#FFD700;color:#000;border:none;padding:7px 14px;border-radius:20px;font-weight:800;font-size:12px}
-.followBtn.done{background:#222;color:#fff}
-.vText{font-size:14px;margin:8px 0 10px;line-height:1.5;color:#ddd}
-.actionRow{display:flex;gap:6px;border-top:1px solid #222;padding-top:10px}
-.actBtn{flex:1;background:#1A1A22;border:none;color:#fff;padding:10px 4px;border-radius:12px;font-size:13px;font-weight:700}
-.actBtn.liked{background:#FFD700;color:#000}
-#commentSheet{display:none;position:fixed;inset:auto 0 0 0;background:#14141C;border-radius:20px 20px 0 0;z-index:9999;padding:16px;max-height:60vh;overflow:auto}
-.cRow{display:flex;gap:10px;margin:12px 0}
-.cPic{width:32px;height:32px;border-radius:50%}
-</style>
-
-<script>
-let feedVideos = []; // Firebase-এর সবার পোস্ট
-let likedSet = new Set(JSON.parse(localStorage.getItem("noortik_v2_liked")||"[]"));
-let followedSet = new Set();
-let currentTab = "foryou";
-let currentCommentId = null;
-
-function isRealPost(v){
-  if(!v || typeof v!=="object") return false;
-  const uid=String(v.uid||"").trim();
-  const user=String(v.user||"").trim();
-  const media=String(v.mediaUrl||v.img||"").trim();
-  const caption=String(v.text==null?"":v.text).trim();
-  // পুরোনো/ডেমো রেকর্ডে undefined, uid বা আসল মিডিয়া URL থাকে না—সেগুলো Feed-এ দেখাবো না।
-  if(!uid || !user || user.toLowerCase()==="undefined" || user.toLowerCase()==="null") return false;
-  if(caption.toLowerCase()==="undefined" || caption.toLowerCase()==="null") return false;
-  if(!/^https?:\/\//i.test(media) || /^(undefined|null)$/i.test(media)) return false;
-  const type=String(v.type||"").toLowerCase();
-  if(type && type!=="image" && type!=="video") return false;
-  return true;
-}
-function safeFeedText(value){return String(value==null?"":value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[ch]));}
-function startFeedListener(){
-  if(!db||feedListener) return;
-  feedListener=db.ref("posts").orderByChild("time");
-  feedListener.on("value",snap=>{
-    feedVideos=[];
-    snap.forEach(ch=>{
-      const raw=ch.val();
-      if(isRealPost(raw)) feedVideos.unshift({...raw,id:raw.id||ch.key,mediaUrl:raw.mediaUrl||raw.img,comments:Array.isArray(raw.comments)?raw.comments:[]});
-    });
-    renderHome();
-  },err=>{console.warn("Feed load error:",err);});
-}
-function renderHome(){
-  startFeedListener();
-  let p4 = document.getElementById("p4");
-  p4.innerHTML = `
-  <div id="topTabs">
-    <button class="tabBtn ${currentTab==="foryou"?"active":""}" onclick="switchTab('foryou')">For You</button>
-    <button class="tabBtn ${currentTab==="following"?"active":""}" onclick="switchTab('following')">Following</button>
-  </div>
-  <div class="feed" id="feedList"></div>
-  <div id="commentSheet"></div>
-  `;
-  let list = document.getElementById("feedList");
-  let show = feedVideos.filter(v=> currentTab==="foryou" || followedSet.has(v.uid));
-  if(show.length===0){
-    list.innerHTML = `<div style="text-align:center;padding:40px 24px;color:#999">এখনো কোনো আসল পোস্ট নেই।<br><br>ব্যবহারকারীরা পোস্ট করলে এখানে দেখা যাবে।</div>`;
-    return;
-  }
-  list.innerHTML = show.map(v=>{
-    let liked = likedSet.has(v.id);
-    let followed = followedSet.has(v.uid);
-    const mediaUrl=safeFeedText(v.mediaUrl||v.img);
-    const uid=safeFeedText(v.uid), postId=safeFeedText(v.id);
-    const user=safeFeedText(v.user), caption=safeFeedText(v.text||"");
-    const pic=safeFeedText(v.pic||("https://ui-avatars.com/api/?name="+encodeURIComponent(v.user||"User")+"&background=FFD700&color=000"));
-    const timeLabel=v.time?new Date(Number(v.time)).toLocaleString("bn-BD"):"";
-    const media = v.type==="video" ? `<div style="position:relative"><video class="videoMedia" src="${mediaUrl}" autoplay muted loop playsinline></video><button onclick="toggleFeedVideo(this)" style="position:absolute;right:12px;bottom:12px;background:#000a;color:white;padding:8px;border-radius:16px">⏸ Stop</button></div>` : `<img class="videoMedia" src="${mediaUrl}" onerror="this.parentElement.style.display='none'">`;
-    return `
-    <div class="videoCard">
-      ${media}
-      <div class="videoBottom">
-        <div class="uRow">
-          <img class="uPic" src="${pic}" onerror="this.src='https://ui-avatars.com/api/?name=User&background=FFD700&color=000'">
-          <div><div class="uName">${user}</div><div class="uTime">${safeFeedText(timeLabel)}</div></div>
-          <button class="followBtn ${followed?"done":""}" onclick="toggleFollow('${uid}')">${followed?"✓ Following":"✨ যুক্ত হও"}</button>
-        </div>
-        ${caption?`<div class="vText">${caption}</div>`:""}
-        <div class="actionRow">
-          <button class="actBtn ${liked?"liked":""}" onclick="toggleLike('${postId}')">💛 ${Number(v.likes||0) + (liked?1:0)}</button>
-          <button class="actBtn" onclick="openComments('${postId}')">💬 ${v.comments.length}</button>
-          <button class="actBtn" onclick="shareVideo('${v.id}')">↗ Share</button>
-        </div>
-      </div>
-    </div>`;
-  }).join("");
-}
-
-function toggleFeedVideo(b){const v=b.parentElement.querySelector("video");if(v.paused){v.play();b.textContent="⏸ Stop";}else{v.pause();b.textContent="▶ Play";}}
-function switchTab(t){ currentTab=t; renderHome(); }
-function toggleLike(id){
-  if(likedSet.has(id)) likedSet.delete(id); else likedSet.add(id);
-  localStorage.setItem("noortik_v2_liked", JSON.stringify([...likedSet]));
-  renderHome();
-}
-async function toggleFollow(targetUid){
-  if(!auth.currentUser || !targetUid || targetUid===myUid) return;
-  const ref=db.ref("follows/"+myUid+"/"+targetUid);
-  try{
-    if(followedSet.has(targetUid)){
-      await ref.remove(); followedSet.delete(targetUid);
-    }else{
-      await ref.set(true); followedSet.add(targetUid);
-    }
-    renderHome();
-    if(document.getElementById("userList")) renderInbox();
-  }catch(err){ alert("Follow করা যায়নি: "+err.message); }
-}
-function shareVideo(id){
-  let link = location.href;
-  if(navigator.share){ navigator.share({title:"NoorTik", text:"NoorTik এ ভিডিও দেখো", url:link}); }
-  else { navigator.clipboard.writeText(link); alert("Link Copy হইছে"); }
-}
-function openComments(id){
-  currentCommentId=id;
-  let v=feedVideos.find(x=>x.id===id);
-  let sheet=document.getElementById("commentSheet");
-  sheet.style.display="block";
-  sheet.innerHTML = `
-    <div style="display:flex;justify-content:space-between"><b>Comments</b><button onclick="document.getElementById('commentSheet').style.display='none'" style="background:none;border:none;color:#fff;font-size:18px">✕</button></div>
-    <div id="cList">${v.comments.map(c=>`<div class="cRow"><img class="cPic" src="https://ui-avatars.com/api/?name=${c.n}&background=FFD700&color=000"><div><b style="font-size:13px">${c.n}</b><div style="font-size:13px;color:#ddd">${c.t}</div></div></div>`).join("") || '<p style="color:#888;padding:16px 0">কোনো Comment নাই</p>'}</div>
-    <div style="display:flex;gap:8px;margin-top:12px"><input id="cInput" placeholder="Comment লিখো..." style="flex:1;background:#0A0A0F;border:1px solid #333;color:#fff;padding:12px;border-radius:12px"><button onclick="addComment()" style="background:#FFD700;border:none;padding:12px 16px;border-radius:12px;font-weight:800">Send</button></div>
-  `;
-}
-function addComment(){
-  let inp=document.getElementById("cInput");
-  if(!inp.value.trim()) return;
-  let v=feedVideos.find(x=>x.id===currentCommentId);
-  v.comments.push({n:myName||"User", t:inp.value});
-  inp.value="";
-  openComments(currentCommentId);
-  renderHome();
-  openComments(currentCommentId);
-}
-
-// Home খুললেই Feed দেখাইবো - goV2 রে না ভাইঙ্গা
-let _goV2_p3 = window.goV2;
-window.goV2 = function(page,btn){
-  if(_goV2_p3) _goV2_p3(page,btn);
-  if(page==="p4") renderHome();
-};
-</script>
-<!-- ===== পর্ব ৪: Profile - FIXED ===== -->
-<style>
-.profileCover{height:140px;background:linear-gradient(135deg,#FFD700,#FF2D78);position:relative}
-.profilePicWrap{margin-top:-45px;text-align:center;position:relative}
-.profilePicBig{width:90px;height:90px;border-radius:50%;object-fit:cover;border:4px solid #0A0A0F}
-.camBtn{position:absolute;bottom:2px;right:calc(50% - 48px);width:28px;height:28px;border-radius:50%;background:#FFD700;color:#000;border:none;font-size:14px}
-.pName{font-size:20px;font-weight:900;text-align:center;margin-top:8px}
-.pGmail{color:#888;font-size:13px;text-align:center}
-.pId{color:#FFD700;font-size:12px;text-align:center;margin-top:2px}
-.pStats{display:flex;gap:10px;margin:16px 12px}
-.pStat{flex:1;background:#14141C;border:1px solid #222;border-radius:14px;padding:12px 4px;text-align:center}
-.pStat b{display:block;font-size:18px}
-.pStat span{color:#888;font-size:12px}
-.pBtns{margin:0 12px;display:flex;gap:10px}
-.pBtns button{flex:1;padding:12px;border-radius:12px;font-weight:800;border:none}
-.btnEdit{background:#FFD700;color:#000}
-.btnShare{background:#1A1A22;color:#fff;border:1px solid #2A2A35 !important}
-.pMenu{margin:16px 12px;background:#14141C;border:1px solid #222;border-radius:16px;overflow:hidden}
-.pMenu button{width:100%;display:flex;justify-content:space-between;background:none;border:none;color:#fff;padding:14px 16px;text-align:left;font-size:14px;border-bottom:1px solid #222}
+.followBtn.following{background:#222;color:#fff;border:1px solid #333}
+.cap{padding:0 12px 8px;font-size:14px;line-height:1.4}
+.cap b{color:#FFD700}
+.actRow{display:flex;gap:8px;padding:8px 12px 12px}
+.actBtn{flex:1;background:#1A1A22;border:1px solid #2A2A35;color:#fff;padding:9px;border-radius:12px;font-size:13px}
+.actBtn.liked{background:#FFD700;color:#000;border-color:#FFD700}
+.videoEmpty{text-align:center;color:#888;padding:60px 20px}
+.profileCover{height:140px;background:linear-gradient(120deg,#74500b,#e4b52e 48%,#30220a);position:relative}
+.pAvatar{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #0A0A0F;position:absolute;left:16px;bottom:-42px}
+.pInfo{padding:52px 16px 16px}
+.pName{font-size:20px;font-weight:900}
+.pHandle{color:#888;font-size:13px}
+.pStats{display:flex;gap:16px;margin:12px 0}
+.pStat{background:#14141C;border:1px solid #1F1F2A;padding:10px 14px;border-radius:14px;text-align:center;flex:1}
+.pStat b{display:block;font-size:16px}
+.pStat span{color:#888;font-size:11px}
+.pMenu{background:#14141C;border:1px solid #1F1F2A;border-radius:14px;overflow:hidden;margin-top:12px}
+.pMenu button{width:100%;background:none;border:none;color:#fff;text-align:left;padding:14px;font-size:14px;border-bottom:1px solid #222}
 .pMenu button:last-child{border-bottom:none}
-.pMenu span{color:#888}
-#editSheet{display:none;position:fixed;inset:auto 0 0 0;background:#14141C;border-radius:20px 20px 0 0;z-index:9999;padding:20px}
-.editInp{width:100%;background:#0A0A0F;border:1px solid #333;color:#fff;padding:13px;border-radius:12px;margin:10px 0}
+.pMenu button.danger{color:#FF5A5A}
+.myGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:14px}
+.myGrid video,.myGrid img{width:100%;aspect-ratio:9/12;object-fit:cover;border-radius:8px;background:#000}
+.btnEdit{width:100%;padding:12px;border-radius:12px;background:#FFD700;color:#000;font-weight:900;border:none;margin-top:10px}
 </style>
-
 <script>
-function renderProfile(){
-  let p6 = document.getElementById("p6");
-  let name = myName || "User";
-  let gmail = myPhone || "";
-  let pic = myPic || "https://ui-avatars.com/api/?name=User&background=FFD700&color=000&size=200";
-  let callId = myId || "";
-  let following = followedSet.size;
-  let liked = JSON.parse(localStorage.getItem("noortik_v2_liked")||"[]").length;
-  let myVideos = feedVideos.filter(v=>v.user===name).length;
-
-  p6.innerHTML = `
-  <div class="profileCover"></div>
-  <div class="profilePicWrap">
-    <img class="profilePicBig" src="${pic}" onclick="changePic()">
-    <button class="camBtn" onclick="changePic()">📷</button>
+let followedSet=new Set();
+let currentTab="foryou";
+function renderHomeV2(){
+  let el=document.getElementById("p4"); if(!el) return;
+  el.innerHTML=`
+  <div id="topTabs">
+    <button class="tabBtn ${currentTab==='foryou'?'active':''}" onclick="setTabV2('foryou',this)">For You</button>
+    <button class="tabBtn ${currentTab==='following'?'active':''}" onclick="setTabV2('following',this)">Following</button>
   </div>
-  <div class="pName">${name}</div>
-  <div class="pGmail">${gmail}</div>
-  <div class="pId">ID: ${callId}</div>
-  <div class="pStats">
-    <div class="pStat"><b>${following}</b><span>Following</span></div>
-    <div class="pStat"><b>${liked}</b><span>Likes</span></div>
-    <div class="pStat"><b>${myVideos}</b><span>Videos</span></div>
-  </div>
-  <div class="pBtns">
-    <button class="btnEdit" onclick="openEdit()">Edit Profile</button>
-    <button class="btnShare" onclick="shareProfile()">Share</button>
-  </div>
-  <div class="pMenu">
-    <button onclick="openEdit()">Name <span>${name} ›</span></button>
-    <button onclick="changePic()">Photo <span>Change ›</span></button>
-    <button onclick="goV2('p4')">My Videos <span>›</span></button>
-    <button onclick="logoutV2()">Logout <span style="color:#FF2D78">›</span></button>
-  </div>
-  <div id="editSheet">
-    <div style="display:flex;justify-content:space-between"><b>Edit Profile</b><button onclick="document.getElementById('editSheet').style.display='none'" style="background:none;border:none;color:#fff;font-size:18px">✕</button></div>
-    <input id="editNameInp" class="editInp" value="${name}" placeholder="Name">
-    <button class="btnEdit" style="width:100%;padding:13px;border-radius:12px;border:none;font-weight:800" onclick="saveProfile()">Save</button>
-  </div>
-  <input type="file" id="picInput" accept="image/*" style="display:none" onchange="onPicSelected(event)">
-  `;
+  <div class="feed"><div id="feedList"><div class="videoEmpty">লোড হচ্ছে...</div></div></div>`;
+  loadFeedV2();
 }
-function openEdit(){ document.getElementById("editSheet").style.display="block"; }
-function saveProfile(){
-  let v = document.getElementById("editNameInp").value.trim();
-  if(!v) return;
-  myName = v;
-  localStorage.setItem("noortik_v2_gmail_name", v);
-  if(myUid && typeof db!=="undefined") db.ref("users/"+myUid).update({name:v});
-  document.getElementById("editSheet").style.display="none";
-  renderProfile();
+function setTabV2(tab,btn){
+  currentTab=tab;
+  document.querySelectorAll(".tabBtn").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  loadFeedV2();
 }
-function changePic(){ document.getElementById("picInput").click(); }
-function onPicSelected(e){
-  let file = e.target.files[0]; if(!file) return;
-  if(file.size > 2*1024*1024){ alert("ছবি অনেক বড়! 2MB এর নিচে দাও"); return; }
-  let reader = new FileReader();
-  reader.onload = function(){
-    myPic = reader.result;
-    localStorage.setItem("noortik_v2_gmail_pic", myPic);
-    if(myUid && typeof db!=="undefined") db.ref("users/"+myUid).update({pic:myPic});
-    renderProfile();
-  };
-  reader.readAsDataURL(file);
-}
-function shareProfile(){
-  let txt = "NoorTik - " + (myName||"User") + " ID: " + (myId||"");
-  if(navigator.share) navigator.share({title:"NoorTik", text:txt, url:location.href});
-  else { navigator.clipboard.writeText(txt); alert("Copy হইছে"); }
-}
-function logoutV2(){
-  if(!confirm("Logout করবা?")) return;
-  
-  if(typeof firebase!=="undefined" && firebase.auth) firebase.auth().signOut().then(()=>location.reload()).catch(e=>alert("Logout হয়নি: "+e.message));
-  else location.reload();
-}
-
-let _goV2_p4 = window.goV2;
-window.goV2 = function(page,btn){
-  if(_goV2_p4) _goV2_p4(page,btn);
-  if(page==="p6") renderProfile();
-};
-</script>
-<!-- ===== পর্ব ৫: Inbox + Chat - FIXED ===== -->
-<style>
-#inboxPage{display:none}
-#chatPage{display:none;position:fixed;inset:0;background:#0A0A0F;z-index:9990;flex-direction:column}
-.storyRow{display:flex;gap:12px;overflow-x:auto;padding:12px;border-bottom:1px solid #1A1A22}
-.storyItem{text-align:center;min-width:62px}
-.storyCircle{width:58px;height:58px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#FFD700,#FF2D78)}
-.storyCircle img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #0A0A0F}
-.storyCircle.mine{background:#333}
-.storyName{font-size:11px;margin-top:4px;color:#bbb}
-.userRow{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid #1A1A22;background:none;border:none;width:100%;text-align:left;color:#fff}
-.userRow img{width:48px;height:48px;border-radius:50%;object-fit:cover}
-.dot{width:10px;height:10px;border-radius:50%;background:#25D366;margin-left:auto}
-.chatHead{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #222;background:#0A0A0F}
-.chatHead img{width:38px;height:38px;border-radius:50%}
-.msgArea{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:75%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.4}
-.msg.me{align-self:flex-end;background:#FFD700;color:#000;border-bottom-right-radius:4px}
-.msg.other{align-self:flex-start;background:#1A1A22;border-bottom-left-radius:4px}
-.msgImg{max-width:100%;border-radius:10px;margin-top:4px}
-.chatInput{display:flex;gap:8px;padding:10px;border-top:1px solid #222;background:#0A0A0F}
-.chatInput input{flex:1;background:#1A1A22;border:1px solid #333;color:#fff;padding:12px;border-radius:20px}
-.chatInput button{background:#FFD700;border:none;width:42px;height:42px;border-radius:50%;font-size:18px}
-</style>
-
-<div id="inboxPage" class="page">
-  <div style="padding:14px 14px 4px;font-size:18px;font-weight:900">Inbox</div>
-  <div class="storyRow" id="storyRow"></div>
-  <div id="userList"></div>
-</div>
-
-<div id="chatPage">
-  <div class="chatHead">
-    <button onclick="closeChat()" style="background:none;border:none;color:#fff;font-size:20px">←</button>
-    <img id="chatPic" src="">
-    <div style="flex:1"><div id="chatName" style="font-weight:800"></div><div id="chatStatus" style="font-size:11px;color:#25D366">Online</div></div>
-    <button onclick="callUser(chatWith,chatWithData?.name||'User',chatWithData?.pic||'',false)" style="background:#25a56a;color:white;border:0;width:38px;height:38px;border-radius:50%">☎</button>
-     <button onclick="startCallFromChat()" style="background:#FFD700;border:none;width:38px;height:38px;border-radius:50%">🎥</button>
-  </div>
-  <div class="msgArea" id="msgArea"></div>
-  <div class="chatInput">
-    <button onclick="document.getElementById('chatImgInp').click()">＋</button>
-    <input id="chatInp" placeholder="Message...">
-    <button id="voiceBtn" onclick="toggleVoiceRecord()">🎙</button><button onclick="sendMsg()">➤</button>
-  </div>
-  <input type="file" id="chatImgInp" accept="image/*" style="display:none" onchange="sendImgMsg(event)">
-</div>
-
-<script>
-let chatWith=null, chatWithData=null, chatRef=null;
-
-function renderStories(){
-  const row=document.getElementById("storyRow");
-  if(row) row.innerHTML="";
-}
-
-function renderInbox(){
-  renderStories();
-  const list=document.getElementById("userList");
-  if(!auth.currentUser){ list.innerHTML="<div style='padding:20px;color:#999'>প্রথমে Google দিয়ে লগইন করুন</div>"; return; }
-  list.innerHTML="<div style='padding:18px;color:#999;text-align:center'>ব্যবহারকারীদের তালিকা লোড হচ্ছে…</div>";
-  db.ref("users").once("value").then(snap=>{
-    let html="";
-    snap.forEach(child=>{
-      const u=child.val()||{}, uid=child.key;
-      if(uid===myUid || !u.email) return;
-      const name=String(u.name||"User");
-      const pic=String(u.pic||"https://ui-avatars.com/api/?name=User");
-      const safeName=name.replace(/[&<>"']/g, ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-      const safePic=pic.replace(/"/g,"%22");
-      const isFollowing=followedSet.has(uid);
-      html+=`<div class="userRow">
-        <img src="${safePic}" alt="">
-        <div style="flex:1;min-width:0" onclick="openChat('${uid}','${safeName.replace(/'/g,"&#39;")}','${safePic}')">
-          <div style="font-weight:700">${safeName}</div>
-          <div style="font-size:12px;color:#888">${String(u.email).replace(/[&<>"']/g,"")}</div>
+async function loadFeedV2(){
+  let list=document.getElementById("feedList"); if(!list) return;
+  try{
+    let snap=await db.ref("videos").orderByChild("createdAt").limitToLast(50).once("value");
+    let arr=[]; snap.forEach(c=>{ let v=c.val(); v._key=c.key; arr.push(v); });
+    arr.reverse();
+    if(currentTab==="following"){
+      arr=arr.filter(v=> followedSet.has(v.uid) || v.uid===myUid);
+    }
+    if(!arr.length){
+      list.innerHTML=`<div class="videoEmpty">এখনো কোনো ভিডিও নাই<br><br><button class="btnGold" onclick="goV2('upload')">প্রথম ভিডিও দাও</button></div>`;
+      return;
+    }
+    list.innerHTML=arr.map(v=>{
+      let isVid=(v.type==="video"||!v.type);
+      let media=isVid?`<video src="${v.url}" controls playsinline preload="metadata" poster="${v.thumb||''}"></video>`:`<img src="${v.url}">`;
+      let isFollowed=followedSet.has(v.uid);
+      return `<div class="videoCard">
+        <div class="uRow">
+          <img src="${v.userPic||'https://ui-avatars.com/api/?name=U&background=FFD700&color=000'}" onclick="openUserProfile('${v.uid}')">
+          <div onclick="openUserProfile('${v.uid}')"><div class="uName">${escapeHtml(v.userName||'User')}</div><div class="uHandle">@${escapeHtml((v.userName||'user').toLowerCase().replace(/\\s/g,''))}</div></div>
+          ${v.uid!==myUid?`<button class="followBtn ${isFollowed?'following':''}" onclick="toggleFollow('${v.uid}',this)">${isFollowed?'Following':'Follow'}</button>`:''}
         </div>
-        <button class="followBtn ${isFollowing?"done":""}" onclick="toggleFollow('${uid}')">${isFollowing?"Following":"Follow"}</button>
-        <button class="actBtn" style="flex:0 0 auto;margin-left:6px" onclick="openChat('${uid}','${safeName.replace(/'/g,"&#39;")}','${safePic}')">Message</button>
+        <div class="videoMedia">${media}</div>
+        <div class="cap"><b>${escapeHtml(v.userName||'User')}</b> ${escapeHtml(v.caption||'')}</div>
+        <div class="actRow">
+          <button class="actBtn ${v.likes&&v.likes[myUid]?'liked':''}" onclick="toggleLike('${v._key}',this)">❤️ ${v.likeCount||0}</button>
+          <button class="actBtn" onclick="openComments('${v._key}')">💬 Comments</button>
+          <button class="actBtn" onclick="shareVideo('${v._key}')">↗ Share</button>
+        </div>
       </div>`;
-    });
-    list.innerHTML=html || "<div style='padding:24px;text-align:center;color:#999'>এখনো অন্য কোনো Google-লগইন করা ব্যবহারকারী নেই।</div>";
-  }).catch(err=>{
-    console.error(err); list.innerHTML="<div style='padding:20px;color:#f88'>ব্যবহারকারী লোড করা যায়নি। Firebase Database Rules পরীক্ষা করুন।</div>";
-  });
+    }).join("");
+  }catch(e){ list.innerHTML=`<div class="videoEmpty">ভিডিও লোড হয় নাই। ইন্টারনেট দেখো।</div>`; }
 }
-function openChat(uid,name,pic){
-  if(!auth.currentUser || !uid || uid===myUid) return;
-  chatWith=uid; chatWithData={name,pic};
-  document.getElementById("inboxPage").style.display="none";
-  document.getElementById("chatPage").style.display="flex";
-  document.getElementById("chatName").innerText=name;
-  document.getElementById("chatPic").src=pic||"https://ui-avatars.com/api/?name="+encodeURIComponent(name);
-  listenMsgs();
+function escapeHtml(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+async function toggleFollow(uid,btn){
+  if(!uid||uid===myUid) return;
+  let ref=db.ref("follows/"+myUid+"/"+uid);
+  if(followedSet.has(uid)){ await ref.remove(); followedSet.delete(uid); }
+  else{ await ref.set(true); followedSet.add(uid); }
+  loadFeedV2(); renderProfileV2();
 }
-function closeChat(){
-  document.getElementById("chatPage").style.display="none";
-  document.getElementById("inboxPage").style.display="block";
-  if(chatRef) chatRef.off();
-  chatWith=null;
+async function toggleLike(key,btn){
+  let ref=db.ref("videos/"+key+"/likes/"+myUid);
+  let snap=await ref.once("value");
+  if(snap.exists()) await ref.remove(); else await ref.set(true);
+  let vSnap=await db.ref("videos/"+key).once("value");
+  let v=vSnap.val()||{}; let count=v.likes?Object.keys(v.likes).length:0;
+  await db.ref("videos/"+key).update({likeCount:count});
+  loadFeedV2();
 }
-function chatIdFor(a,b){ return [a,b].sort().join("_"); }
-
-function addLongPress(el,key){let timer=null,fired=false;const open=()=>{if(fired)return;fired=true;const own=el.classList.contains("me");const c=prompt(own?"1 = Delete for me\\n2 = Delete for everyone":"1 = Delete for me");if(c==="1"){db.ref("chatHidden/"+myUid+"/"+chatIdFor(myUid,chatWith)+"/"+key).set(true);el.remove();}else if(c==="2"&&own){db.ref("chats/"+chatIdFor(myUid,chatWith)+"/"+key).remove();el.remove();}};const start=()=>{fired=false;timer=setTimeout(open,650)},cancel=()=>clearTimeout(timer);el.addEventListener("touchstart",start,{passive:true});el.addEventListener("touchend",cancel);el.addEventListener("touchmove",cancel);el.addEventListener("contextmenu",e=>{e.preventDefault();open();});el.addEventListener("mousedown",start);el.addEventListener("mouseup",cancel);el.addEventListener("mouseleave",cancel);}
-
-function listenMsgs(){
-  let area=document.getElementById("msgArea");
-  area.innerHTML="";
-  let cid=chatIdFor(myUid,chatWith);
-  chatRef=db.ref("chats/"+cid);
-  chatRef.off();
-  chatRef.on("child_added", snap=>{
-    db.ref("chatHidden/"+myUid+"/"+cid+"/"+snap.key).once("value").then(hidden=>{if(hidden.val())return;
-    let m=snap.val();
-    let div=document.createElement("div");
-    div.className="msg "+(m.from===myUid?"me":"other");
-    if(m.type==="image") div.innerHTML=`<img class="msgImg" src="${m.text}">`;
-    else if(m.type==="audio") div.innerHTML=`<audio controls src="${m.text}" style="max-width:220px"></audio>`;
-    else div.innerText=m.text;
-    area.appendChild(div);
-    addLongPress(div, snap.key);
-    area.scrollTop=area.scrollHeight;
-    });
-  });
+function openComments(key){ alert("Comments: এই ভিডিওর ID - "+key+"\\nপরের আপডেটে Full Comments আসবে।"); }
+function shareVideo(key){
+  let url=location.href.split("#")[0]+"#video="+key;
+  if(navigator.share) navigator.share({title:"NoorTik",url:url}).catch(()=>{});
+  else{ navigator.clipboard.writeText(url).then(()=>alert("লিংক কপি হইছে!")); }
 }
-function sendMsg(){
-  let inp=document.getElementById("chatInp");
-  let t=inp.value.trim(); if(!t || !auth.currentUser || !chatWith) return;
-  let cid=chatIdFor(myUid,chatWith);
-  db.ref("chats/"+cid).push({from:myUid, to:chatWith, text:t, type:"text", time:Date.now()});
-  inp.value="";
+function openUserProfile(uid){
+  if(uid===myUid){ renderProfileV2(); goV2('p6'); return; }
+  alert("অন্যের প্রোফাইল দেখার পেজ পরের আপডেটে আসবে। ID: "+uid);
 }
-function sendImgMsg(e){
-  if(!auth.currentUser || !chatWith){ alert("প্রথমে লগইন করে একজন ব্যবহারকারী নির্বাচন করুন"); return; }
-  let f=e.target.files[0]; if(!f) return;
-  if(f.size > 2*1024*1024){ alert("ছবি বড়! 2MB এর নিচে দাও"); return; }
-  let r=new FileReader();
-  r.onload=function(){
-    let cid=chatIdFor(myUid,chatWith);
-    db.ref("chats/"+cid).push({from:myUid, to:chatWith, text:r.result, type:"image", time:Date.now()});
-  };
-  r.readAsDataURL(f);
+function renderProfileV2(){
+  let el=document.getElementById("p6"); if(!el) return;
+  el.innerHTML=`
+  <div class="profileCover"><img class="pAvatar" src="${myPic}"></div>
+  <div class="pInfo">
+    <div class="pName">${escapeHtml(myName)}</div>
+    <div class="pHandle">@${escapeHtml(myName.toLowerCase().replace(/\\s/g,''))} • ID: ${myId||''}</div>
+    <div class="pStats">
+      <div class="pStat"><b id="myVideoCount">0</b><span>Videos</span></div>
+      <div class="pStat"><b id="myFollowerCount">0</b><span>Followers</span></div>
+      <div class="pStat"><b>${followedSet.size}</b><span>Following</span></div>
+    </div>
+    <button class="btnEdit" onclick="editProfileV2()">✏️ Edit Profile</button>
+    <div class="pMenu">
+      <button onclick="copyMyCallId()">📋 আমার Call ID কপি করো - ${myId||''}</button>
+      <button onclick="goV2('inbox')">💬 Inbox / Call</button>
+      <button onclick="goV2('upload')">⬆️ ভিডিও আপলোড</button>
+      <button class="danger" onclick="logoutV2()">🚪 Logout</button>
+    </div>
+    <div style="margin-top:16px;font-weight:800">My Videos</div>
+    <div class="myGrid" id="myGrid"><div style="color:#888;font-size:13px">লোড হচ্ছে...</div></div>
+  </div>`;
+  loadMyVideosV2(); loadMyFollowerCount();
 }
-function startCallFromChat(){ alert("পর্ব ৬ তে Call আইবো"); }
-document.getElementById("chatInp")?.addEventListener("keydown", e=>{ if(e.key==="Enter") sendMsg(); });
-
-let _goV2_p5 = window.goV2;
-window.goV2 = function(page,btn){
-  if(_goV2_p5) _goV2_p5(page,btn);
-  if(page==="inbox"){
-    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-    document.getElementById("inboxPage").style.display="block";
-    document.getElementById("inboxPage").classList.add("active");
-    renderInbox();
-  } else {
-    if(document.getElementById("inboxPage")) document.getElementById("inboxPage").style.display="none";
-  }
+async function loadMyVideosV2(){
+  let grid=document.getElementById("myGrid"); if(!grid) return;
+  try{
+    let snap=await db.ref("videos").orderByChild("uid").equalTo(myUid).once("value");
+    let arr=[]; snap.forEach(c=>{let v=c.val(); v._key=c.key; arr.push(v);}); arr.reverse();
+    document.getElementById("myVideoCount").textContent=arr.length;
+    if(!arr.length){ grid.innerHTML=`<div style="color:#888;font-size:13px;grid-column:1/-1">এখনো ভিডিও দাও নাই।</div>`; return; }
+    grid.innerHTML=arr.map(v=> v.type==="video"||!v.type ? `<video src="${v.url}" muted playsinline preload="metadata"></video>` : `<img src="${v.url}">`).join("");
+  }catch(e){ grid.innerHTML=""; }
+}
+async function loadMyFollowerCount(){
+  try{
+    let snap=await db.ref("follows").once("value"); let count=0;
+    snap.forEach(u=>{ if(u.val()&&u.val()[myUid]) count++; });
+    let e=document.getElementById("myFollowerCount"); if(e) e.textContent=count;
+  }catch(e){}
+}
+function copyMyCallId(){
+  if(!myId) return alert("Call ID পাওয়া যায় নাই।");
+  navigator.clipboard.writeText(myId).then(()=>alert("Call ID কপি হইছে: "+myId));
+}
+async function editProfileV2(){
+  let newName=prompt("নতুন নাম লেখো:",myName);
+  if(!newName) return;
+  myName=newName.trim(); if(!myName) return;
+  await db.ref("users/"+myUid).update({name:myName});
+  alert("নাম বদলাইছে!"); renderProfileV2(); loadFeedV2();
+}
+async function logoutV2(){
+  if(!confirm("Logout করবা?")) return;
+  try{ await db.ref("users/"+myUid).update({online:false,lastSeen:Date.now()}); }catch(e){}
+  await auth.signOut();
+  location.reload();
+}
+// পুরান goV2 কে নতুন render এর সাথে জোড়া
+let _oldGoV2=goV2;
+goV2=function(page,btn){
+  _oldGoV2(page,btn);
+  if(page==='p4') renderHomeV2();
+  if(page==='p6') renderProfileV2();
 };
 </script>
-<!-- ===== পর্ব ৬: Call + Video Call - FIXED ===== -->
+<!-- ===== পর্ব ২ শেষ ===== -->
+  <!-- ===== পর্ব ৩ শুরু - Inbox + Call FIXED ===== -->
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
-#callScreen{display:none;position:fixed;inset:0;background:#000;z-index:10000;flex-direction:column;align-items:center;justify-content:center}
-#remoteVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#localVideo{position:absolute;bottom:110px;right:14px;width:110px;height:150px;object-fit:cover;border-radius:14px;border:2px solid #FFD700;z-index:2;background:#111}
-.callTop{position:absolute;top:0;left:0;right:0;text-align:center;padding:24px;z-index:2;background:linear-gradient(#000,transparent)}
-.callControls{position:absolute;bottom:28px;left:0;right:0;display:flex;justify-content:center;gap:14px;z-index:2}
-.callBtn{width:56px;height:56px;border-radius:50%;border:none;font-size:22px}
-.btnEnd{background:#FF2D55;color:#fff}
-.btnAct{background:#222;color:#fff}
-.btnAct.off{background:#FFD700;color:#000}
-#incomingBox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:10001;flex-direction:column;align-items:center;justify-content:center}
-.inPic{width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid #FFD700}
+#inboxPage{display:none}
+.inboxWrap{max-width:480px;margin:0 auto;padding:14px 14px 90px}
+.inboxTitle{font-size:22px;font-weight:900;margin-bottom:12px}
+.callIdBox{background:#14141C;border:1px solid #FFD70033;border-radius:16px;padding:14px;display:flex;gap:10px;align-items:center}
+.callIdBox input{flex:1;background:#0A0A0F;border:1px solid #2A2A35;color:#fff;padding:12px;border-radius:12px;font-size:15px}
+.callBtn{width:100%;padding:14px;border-radius:14px;background:#FFD700;color:#000;font-weight:900;border:none;margin-top:12px;font-size:16px}
+.userList{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.userCard{background:#14141C;border:1px solid #1F1F2A;border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px}
+.userCard img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.userCard .uName{font-weight:800}
+.userCard .uSub{color:#888;font-size:12px}
+.miniCall{margin-left:auto;background:#FFD700;color:#000;border:none;padding:8px 12px;border-radius:20px;font-weight:800}
+#callUI{display:none;position:fixed;inset:0;background:#000;z-index:20000;flex-direction:column}
+#remoteVideo{flex:1;width:100%;object-fit:cover;background:#000}
+#localVideo{position:absolute;top:16px;right:16px;width:110px;height:150px;object-fit:cover;border-radius:14px;border:2px solid #FFD700;background:#222;z-index:5}
+#callTop{position:absolute;top:0;left:0;right:0;padding:16px;text-align:center;z-index:6;background:linear-gradient(#000a,transparent)}
+#callName{font-size:20px;font-weight:900}
+#callStatus{color:#FFD700;font-size:14px;margin-top:2px}
+#callTimer{color:#fff;font-size:13px;margin-top:2px}
+#callControls{position:absolute;bottom:30px;left:0;right:0;display:flex;justify-content:center;gap:14px;z-index:6}
+.cBtn{width:56px;height:56px;border-radius:50%;border:none;font-size:22px;background:#222;color:#fff}
+.cBtn.active{background:#FFD700;color:#000}
+.cBtn.end{background:#FF3B30}
+#incomingUI{display:none;position:fixed;inset:0;background:#0A0A0F;z-index:21000;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#incomingUI img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #FFD700}
+.incBtns{display:flex;gap:16px;margin-top:30px}
+.incBtns button{width:68px;height:68px;border-radius:50%;border:none;font-size:28px}
 </style>
-
-<div id="callScreen">
-  <video id="remoteVideo" autoplay playsinline></video>
-  <video id="localVideo" autoplay muted playsinline></video>
-  <div class="callTop">
-    <div id="callName" style="font-size:22px;font-weight:900">Calling...</div>
-    <div id="callStatus" style="color:#FFD700;font-size:13px;margin-top:4px">Connecting...</div>
-  </div>
-  <div class="callControls">
-    <button class="callBtn btnAct" id="muteBtn" onclick="toggleMute()">🎤</button>
-    <button class="callBtn btnEnd" onclick="endCall()">📞</button>
-    <button class="callBtn btnAct" id="camBtn2" onclick="toggleCam()">📷</button>
-    <button class="callBtn btnAct" onclick="switchCamMode()">🔄</button>
-  </div>
+<div id="inboxPage" class="page">
+<div class="inboxWrap">
+<div class="inboxTitle">💬 Inbox / Call</div>
+<div class="callIdBox">
+<input id="callIdInput" placeholder="কারো Call ID লেখো - যেমন NT-12345678">
+<button class="btnGold" style="width:auto;padding:12px 16px" onclick="copyMyCallId()">My ID</button>
 </div>
-
-<div id="incomingBox">
-  <img id="incPic" class="inPic" src="">
-  <div id="incName" style="font-size:22px;font-weight:900;margin-top:14px"></div>
-  <div style="color:#FFD700;margin-top:4px">Incoming Call...</div>
-  <div style="display:flex;gap:16px;margin-top:26px">
-    <button onclick="declineCall()" style="width:64px;height:64px;border-radius:50%;background:#FF2D55;border:none;font-size:26px;color:#fff">✕</button>
-    <button onclick="answerCall()" style="width:64px;height:64px;border-radius:50%;background:#25D366;border:none;font-size:26px">📞</button>
-  </div>
-  <div style="display:flex;gap:10px;margin-top:14px">
-    <button onclick="answerCallAudioOnly()" style="background:#1A1A22;color:#fff;border:1px solid #333;padding:10px 18px;border-radius:20px">Audio Only</button>
-  </div>
+<button class="callBtn" onclick="startCallById()">📞 Call দাও</button>
+<p style="color:#888;font-size:12px;text-align:center;margin-top:10px">তোমার ID: <b style="color:#FFD700" id="myIdText"></b> - এইটা বন্ধুরে দাও</p>
+<div style="font-weight:800;margin-top:18px">Online Users</div>
+<div class="userList" id="userList"><div style="color:#888;font-size:13px">লোড হচ্ছে...</div></div>
 </div>
-
+</div>
+<div id="callUI">
+<video id="remoteVideo" autoplay playsinline></video>
+<video id="localVideo" autoplay playsinline muted></video>
+<div id="callTop"><div id="callName">Calling...</div><div id="callStatus">Connecting...</div><div id="callTimer">00:00</div></div>
+<div id="callControls">
+<button class="cBtn" id="muteBtn" onclick="toggleMute()">🎤</button>
+<button class="cBtn" id="camBtn" onclick="toggleCam()">📷</button>
+<button class="cBtn" onclick="switchCamera()">🔄</button>
+<button class="cBtn end" onclick="endCall()">📞</button>
+</div>
+</div>
+<div id="incomingUI">
+<img id="incPic" src="">
+<div id="incName" style="font-size:22px;font-weight:900;margin-top:14px">Unknown</div>
+<div style="color:#FFD700;margin-top:4px">Incoming Call...</div>
+<div class="incBtns">
+<button style="background:#FF3B30" onclick="rejectCall()">✖️</button>
+<button style="background:#22C55E" onclick="acceptCall()">📞</button>
+</div>
+</div>
+<audio id="ringTone" loop preload="auto"><source src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" type="audio/mpeg"></audio>
 <script>
-let peer=null, currentCall=null, localStream=null, incomingFrom=null, incomingData=null, isMuted=false, isCamOff=false, isVideoCall=true, callTimer=null, callSec=0, peerReady=false;
-
+let peer=null, currentCall=null, localStream=null;
+let isMuted=false, isCamOff=false, usingBackCam=false;
+let callTimerInt=null, callSeconds=0, callConnected=false, callStartTime=0;
+let incomingCallObj=null, incomingFrom=null;
+let ringInterval=null;
+// FIX RING: লুপ + ভাইব্রেশন
+function startRing(){
+  try{ let a=document.getElementById("ringTone"); a.currentTime=0; a.play().catch(()=>{}); }catch(e){}
+  try{ if(navigator.vibrate) navigator.vibrate([400,300,400,300]); }catch(e){}
+  clearInterval(ringInterval);
+  ringInterval=setInterval(()=>{ try{ if(navigator.vibrate) navigator.vibrate([400,300,400]); }catch(e){} },1500);
+}
+function stopRing(){
+  try{ let a=document.getElementById("ringTone"); a.pause(); a.currentTime=0; }catch(e){}
+  try{ if(navigator.vibrate) navigator.vibrate(0); }catch(e){}
+  clearInterval(ringInterval);
+}
+// FIX TIMER: Connected হইলেই চলবো, আগে না
+function resetTimer(){
+  callSeconds=0; callConnected=false;
+  clearInterval(callTimerInt);
+  let t=document.getElementById("callTimer"); if(t) t.textContent="00:00";
+}
+function startTimerIfConnected(){
+  if(callConnected) return;
+  callConnected=true;
+  document.getElementById("callStatus").textContent="Connected ✅";
+  clearInterval(callTimerInt);
+  callTimerInt=setInterval(()=>{
+    callSeconds++;
+    let m=String(Math.floor(callSeconds/60)).padStart(2,"0");
+    let s=String(callSeconds%60).padStart(2,"0");
+    document.getElementById("callTimer").textContent=m+":"+s;
+  },1000);
+}
 function initPeer(){
   if(peer) return;
+  if(typeof Peer==="undefined"){ setTimeout(initPeer,1000); return; }
   if(!myUid) return;
-  let peerId = "noortik_" + myUid.replace(/[^a-zA-Z0-9]/g,"_");
-  try{ peer = new Peer(peerId); }catch(e){ return; }
-  peer.on("open", ()=>{ peerReady=true; });
-  peer.on("call", (call)=>{
-    currentCall = call;
-    // Incoming box খোলা থাকলে answerCall এ ধরবো, নাইলে অপেক্ষা করবো
-    if(document.getElementById("incomingBox").style.display==="flex"){
-      // answerCall এ handle হইবো
+  try{
+    peer=new Peer("noortik-"+myUid,{debug:0});
+    peer.on("open",()=>{ console.log("Peer ready"); });
+    peer.on("call",(call)=>{
+      // Receiver এর কাছে কল আসছে
+      incomingCallObj=call;
+      let callerUid=call.peer.replace("noortik-","");
+      incomingFrom=callerUid;
+      db.ref("users/"+callerUid).once("value").then(s=>{
+        let u=s.val()||{};
+        document.getElementById("incPic").src=u.pic||"https://ui-avatars.com/api/?name=U&background=FFD700&color=000";
+        document.getElementById("incName").textContent=u.name||"Unknown";
+        document.getElementById("incomingUI").style.display="flex";
+        document.getElementById("callName").textContent=u.name||"Unknown";
+        startRing();
+        // 30s পর অটো কেটে যাবে
+        setTimeout(()=>{ if(document.getElementById("incomingUI").style.display==="flex") rejectCall(); },30000);
+      });
+    });
+  }catch(e){ console.log("Peer error",e); }
+}
+async function getLocalStream(useBack){
+  let constraints={ audio:true, video:{ facingMode: useBack ? "environment" : "user", width:{ideal:720}, height:{ideal:1280} } };
+  try{
+    let s=await navigator.mediaDevices.getUserMedia(constraints);
+    return s;
+  }catch(e){
+    // পিছনের ক্যামেরা না পাইলে সামনেরটা দিয়া চালাও
+    if(useBack) return await navigator.mediaDevices.getUserMedia({audio:true, video:{facingMode:"user"}});
+    throw e;
+  }
+}
+// FIX BACK CAMERA: পুরান ট্র্যাক বন্ধ কইরা নতুন ট্র্যাক
+async function switchCamera(){
+  if(!localStream) return;
+  try{
+    usingBackCam=!usingBackCam;
+    let newStream=await getLocalStream(usingBackCam);
+    let newVideoTrack=newStream.getVideoTracks()[0];
+    let oldVideoTrack=localStream.getVideoTracks()[0];
+    if(currentCall && currentCall.peerConnection){
+      let sender=currentCall.peerConnection.getSenders().find(s=> s.track && s.track.kind==="video");
+      if(sender) await sender.replaceTrack(newVideoTrack);
     }
-  });
-  peer.on("error", (err)=>{ console.log("Peer error", err.type); });
+    if(oldVideoTrack) oldVideoTrack.stop();
+    localStream.removeTrack(oldVideoTrack);
+    localStream.addTrack(newVideoTrack);
+    document.getElementById("localVideo").srcObject=localStream;
+    alert(usingBackCam ? "পিছনের ক্যামেরা চালু ✅" : "সামনের ক্যামেরা চালু ✅");
+  }catch(e){ alert("ক্যামেরা বদলানো যায় নাই: "+e.message); usingBackCam=!usingBackCam; }
 }
-function getStream(video){
-  return navigator.mediaDevices.getUserMedia({audio:true, video: video ? {facingMode:"user"} : false});
+function showCallUI(name,status){
+  document.getElementById("callUI").style.display="flex";
+  document.getElementById("callName").textContent=name||"Calling...";
+  document.getElementById("callStatus").textContent=status||"Calling...";
+  resetTimer(); // Timer 00:00, Connected না হইলে চলবো না
 }
-function beginCallClock(){callSec=0;clearInterval(callTimer);callTimer=setInterval(()=>{callSec++;let m=Math.floor(callSec/60),s=callSec%60;document.getElementById("callStatus").innerText=`${m}:${s<10?"0"+s:s}`;},1000);}
-function showCallUI(name, status){
-  document.getElementById("callScreen").style.display="flex";
-  document.getElementById("callName").innerText=name;
-  document.getElementById("callStatus").innerText=status||"Connecting...";
-  callSec=0;
-  clearInterval(callTimer);
-  callTimer=setInterval(()=>{ callSec++; let m=Math.floor(callSec/60), s=callSec%60; document.getElementById("callStatus").innerText=`${m}:${s<10?"0"+s:s}`; },1000);
+async function startCallById(){
+  let targetId=document.getElementById("callIdInput").value.trim();
+  if(!targetId) return alert("আগে Call ID লেখো");
+  let snap=await db.ref("users").orderByChild("callId").equalTo(targetId).once("value");
+  let target=null; snap.forEach(c=>{ target=c.val(); });
+  if(!target) return alert("এই Call ID দিয়া কেউ পাওয়া যায় নাই!");
+  if(target.uid===myUid) return alert("নিজেরে কল দেওয়া যাবে না!");
+  startCallTo(target.uid, target.name||"User", target.pic);
 }
-function callUser(targetUid, targetName, targetPic, video){
-  if(!myUid){ alert("আগে Login করো"); return; }
-  if(targetUid===myUid){ alert("নিজেরে কল দেওয়া যাইতো না"); return; }
-  
-  isVideoCall = video !== false;
-  initPeer();
-  showCallUI(targetName, "Calling...");
-  if(typeof db!=="undefined") db.ref("users/"+targetUid+"/incomingCall").set({from:myUid, fromName:myName||"User", fromPic:myPic||"", video:isVideoCall, time:Date.now()});
-  getStream(isVideoCall).then(stream=>{
-    localStream=stream;
-    document.getElementById("localVideo").srcObject=stream;
-    document.getElementById("localVideo").style.display = isVideoCall ? "block" : "none";
-    // Peer Ready না হইলে 1 sec অপেক্ষা
-    setTimeout(()=>{
-      if(!peer) return;
-      let call = peer.call("noortik_"+targetUid.replace(/[^a-zA-Z0-9]/g,"_"), stream);
-      currentCall=call;
-      call.on("stream", (remote)=>{ document.getElementById("remoteVideo").srcObject=remote; document.getElementById("callStatus").innerText="Connected"; beginCallClock(); });
-      call.on("close", ()=>{ endCallUI(); });
-      call.on("error", ()=>{ endCallUI(); });
-    },1000);
-  }).catch(()=>{ alert("Mic / Camera Allow করো"); endCallUI(); });
+async function startCallTo(uid,name,pic){
+  if(!peer) initPeer();
+  try{
+    showCallUI(name,"Ringing... 📞");
+    localStream=await getLocalStream(false); usingBackCam=false;
+    document.getElementById("localVideo").srcObject=localStream;
+    let call=peer.call("noortik-"+uid, localStream);
+    currentCall=call;
+    call.on("stream",(remoteStream)=>{
+      document.getElementById("remoteVideo").srcObject=remoteStream;
+      startTimerIfConnected(); // ✅ ধরলেই টাইমার
+    });
+    call.on("close",()=>{ endCall(true); });
+    call.on("error",()=>{ endCall(true); });
+    // Caller এর জন্য রিং - Receiver ধরলেই বন্ধ
+    startRing();
+    setTimeout(()=>{ if(!callConnected) { stopRing(); } },30000);
+  }catch(e){ alert("Call দেওয়া যায় নাই: "+e.message+" - ক্যামেরা / মাইক Permission দাও"); endCall(true); }
 }
-function listenIncoming(){
-  if(typeof db==="undefined" || !myUid) return;
-  db.ref("users/"+myUid+"/incomingCall").on("value", snap=>{
-    let d=snap.val();
-    if(d && d.from && d.from!==myUid){
-      incomingFrom=d.from; incomingData=d;
-      document.getElementById("incPic").src=d.fromPic||"https://ui-avatars.com/api/?name=User&background=FFD700&color=000";
-      document.getElementById("incName").innerText=d.fromName||"Unknown";
-      document.getElementById("incomingBox").style.display="flex";
-      try{ let a=new Audio("https://actions.google.com/sounds/v1/alarms/phone_alert.ogg"); a.play().catch(()=>{}); }catch(e){}
-    } else {
-      document.getElementById("incomingBox").style.display="none";
-    }
-  });
+async function acceptCall(){
+  if(!incomingCallObj) return;
+  stopRing();
+  document.getElementById("incomingUI").style.display="none";
+  try{
+    showCallUI(document.getElementById("incName").textContent,"Connecting...");
+    localStream=await getLocalStream(false); usingBackCam=false;
+    document.getElementById("localVideo").srcObject=localStream;
+    incomingCallObj.answer(localStream);
+    currentCall=incomingCallObj;
+    currentCall.on("stream",(remoteStream)=>{
+      document.getElementById("remoteVideo").srcObject=remoteStream;
+      startTimerIfConnected();
+    });
+    currentCall.on("close",()=>endCall(true));
+  }catch(e){ alert("ক্যামেরা Permission দাও"); endCall(true); }
 }
-function answerCall(){
-  document.getElementById("incomingBox").style.display="none";
-  isVideoCall = incomingData ? incomingData.video : true;
-  showCallUI(incomingData?.fromName||"Call", "Connected");
-  getStream(isVideoCall).then(stream=>{
-    localStream=stream;
-    document.getElementById("localVideo").srcObject=stream;
-    document.getElementById("localVideo").style.display = isVideoCall ? "block" : "none";
-    if(currentCall){ currentCall.answer(stream); currentCall.on("stream", r=>{ document.getElementById("remoteVideo").srcObject=r; beginCallClock(); }); currentCall.on("close", ()=>endCallUI()); }
-  }).catch(()=>{ alert("Mic / Camera Allow করো"); endCallUI(); });
-  if(typeof db!=="undefined") db.ref("users/"+myUid+"/incomingCall").remove();
-}
-function answerCallAudioOnly(){
-  if(incomingData) incomingData.video=false;
-  answerCall();
-}
-function declineCall(){
-  document.getElementById("incomingBox").style.display="none";
-  if(typeof db!=="undefined") db.ref("users/"+myUid+"/incomingCall").remove();
-  if(currentCall) try{ currentCall.close(); }catch(e){}
-  incomingFrom=null; incomingData=null;
-}
-function endCall(){
-  if(currentCall) try{ currentCall.close(); }catch(e){}
-  if(typeof db!=="undefined" && chatWith && chatWith!=="") db.ref("users/"+chatWith+"/incomingCall").remove();
-  if(typeof db!=="undefined" && incomingFrom) db.ref("users/"+incomingFrom+"/incomingCall").remove();
-  endCallUI();
-}
-function endCallUI(){
-  document.getElementById("callScreen").style.display="none";
-  document.getElementById("incomingBox").style.display="none";
-  clearInterval(callTimer);
-  if(localStream) localStream.getTracks().forEach(t=>t.stop());
-  localStream=null; currentCall=null; incomingFrom=null; incomingData=null;
-  document.getElementById("remoteVideo").srcObject=null;
-  document.getElementById("localVideo").srcObject=null;
+function rejectCall(){
+  stopRing();
+  document.getElementById("incomingUI").style.display="none";
+  if(incomingCallObj){ try{ incomingCallObj.close(); }catch(e){} }
+  incomingCallObj=null;
 }
 function toggleMute(){
   if(!localStream) return;
   isMuted=!isMuted;
-  localStream.getAudioTracks().forEach(t=>t.enabled=!isMuted);
-  document.getElementById("muteBtn").classList.toggle("off", isMuted);
-  document.getElementById("muteBtn").innerText=isMuted?"🔇":"🎤";
+  localStream.getAudioTracks().forEach(t=> t.enabled=!isMuted);
+  document.getElementById("muteBtn").classList.toggle("active",isMuted);
+  document.getElementById("muteBtn").textContent=isMuted?"🔇":"🎤";
 }
 function toggleCam(){
   if(!localStream) return;
   isCamOff=!isCamOff;
-  localStream.getVideoTracks().forEach(t=>t.enabled=!isCamOff);
-  document.getElementById("camBtn2").classList.toggle("off", isCamOff);
+  localStream.getVideoTracks().forEach(t=> t.enabled=!isCamOff);
+  document.getElementById("camBtn").classList.toggle("active",isCamOff);
 }
-let usingFrontCamera=true;
-async function switchCamMode(){
- if(!localStream||!isVideoCall)return;
- try{
-  usingFrontCamera=!usingFrontCamera;
-  const fresh=await navigator.mediaDevices.getUserMedia({video:{facingMode:usingFrontCamera?"user":"environment"},audio:false});
-  const track=fresh.getVideoTracks()[0];
-  const sender=currentCall?.peerConnection?.getSenders().find(x=>x.track?.kind==="video");
-  if(sender)await sender.replaceTrack(track);
-  const old=localStream.getVideoTracks()[0];if(old){localStream.removeTrack(old);old.stop();}
-  localStream.addTrack(track);document.getElementById("localVideo").srcObject=localStream;
- }catch(e){usingFrontCamera=!usingFrontCamera;alert("ক্যামেরা পরিবর্তন করা যায়নি");}
+function endCall(silent){
+  stopRing();
+  clearInterval(callTimerInt); callConnected=false;
+  if(currentCall){ try{ currentCall.close(); }catch(e){} }
+  if(localStream){ localStream.getTracks().forEach(t=>t.stop()); }
+  localStream=null; currentCall=null; incomingCallObj=null;
+  document.getElementById("callUI").style.display="none";
+  document.getElementById("incomingUI").style.display="none";
+  document.getElementById("remoteVideo").srcObject=null;
+  document.getElementById("localVideo").srcObject=null;
 }
-let voiceRecorder=null,voiceChunks=[];
-async function toggleVoiceRecord(){const btn=document.getElementById("voiceBtn");if(voiceRecorder&&voiceRecorder.state==="recording"){voiceRecorder.stop();btn.textContent="🎙";return;}if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){alert("এই ব্রাউজারে ভয়েস মেসেজ সমর্থিত নয়");return;}try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});voiceChunks=[];voiceRecorder=new MediaRecorder(stream);voiceRecorder.ondataavailable=e=>{if(e.data.size)voiceChunks.push(e.data);};voiceRecorder.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(voiceChunks,{type:voiceRecorder.mimeType||"audio/webm"});try{const cid=chatIdFor(myUid,chatWith),key=db.ref("chats/"+cid).push().key,ref=storage.ref("chatAudio/"+cid+"/"+key+".webm");await ref.put(blob);const url=await ref.getDownloadURL();await db.ref("chats/"+cid+"/"+key).set({from:myUid,to:chatWith,text:url,type:"audio",time:Date.now()});}catch(err){alert("ভয়েস পাঠানো যায়নি: "+err.message);}};voiceRecorder.start();btn.textContent="⏹";}catch(e){alert("মাইক্রোফোন ব্যবহারের অনুমতি দিন");}}
-function startCallFromChat(){
-  if(!chatWith){ alert("আগে একজন ব্যবহারকারী নির্বাচন করুন"); return; }
-  callUser(chatWith, chatWithData?.name||"User", chatWithData?.pic||"", true);
+function listenIncoming(){ loadUsersV2(); }
+async function loadUsersV2(){
+  let list=document.getElementById("userList"); if(!list) return;
+  let e=document.getElementById("myIdText"); if(e) e.textContent=myId||"";
+  try{
+    db.ref("users").on("value",(snap)=>{
+      let arr=[]; snap.forEach(c=>{ let u=c.val(); if(u.uid!==myUid) arr.push(u); });
+      if(!arr.length){ list.innerHTML=`<div style="color:#888">এখনো কেউ নাই</div>`; return; }
+      list.innerHTML=arr.map(u=>`
+      <div class="userCard">
+        <img src="${u.pic||''}">
+        <div><div class="uName">${escapeHtml(u.name||'User')}</div><div class="uSub">${u.online?'🟢 Online':'⚪ Offline'} • ${u.callId||''}</div></div>
+        <button class="miniCall" onclick="startCallTo('${u.uid}','${escapeHtml(u.name||'User')}','')">📞 Call</button>
+      </div>`).join("");
+    });
+  }catch(e){}
 }
-// Login হইলেই Peer চালু
-setTimeout(()=>{ if(myUid){ initPeer(); listenIncoming(); } },1500);
-let _oldEnterFree_6 = window.enterFreeV2;
-window.enterFreeV2 = function(){
-  if(_oldEnterFree_6) _oldEnterFree_6();
-  setTimeout(()=>{ initPeer(); listenIncoming(); },800);
+// goV2 এর সাথে inbox জোড়া
+let _oldGoV2_2=goV2;
+goV2=function(page,btn){
+  _oldGoV2_2(page,btn);
+  document.getElementById("inboxPage").style.display="none";
+  if(page==='inbox'){ document.getElementById("inboxPage").style.display="block"; document.getElementById("inboxPage").classList.add("active"); loadUsersV2(); }
+  if(page==='p4') renderHomeV2();
+  if(page==='p6') renderProfileV2();
 };
 </script>
-<!-- ===== পর্ব ৭: Upload + Search - FIXED ===== -->
+<!-- ===== পর্ব ৩ শেষ ===== -->
+ <!-- ===== পর্ব ৪ শুরু - Upload + Search + শেষ ===== -->
 <style>
-#searchPage{display:none;padding:12px}
-#uploadPage{display:none;padding:16px}
-.searchInp{width:100%;background:#1A1A22;border:1px solid #333;color:#fff;padding:13px 14px;border-radius:14px}
-.upBox{border:2px dashed #333;border-radius:18px;padding:28px 12px;text-align:center;background:#14141C}
-.upPreview{width:100%;max-height:340px;object-fit:cover;border-radius:14px;display:none;margin-top:12px}
+#uploadPage,#searchPage{display:none}
+.upWrap{max-width:480px;margin:0 auto;padding:14px 14px 90px}
+.upTitle{font-size:22px;font-weight:900;margin-bottom:12px}
+.upBox{background:#14141C;border:1px solid #1F1F2A;border-radius:18px;padding:16px}
+.upBox input,.upBox textarea{width:100%;background:#0A0A0F;border:1px solid #2A2A35;color:#fff;padding:13px;border-radius:12px;margin-top:10px;font-size:14px}
+.upBox textarea{min-height:80px;resize:none}
+.fileBtn{display:block;text-align:center;background:#1A1A22;border:1px dashed #444;color:#fff;padding:22px;border-radius:14px;margin-top:10px}
+#upPreview{width:100%;border-radius:12px;margin-top:10px;display:none;max-height:320px;object-fit:cover;background:#000}
+.upProgress{height:6px;background:#222;border-radius:10px;overflow:hidden;margin-top:12px;display:none}
+.upProgress div{height:100%;width:0%;background:#FFD700;transition:width .2s}
+.searchInput{width:100%;background:#14141C;border:1px solid #2A2A35;color:#fff;padding:13px 14px;border-radius:14px;font-size:15px}
+.sCard{background:#14141C;border:1px solid #1F1F2A;border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px;margin-top:10px}
+.sCard img{width:46px;height:46px;border-radius:50%;object-fit:cover}
 </style>
-
-<div id="searchPage" class="page">
-  <input id="searchInp" class="searchInp" placeholder="Search User / Video..." oninput="doSearch()">
-  <div id="searchRes" style="margin-top:12px"></div>
-</div>
-
 <div id="uploadPage" class="page">
-<div style="font-size:20px;font-weight:900;margin-bottom:16px">নতুন পোস্ট</div>
-<div style="display:flex;gap:10px;margin-bottom:14px">
-<button class="btnGold" style="flex:1;padding:14px;border:0;border-radius:14px" onclick="document.getElementById('upPhotoFile').click()">📷 ফটো আপলোড</button>
-<button class="btnWhite" style="flex:1;padding:14px;border:0;border-radius:14px" onclick="document.getElementById('upVideoFile').click()">🎬 ভিডিও আপলোড</button></div>
-<input type="file" id="upPhotoFile" accept="image/*" style="display:none" onchange="onUpFile(event,'image')">
-<input type="file" id="upVideoFile" accept="video/*" style="display:none" onchange="onUpFile(event,'video')">
-<div class="upBox"><div id="upHint" style="color:#aaa">গ্যালারি থেকে ছবি অথবা ভিডিও নির্বাচন করুন</div><img id="upPreview" class="upPreview"><video id="upVideoPreview" class="upPreview" controls playsinline></video></div>
-<textarea id="upCaption" placeholder="ক্যাপশন লিখুন..." style="width:100%;background:#1A1A22;border:1px solid #333;color:#fff;padding:13px;border-radius:14px;margin-top:12px;min-height:70px"></textarea>
-<button id="publishBtn" onclick="publishPost()" style="width:100%;background:#FFD700;border:none;padding:14px;border-radius:14px;font-weight:900;margin-top:12px">পোস্ট করুন</button>
-<button onclick="goV2('p4')" style="width:100%;background:#1A1A22;color:#fff;border:1px solid #333;padding:13px;border-radius:14px;margin-top:10px">ফিরে যান</button></div>
-
+<div class="upWrap">
+<div class="upTitle">⬆️ Upload Video</div>
+<div class="upBox">
+<label class="fileBtn" for="upFile">📁 ভিডিও / ছবি বাছো<input type="file" id="upFile" accept="video/*,image/*" hidden onchange="previewUpload(this)"></label>
+<video id="upPreview" controls playsinline></video>
+<img id="upPreviewImg" style="width:100%;border-radius:12px;margin-top:10px;display:none;max-height:320px;object-fit:cover">
+<textarea id="upCaption" placeholder="Caption লেখো... #NoorTik"></textarea>
+<div class="upProgress" id="upProgress"><div id="upProgressFill"></div></div>
+<p id="upStatus" style="color:#888;font-size:12px;margin-top:8px;text-align:center"></p>
+<button class="btnGold" style="margin-top:12px" onclick="uploadVideoV2()">🚀 Post করো</button>
+</div>
+</div>
+</div>
+<div id="searchPage" class="page">
+<div class="upWrap">
+<div class="upTitle">🔍 Search</div>
+<input class="searchInput" id="searchInput" placeholder="নাম / Call ID দিয়া খুঁজো..." oninput="doSearchV2(this.value)">
+<div id="searchResult"></div>
+</div>
+</div>
 <script>
-let upFile=null,upType="image",feedListener=null;
-function onUpFile(e,type){const f=e.target.files&&e.target.files[0];if(!f)return;if(type==="video"&&!f.type.startsWith("video/")){alert("ভিডিও নির্বাচন করুন");return;}if(type==="image"&&!f.type.startsWith("image/")){alert("ছবি নির্বাচন করুন");return;}const max=type==="video"?100:15;if(f.size>max*1024*1024){alert("ফাইল সর্বোচ্চ "+max+"MB হতে পারবে");e.target.value="";return;}upFile=f;upType=type;const p=document.getElementById("upPreview"),v=document.getElementById("upVideoPreview"),url=URL.createObjectURL(f);if(type==="video"){p.style.display="none";v.src=url;v.style.display="block";}else{v.pause();v.style.display="none";p.src=url;p.style.display="block";}document.getElementById("upHint").textContent=f.name;}
-async function publishPost(){
-  if(!upFile){alert("আগে ফটো বা ভিডিও নির্বাচন করুন");return;}
-  if(!auth || !auth.currentUser || !storage || !db){
-    alert("আপনি লগইন অবস্থায় নেই অথবা Firebase Storage চালু হয়নি। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।");
-    return;
-  }
-  const btn=document.getElementById("publishBtn");
-  const hint=document.getElementById("upHint");
-  const file=upFile, type=upType, user=auth.currentUser;
-  btn.disabled=true;
-  const oldHint=hint.textContent;
+let selectedFile=null, selectedType="video";
+function previewUpload(input){
+  let f=input.files[0]; if(!f) return;
+  selectedFile=f;
+  selectedType=f.type.startsWith("image")?"image":"video";
+  let v=document.getElementById("upPreview"), img=document.getElementById("upPreviewImg");
+  let url=URL.createObjectURL(f);
+  if(selectedType==="image"){ v.style.display="none"; img.style.display="block"; img.src=url; }
+  else{ img.style.display="none"; v.style.display="block"; v.src=url; }
+}
+async function uploadVideoV2(){
+  if(!selectedFile) return alert("আগে ভিডিও / ছবি বাছো!");
+  if(!myUid) return alert("আগে লগইন করো!");
+  let caption=document.getElementById("upCaption").value.trim();
+  let status=document.getElementById("upStatus");
+  let prog=document.getElementById("upProgress");
+  let fill=document.getElementById("upProgressFill");
+  status.textContent="আপলোড হচ্ছে..."; prog.style.display="block";
   try{
-    const id=db.ref("posts").push().key;
-    const rawExt=(file.name.split(".").pop()||(type==="video"?"mp4":"jpg"));
-    const ext=rawExt.replace(/[^a-z0-9]/gi,"").toLowerCase() || (type==="video"?"mp4":"jpg");
-    const mime=file.type || (type==="video"?"video/mp4":"image/jpeg");
-    const fileRef=storage.ref().child("posts/"+user.uid+"/"+id+"."+ext);
-    const task=fileRef.put(file,{contentType:mime, customMetadata:{uploadedBy:user.uid}});
-    btn.textContent="আপলোড হচ্ছে ০%";
-    hint.textContent="ফাইল আপলোড হচ্ছে… দয়া করে পেজ বন্ধ করবেন না।";
-    const snap=await new Promise((resolve,reject)=>{
-      task.on("state_changed", function(state){
-        const pct=state.totalBytes ? Math.round((state.bytesTransferred/state.totalBytes)*100) : 0;
-        btn.textContent="আপলোড হচ্ছে "+pct+"%";
-        hint.textContent="আপলোড হচ্ছে… "+pct+"%";
-      }, reject, function(){resolve(task.snapshot);});
+    let fileName="videos/"+myUid+"_"+Date.now()+"_"+selectedFile.name.replace(/[^a-zA-Z0-9.]/g,"_");
+    let ref=storage.ref(fileName);
+    let task=ref.put(selectedFile);
+    task.on("state_changed",(s)=>{
+      let p=Math.round((s.bytesTransferred/s.totalBytes)*100);
+      fill.style.width=p+"%"; status.textContent="আপলোড হচ্ছে... "+p+"%";
     });
-    const url=await snap.ref.getDownloadURL();
-    const post={
-      id:id, uid:user.uid,
-      user:myName || user.displayName || (user.email?user.email.split("@")[0]:"User"),
-      pic:myPic || user.photoURL || "",
-      time:Date.now(),
-      text:document.getElementById("upCaption").value.trim(),
-      mediaUrl:url, type:type, likes:0
-    };
-    await db.ref("posts/"+id).set(post);
-    upFile=null;
+    await task;
+    let url=await ref.getDownloadURL();
+    let newRef=db.ref("videos").push();
+    await newRef.set({
+      uid:myUid, userName:myName, userPic:myPic,
+      url:url, type:selectedType, caption:caption,
+      likeCount:0, createdAt:Date.now()
+    });
+    status.textContent="✅ পোস্ট হইছে!";
     document.getElementById("upCaption").value="";
+    document.getElementById("upFile").value="";
+    selectedFile=null;
     document.getElementById("upPreview").style.display="none";
-    const videoPreview=document.getElementById("upVideoPreview");
-    videoPreview.pause(); videoPreview.removeAttribute("src"); videoPreview.load();
-    videoPreview.style.display="none";
-    document.getElementById("upPhotoFile").value="";
-    document.getElementById("upVideoFile").value="";
-    hint.textContent="আপলোড সম্পন্ন হয়েছে!";
-    goV2("p4");
-    alert("আপনার পোস্ট সফলভাবে আপলোড হয়েছে।");
-  }catch(err){
-    console.error("NoorTik upload error:",err);
-    const code=err && err.code ? err.code : "unknown";
-    let detail=(err && err.message) ? err.message : "অজানা সমস্যা";
-    if(code==="storage/unauthorized") detail="Firebase Storage Rules-এ লগইন করা ব্যবহারকারীর আপলোড অনুমতি নেই।";
-    else if(code==="storage/bucket-not-found") detail="Firebase Storage bucket পাওয়া যায়নি। Firebase Console থেকে Storage চালু করে সঠিক bucket নাম বসাতে হবে।";
-    else if(code==="storage/canceled") detail="আপলোড বাতিল হয়েছে।";
-    else if(code==="storage/retry-limit-exceeded") detail="নেটওয়ার্ক সমস্যায় বারবার চেষ্টা করেও আপলোড শেষ হয়নি।";
-    else if(code==="database/permission-denied") detail="ফাইল Storage-এ উঠেছে, কিন্তু Realtime Database Rules পোস্ট সংরক্ষণ করতে দিচ্ছে না।";
-    alert("পোস্ট আপলোড হয়নি।\nError: "+code+"\nকারণ: "+detail);
-    hint.textContent="আপলোড ব্যর্থ হয়েছে — আবার চেষ্টা করুন।";
-  }finally{
-    btn.disabled=false;
-    btn.textContent="পোস্ট করুন";
+    document.getElementById("upPreviewImg").style.display="none";
+    setTimeout(()=>{ prog.style.display="none"; fill.style.width="0%"; status.textContent=""; goV2('p4'); },800);
+  }catch(e){
+    console.error(e);
+    status.textContent="❌ আপলোড হয় নাই: "+e.message;
+    alert("আপলোড হয় নাই। Firebase Storage Rules দেখো।\n"+e.message);
   }
 }
-async function doSearch(){
-  const q=document.getElementById("searchInp").value.toLowerCase().trim();
-  const box=document.getElementById("searchRes");
-  if(!q){ box.innerHTML=""; return; }
-  if(!auth.currentUser){ box.innerHTML="<div style='padding:20px;color:#999'>প্রথমে Google দিয়ে লগইন করুন</div>"; return; }
-  box.innerHTML="<div style='padding:16px;color:#999'>খোঁজা হচ্ছে…</div>";
+async function doSearchV2(q){
+  let box=document.getElementById("searchResult"); if(!box) return;
+  q=(q||"").trim().toLowerCase();
+  if(q.length<2){ box.innerHTML=`<p style="color:#888;font-size:13px;margin-top:12px">কমপক্ষে ২ অক্ষর লেখো</p>`; return; }
+  box.innerHTML=`<p style="color:#888;font-size:13px;margin-top:12px">খুঁজতেছি...</p>`;
   try{
-    const snap=await db.ref("users").once("value");
-    let html="";
-    snap.forEach(child=>{
-      const u=child.val()||{}, uid=child.key;
-      if(uid===myUid || !u.email) return;
-      const name=String(u.name||"User"), email=String(u.email||"");
-      if(!name.toLowerCase().includes(q) && !email.toLowerCase().includes(q)) return;
-      const safeName=name.replace(/[&<>"']/g, ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-      const pic=String(u.pic||"").replace(/"/g,"%22");
-      html+=`<div class="userRow"><img src="${pic||'https://ui-avatars.com/api/?name=User'}"><div style="flex:1"><b>${safeName}</b><div style="font-size:12px;color:#888">${email.replace(/[&<>"']/g,"")}</div></div><button class="actBtn" onclick="openChat('${uid}','${safeName.replace(/'/g,"&#39;")}','${pic}')">Message</button><button class="followBtn ${followedSet.has(uid)?"done":""}" onclick="toggleFollow('${uid}')">${followedSet.has(uid)?"Following":"Follow"}</button></div>`;
+    let snap=await db.ref("users").once("value");
+    let arr=[]; snap.forEach(c=>{ let u=c.val(); if(u.uid===myUid) return;
+      if((u.name||"").toLowerCase().includes(q) || (u.callId||"").toLowerCase().includes(q)) arr.push(u);
     });
-    box.innerHTML=html||"<div style='padding:24px;text-align:center;color:#999'>কোনো নিবন্ধিত ব্যবহারকারী পাওয়া যায়নি।</div>";
-  }catch(err){ box.innerHTML="<div style='padding:20px;color:#f88'>Search ব্যর্থ হয়েছে। Firebase Rules পরীক্ষা করুন।</div>"; }
+    if(!arr.length){ box.innerHTML=`<p style="color:#888;font-size:13px;margin-top:12px">কেউ পাওয়া যায় নাই</p>`; return; }
+    box.innerHTML=arr.map(u=>`
+    <div class="sCard">
+      <img src="${u.pic||''}">
+      <div style="flex:1"><div style="font-weight:800">${escapeHtml(u.name||'User')}</div><div style="color:#888;font-size:12px">${u.callId||''} • ${u.online?'🟢 Online':'⚪ Offline'}</div></div>
+      <button class="miniCall" onclick="startCallTo('${u.uid}','${escapeHtml(u.name||'User')}')">📞</button>
+    </div>`).join("");
+  }catch(e){ box.innerHTML=""; }
 }
-
-// ===== ফাইনাল goV2 - সব পেজ এক জায়গায় =====
-let _goV2_final_base = window.goV2;
-window.goV2 = function(page,btn){
-  // সব পেজ লুকাও
-  document.querySelectorAll(".page").forEach(p=>{p.classList.remove("active"); p.style.display="none";});
-  if(document.getElementById("inboxPage")) document.getElementById("inboxPage").style.display="none";
-  if(document.getElementById("chatPage")) document.getElementById("chatPage").style.display="none";
-
-  document.querySelectorAll(".navItem").forEach(b=>b.classList.remove("active"));
-  if(btn) btn.classList.add("active");
-
-  if(page==="search"){
-    let el=document.getElementById("searchPage"); el.style.display="block"; el.classList.add("active");
-    document.getElementById("searchRes").innerHTML=""; document.getElementById("searchInp").value="";
-    return;
-  }
-  if(page==="upload"){
-    let el=document.getElementById("uploadPage"); el.style.display="block"; el.classList.add("active");
-    return;
-  }
-  if(page==="inbox"){
-    let el=document.getElementById("inboxPage"); el.style.display="block"; el.classList.add("active");
-    renderInbox(); return;
-  }
-  if(page==="p4"){ let el=document.getElementById("p4"); el.style.display="block"; el.classList.add("active"); renderHome(); return; }
-  if(page==="p6"){ let el=document.getElementById("p6"); el.style.display="block"; el.classList.add("active"); renderProfile(); return; }
+// goV2 এর সাথে Upload + Search জোড়া
+let _oldGoV2_3=goV2;
+goV2=function(page,btn){
+  _oldGoV2_3(page,btn);
+  document.getElementById("uploadPage").style.display="none";
+  document.getElementById("searchPage").style.display="none";
+  if(page==='upload'){ document.getElementById("uploadPage").style.display="block"; document.getElementById("uploadPage").classList.add("active"); }
+  if(page==='search'){ document.getElementById("searchPage").style.display="block"; document.getElementById("searchPage").classList.add("active"); }
+  if(page==='p4') renderHomeV2();
+  if(page==='p6') renderProfileV2();
 };
+// App চালু হইলে Home দেখাও
+document.addEventListener("DOMContentLoaded",()=>{
+  if(auth && auth.currentUser){ renderHomeV2(); renderProfileV2(); }
+});
 </script>
 </body>
 </html>
+<!-- ===== পর্ব ৪ শেষ - পুরা কোড শেষ ===== --> 
