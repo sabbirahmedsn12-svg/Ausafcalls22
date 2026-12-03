@@ -282,5 +282,50 @@ else{try{localStream=await navigator.mediaDevices.getUserMedia({audio:true});}ca
 window.endCall=()=>{clearInterval(callTimerInt);if(localStream) localStream.getTracks().forEach(t=>t.stop());document.getElementById("localVideo").style.display="none";document.getElementById("callPage").style.display="none";};
 window.clearMyChats=async()=>{if(!confirm("তোমার সব চ্যাট ডিলেট হইবো, ঠিক তো?"))return;let snap=await db.ref('chats_v2').get();if(snap.exists()){snap.forEach(c=>{if(c.key.includes(window.currentUser.email.replace(/[^a-z0-9]/gi,''))) db.ref('chats_v2/'+c.key).remove();});}alert("তোমার চ্যাট ডিলেট হইছে!");};
 </script>
+  <script>
+// INBOX NEW DESIGN - উপরে বসাইলেই হবে
+document.addEventListener("DOMContentLoaded", ()=>{
+setTimeout(()=>{
+let inbox=document.getElementById("inboxPage");
+if(!inbox) return;
+inbox.innerHTML=`
+<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 15px">
+<b style="font-size:22px">Inbox</b><span style="font-size:22px">🔍</span>
+</div>
+<div style="display:flex;gap:14px;overflow-x:auto;padding:5px 15px 10px">
+<div style="text-align:center;min-width:68px" onclick="openCreate()"><div style="position:relative"><img src="https://via.placeholder.com/150" style="width:68px;height:68px;border-radius:50%;object-fit:cover"><span style="position:absolute;bottom:0;right:0;background:#00c2ff;color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #fff">+</span></div><div style="font-size:12px;margin-top:4px">Create</div></div>
+<div id="inboxStories" style="display:flex;gap:14px"></div>
+</div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px 15px;background:#f5f5f5" onclick="showPage('inboxPage')">
+<div style="width:48px;height:48px;border-radius:50%;background:#FE2C55;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px">⚡</div>
+<div style="flex:1"><b>Activity & new followers</b><div style="font-size:13px;color:#888" id="activityText">New people followed you</div></div>
+<span style="font-size:18px;color:#888">›</span>
+</div>
+<div style="padding:10px 15px 0"><b style="font-size:17px">Messages</b></div>
+<div id="userList" style="padding:0 15px 90px"></div>
+<div id="friendList" style="display:none"></div>
+`;
+
+// Story গুলা উপরে দেখানো
+let oldLoad = window.loadUsers;
+window.loadUsers = function(){
+if(oldLoad) oldLoad();
+setTimeout(()=>{
+let box=document.getElementById("inboxStories");
+if(!box || !window.allUsers) return;
+box.innerHTML="";
+window.allUsers.slice(0,8).forEach(u=>{
+let div=document.createElement("div");
+div.style.cssText="text-align:center;min-width:68px";
+div.onclick=()=>{ if(window.openChatFromFriend) window.openChatFromFriend(u.uid); else if(window.openChat) window.openChat(u); };
+div.innerHTML=`<div style="position:relative"><img src="${u.photo||'https://via.placeholder.com/150'}" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid #00c2ff;padding:2px"><span style="position:absolute;bottom:2px;right:2px;width:14px;height:14px;background:#00e676;border:2px solid #fff;border-radius:50%"></span></div><div style="font-size:12px;margin-top:4px;white-space:nowrap;overflow:hidden;width:68px;text-overflow:ellipsis">${u.name||'User'}</div>`;
+box.appendChild(div);
+});
+},500);
+};
+if(window.loadUsers) window.loadUsers();
+},800);
+});
+  </script>
 </body>
 </html>
