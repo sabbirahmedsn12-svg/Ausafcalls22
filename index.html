@@ -675,5 +675,49 @@ reader.readAsDataURL(f);
 },1000);
 });
   </script>
+  <script>
+// FINAL - 3 MIN VIDEO - Cloud: d6nlunwu, Preset: chat_app
+const CLOUD_NAME = "d6nlunwu";
+const UPLOAD_PRESET = "chat_app";
+
+document.addEventListener("DOMContentLoaded", ()=>{
+setTimeout(()=>{
+let uploadPage=document.getElementById("videoUploadPage");
+if(!uploadPage) return;
+let closeBtn=uploadPage.querySelector(".closeBtn");
+if(closeBtn) closeBtn.onclick=()=>{ uploadPage.style.display="none"; };
+let upBtns=[...uploadPage.querySelectorAll("div")].filter(d=>d.innerText.includes("Upload Video"));
+upBtns.forEach(btn=>{
+btn.onclick=async()=>{
+let cap=document.getElementById("videoCaptionInput")?.value||"";
+let f=document.getElementById("realVideoInput")?.files[0] || window.selectedVideoFile;
+if(!f){ alert("আগে ভিডিও সিলেক্ট করো!"); return; }
+btn.innerText="Uploading... 0%";
+try{
+let formData=new FormData();
+formData.append("file", f);
+formData.append("upload_preset", UPLOAD_PRESET);
+let xhr=new XMLHttpRequest();
+xhr.open("POST", `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/video/upload`);
+xhr.upload.onprogress=(e)=>{ if(e.lengthComputable){ btn.innerText="Uploading... "+Math.floor(e.loaded/e.total*100)+"%"; } };
+xhr.onload=async()=>{
+let res=JSON.parse(xhr.responseText);
+if(!res.secure_url){ btn.innerText="Upload Video"; alert("Fail: "+(res.error?.message||"Error")); return; }
+let postData={email:(window.currentUser&&window.currentUser.email)?window.currentUser.email:"",name:(window.myData&&window.myData.name)?window.myData.name:"User",photo:(window.myData&&window.myData.photo)?window.myData.photo:"",video:res.secure_url,videoUrl:res.secure_url,caption:cap,likes:0,comments:0,time:Date.now()};
+if(window.db){ await db.ref('videos').push(postData); await db.ref('posts').push(postData); }
+btn.innerText="Upload হইছে! ✅";
+alert("৩ মিনিটের ভিডিও Upload হইছে! Home এ যাইতাছে ✅");
+uploadPage.style.display="none";
+if(window.goBackHome) window.goBackHome();
+setTimeout(()=>{ location.reload(); },800);
+};
+xhr.onerror=()=>{ btn.innerText="Upload Video"; alert("Net সমস্যা!"); };
+xhr.send(formData);
+}catch(e){ btn.innerText="Upload Video"; alert("Error: "+e.message); }
+};
+});
+},1000);
+});
+  </script>
 </body>
 </html>
