@@ -865,5 +865,29 @@ if(window.db) db.ref('videos').on('value', showRealVideos);
 },1500);
 });
   </script>
+  <script>
+// Firebase খুঁজে db বানানো - যে নামেই থাকুক
+setTimeout(()=>{
+// 1. Firebase আছে কিনা দেখা
+if(window.firebase){
+try{
+if(!window.db){
+if(firebase.database){ window.db = firebase.database(); console.log("db বানাইছি firebase.database থেকে"); }
+else if(firebase.firestore){ window.db = firebase.firestore(); console.log("Firestore পাইছি"); }
+}
+}catch(e){ console.log(e); }
+}
+// 2. অন্য নামে থাকলে খোঁজা
+if(!window.db){
+let names=["database","rtdb","fdb","firebaseDB","myDB","realtimeDB"];
+names.forEach(n=>{ if(window[n]) window.db=window[n]; });
+}
+// 3. Result দেখানো
+setTimeout(()=>{
+if(window.db){ alert("Firebase পাইছি ✅ এখন আবার Upload দাও, এবার Home এ দেখবো"); }
+else{ alert("Firebase এখনো পাই নাই। তোমার কোডের উপরে firebaseConfig লেখা জায়গার ছবি দাও"); }
+},500);
+},2000);
+  </script>
 </body>
 </html>
