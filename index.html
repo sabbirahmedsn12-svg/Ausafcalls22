@@ -471,5 +471,100 @@ reader.readAsDataURL(f);
 },1200);
 });
   </script>
+  <style>
+#videoUploadPage{ display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#fff; z-index:10000; overflow-y:auto; padding-bottom:20px; font-family:sans-serif; }
+#videoUploadPage .topbar{ display:flex; align-items:center; gap:10px; padding:14px; font-weight:bold; font-size:18px; }
+#videoUploadPage .closeBtn{ font-size:24px; background:none; border:0; }
+#videoUploadPage .previewBox{ width:100%; height:320px; background:#000; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+#videoUploadPage .previewBox video{ width:100%; height:100%; object-fit:cover; display:none; }
+#videoUploadPage .previewBox .placeholder{ color:#fff; text-align:center; }
+#videoUploadPage .trimRow{ display:flex; justify-content:space-between; padding:10px 16px; font-size:14px; color:#333; }
+#videoUploadPage .captionBox{ margin:10px 16px; }
+#videoUploadPage .captionBox input{ width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; font-size:15px; }
+#videoUploadPage .optBtn{ display:flex; align-items:center; gap:12px; margin:10px 16px; padding:14px; border:1px solid #eee; border-radius:12px; background:#fff; font-size:15px; cursor:pointer; }
+#videoUploadPage .uploadBtn{ margin:16px; padding:15px; background:#FE2C55; color:#fff; text-align:center; border-radius:12px; font-weight:bold; font-size:17px; cursor:pointer; }
+</style>
+
+<div id="videoUploadPage">
+  <div class="topbar"><button class="closeBtn" onclick="closeVideoUploadPage()">×</button> <span>Upload Video</span></div>
+  <div class="previewBox" onclick="document.getElementById('realVideoInput').click()">
+    <video id="videoPreview" controls></video>
+    <div class="placeholder" id="videoPlaceholder"><div style="font-size:48px">▶</div><div>Tap to Select Video</div><div style="font-size:12px;color:#aaa;margin-top:6px">Gallery থেকে ভিডিও নাও</div></div>
+  </div>
+  <div class="trimRow"><span>Trim: <b id="videoTimeLabel">0:00</b></span><span>↔</span></div>
+  <div class="captionBox"><input id="videoCaptionInput" placeholder="Write caption..."></div>
+  <div class="optBtn" onclick="document.getElementById('realVideoInput').click()">🎬 <span>Select Video from Gallery</span><span style="margin-left:auto">›</span></div>
+  <div class="optBtn" onclick="selectMusicNow()">🎵 <span id="musicLabel">Add Music</span><span style="margin-left:auto">›</span></div>
+  <div class="optBtn" onclick="addHashtagNow()">#️⃣ <span id="hashtagLabel">Add Hashtag</span><span style="margin-left:auto">›</span></div>
+  <div class="uploadBtn" onclick="uploadVideoFinal()">Upload Video</div>
+</div>
+
+<input type="file" id="realVideoInput" accept="video/*" style="display:none">
+<input type="file" id="realMusicInput" accept="audio/*" style="display:none">
+
+<script>
+// হুবহু ডিজাইনের Video Upload Page - সব বাটন কাজ করবো
+let selectedVideoFile=null;
+let selectedMusicName="";
+
+window.openVideoUploadPage=()=>{
+document.getElementById("videoUploadPage").style.display="block";
+};
+window.closeVideoUploadPage=()=>{
+document.getElementById("videoUploadPage").style.display="none";
+};
+
+// নিচের + বাটনটারে এই পেজের সাথে লাগানো
+setTimeout(()=>{
+let vb=document.getElementById("videoUploadBtn");
+if(vb) vb.onclick=()=>window.openVideoUploadPage();
+},500);
+
+document.getElementById("realVideoInput").onchange=(e)=>{
+let f=e.target.files[0]; if(!f) return;
+selectedVideoFile=f;
+let url=URL.createObjectURL(f);
+let v=document.getElementById("videoPreview");
+v.src=url; v.style.display="block";
+document.getElementById("videoPlaceholder").style.display="none";
+v.onloadedmetadata=()=>{ document.getElementById("videoTimeLabel").textContent="0:"+Math.floor(v.duration%60); };
+};
+
+window.selectMusicNow=()=>{
+let m=prompt("গানের নাম লেখো (যেমন: Arijit Singh - Tum Se Hi):");
+if(m){ selectedMusicName=m; document.getElementById("musicLabel").textContent="🎵 "+m; }
+};
+
+window.addHashtagNow=()=>{
+let h=prompt("Hashtag লেখো (যেমন: #fyp):");
+if(h){
+let cap=document.getElementById("videoCaptionInput");
+cap.value=cap.value+" "+h;
+document.getElementById("hashtagLabel").textContent=h+" যোগ হইছে ✅";
+}
+};
+
+window.uploadVideoFinal=async()=>{
+if(!selectedVideoFile){ alert("আগে ভিডিও সিলেক্ট করো!"); return; }
+let cap=document.getElementById("videoCaptionInput").value;
+alert("Video Upload হচ্ছে... কাটবা না।");
+let reader=new FileReader();
+reader.onload=async()=>{
+try{
+let base64Data=reader.result;
+let myName=(window.myData&&window.myData.name)?window.myData.name:"User";
+let myPhoto=(window.myData&&window.myData.photo)?window.myData.photo:"";
+let myEmail=(window.currentUser&&window.currentUser.email)?window.currentUser.email:"";
+let postData={email:myEmail,name:myName,photo:myPhoto,video:base64Data,caption:cap,music:selectedMusicName,likes:0,comments:0,time:Date.now()};
+await db.ref('videos').push(postData);
+await db.ref('posts').push(postData);
+alert("Video Upload হইছে! ✅ Feed এ দেখো");
+window.closeVideoUploadPage();
+setTimeout(()=>{ location.reload(); },800);
+}catch(e){ alert("Error: "+e.message); }
+};
+reader.readAsDataURL(selectedVideoFile);
+};
+</script>
 </body>
 </html>
