@@ -387,5 +387,89 @@ if(act){ act.onclick=()=>{ alert("যারা তোমাকে Follow কর�
 },1000);
 });
   </script>
+  <script>
+// STORY VIEWER - WhatsApp / TikTok মতো
+document.addEventListener("DOMContentLoaded", ()=>{
+setTimeout(()=>{
+
+// 1. ফুল স্ক্রিন Story দেখার বক্স বানানো
+if(!document.getElementById("storyViewer")){
+let v=document.createElement("div");
+v.id="storyViewer";
+v.style.cssText="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:9999;flex-direction:column";
+v.innerHTML=`
+<div style="display:flex;align-items:center;gap:10px;padding:12px;color:#fff">
+<img id="svPhoto" style="width:42px;height:42px;border-radius:50%;object-fit:cover">
+<div style="flex:1"><b id="svName" style="font-size:16px"></b><div id="svTime" style="font-size:12px;color:#ccc"></div></div>
+<button onclick="document.getElementById('storyViewer').style.display='none'" style="background:none;border:0;color:#fff;font-size:28px">×</button>
+</div>
+<div id="svProgress" style="height:4px;background:#333;margin:0 10px"><div id="svBar" style="height:100%;width:0%;background:#fff"></div></div>
+<div style="flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden" onclick="document.getElementById('storyViewer').style.display='none'">
+<img id="svImg" style="max-width:100%;max-height:100%;object-fit:contain;display:none">
+<video id="svVideo" controls autoplay style="max-width:100%;max-height:100%;display:none"></video>
+</div>
+<div style="padding:15px;text-align:center;color:#fff;font-size:13px">Reply - ❤️ 😍 🔥</div>
+`;
+document.body.appendChild(v);
+}
+
+// 2. Story খোলার ফাংশন
+window.openStoryViewer=(s)=>{
+let v=document.getElementById("storyViewer");
+document.getElementById("svPhoto").src=s.photo||"https://via.placeholder.com/150";
+document.getElementById("svName").textContent=s.name||"User";
+document.getElementById("svTime").textContent="Just now";
+let img=document.getElementById("svImg"), vid=document.getElementById("svVideo");
+if(s.type==="vid"){ img.style.display="none"; vid.style.display="block"; vid.src=s.data; }
+else{ vid.style.display="none"; vid.pause(); img.style.display="block"; img.src=s.data; }
+v.style.display="flex";
+let bar=document.getElementById("svBar"); bar.style.width="0%";
+let w=0; let timer=setInterval(()=>{ w+=2; bar.style.width=w+"%"; if(w>=100){ clearInterval(timer); v.style.display="none"; } },100);
+};
+
+// 3. Inbox এর উপরে আসল Story গুলা দেখানো (Firebase থেকে)
+window.loadInboxRealStories=async()=>{
+let box=document.getElementById("inboxStories"); if(!box) return;
+try{
+let snap=await db.ref('stories').once('value');
+let arr=[]; snap.forEach(c=>{ arr.push(c.val()); });
+arr.reverse();
+box.innerHTML="";
+arr.slice(0,12).forEach(s=>{
+let div=document.createElement("div");
+div.style.cssText="text-align:center;min-width:68px";
+div.onclick=()=>window.openStoryViewer(s);
+div.innerHTML=`<div style="position:relative"><img src="${s.photo||'https://via.placeholder.com/150'}" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid #FE2C55;padding:2px"></div><div style="font-size:12px;margin-top:4px;white-space:nowrap;overflow:hidden;width:68px;text-overflow:ellipsis">${(s.name||'User').split(' ')[0]}</div>`;
+box.appendChild(div);
+});
+}catch(e){}
+};
+window.loadInboxRealStories();
+setInterval(window.loadInboxRealStories,5000);
+
+// 4. Story আপলোডের পর Inbox এর Story তে দেখানো, Home এ না
+let inp=document.getElementById("storyFileFix");
+if(inp){
+inp.onchange=async()=>{
+let f=inp.files[0]; if(!f) return;
+alert("Story Upload হচ্ছে...");
+let storyKind="pic"; if(f.type.startsWith("video/")) storyKind="vid";
+let reader=new FileReader();
+reader.onload=async()=>{
+let base64Data=reader.result;
+let myName=(window.myData&&window.myData.name)?window.myData.name:"User";
+let myPhoto=(window.myData&&window.myData.photo)?window.myData.photo:"";
+let myEmail=(window.currentUser&&window.currentUser.email)?window.currentUser.email:"";
+await db.ref('stories').push({email:myEmail,name:myName,photo:myPhoto,data:base64Data,[STRIPPED]
+alert("Story হইছে! ✅ Inbox এর উপরে দেখো");
+window.loadInboxRealStories();
+};
+reader.readAsDataURL(f);
+};
+}
+
+},1200);
+});
+  </script>
 </body>
 </html>
