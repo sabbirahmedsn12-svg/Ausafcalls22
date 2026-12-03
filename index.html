@@ -327,5 +327,65 @@ if(window.loadUsers) window.loadUsers();
 },800);
 });
   </script>
+  <script>
+// FIX - Back + Story Upload + My Photo
+document.addEventListener("DOMContentLoaded", ()=>{
+setTimeout(()=>{
+// 1. Back বাটন যোগ করা
+let inbox=document.getElementById("inboxPage");
+if(inbox){
+let head=inbox.querySelector("div");
+if(head && !document.getElementById("inboxBackBtn")){
+head.innerHTML=`<div style="display:flex;align-items:center;gap:10px"><button id="inboxBackBtn" onclick="showPage('homePage')" style="font-size:24px;background:none;border:0">←</button><b style="font-size:22px">Inbox</b></div><span style="font-size:22px">🔍</span>`;
+}
+}
+
+// 2. আমার ফটো দেখানো + Create ঠিক করা
+let createImg=document.querySelector("#inboxPage img");
+function setMyPhoto(){
+let myPhoto = (window.currentUser && window.currentUser.photoURL) ? window.currentUser.photoURL : (window.myData && window.myData.photo ? window.myData.photo : "");
+let img=document.querySelector("#inboxPage img");
+if(img && myPhoto){ img.src=myPhoto; }
+}
+setMyPhoto(); setTimeout(setMyPhoto,1500); setTimeout(setMyPhoto,3000);
+
+// 3. Gallery খোলা + Story আপলোড
+let fileInput=document.getElementById("storyFileFix");
+if(!fileInput){
+fileInput=document.createElement("input");
+fileInput.id="storyFileFix"; fileInput.type="file"; fileInput.accept="image/*,video/*"; fileInput.style.display="none";
+document.body.appendChild(fileInput);
+fileInput.onchange=async()=>{
+let f=fileInput.files[0]; if(!f) return;
+alert("Upload হচ্ছে, একটু অপেক্ষা করো...");
+try{
+let storyKind="pic"; if(f.type.startsWith("video/")) storyKind="vid";
+let reader=new FileReader();
+reader.onload=async()=>{
+let base64Data=reader.result;
+let myName=(window.myData&&window.myData.name)?window.myData.name:"User";
+let myPhoto=(window.myData&&window.myData.photo)?window.myData.photo:"";
+let myEmail=(window.currentUser&&window.currentUser.email)?window.currentUser.email:"";
+await db.ref('stories').push({email:myEmail,name:myName,photo:myPhoto,data:base64Data,sk:storyKind});
+alert("Story আপলোড হইছে! ✅");
+if(window.loadStories) window.loadStories();
+};
+reader.readAsDataURL(f);
+}catch(e){ alert("Error: "+e.message); }
+};
+}
+
+// Create বাটন ঠিক করা
+window.openCreate=()=>{ document.getElementById("storyFileFix").click(); };
+let createBox=document.querySelector("#inboxPage div[onclick='openCreate()']");
+if(createBox){ createBox.onclick=()=>{ document.getElementById("storyFileFix").click(); }; }
+
+// Activity তে ক্লিক করলে Followers দেখাবে
+let act=document.querySelector("#inboxPage div[onclick=\"showPage('inboxPage')\"]");
+if(act){ act.onclick=()=>{ alert("যারা তোমাকে Follow করছে তারা এখানে দেখাবে"); }; }
+
+},1000);
+});
+  </script>
 </body>
 </html>
