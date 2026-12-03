@@ -799,5 +799,71 @@ if(window.db){ db.ref('videos').on('value', ()=>{ loadRealVideos(); }); }
 },1200);
 });
   </script>
+  <script>
+// FINAL FIX - ভিডিও আছে কিনা Check + Home এ জোর কইরা দেখানো
+document.addEventListener("DOMContentLoaded", ()=>{
+setTimeout(()=>{
+
+// 1. উপরে একটা Check বাটন বানানো - তুমি নিজে দেখতে পারবা
+if(!document.getElementById("checkVideoBtn")){
+let cb=document.createElement("div");
+cb.id="checkVideoBtn";
+cb.innerText="🔍 ভিডিও Check করো";
+cb.style.cssText="position:fixed;top:60px;right:10px;background:#FE2C55;color:#fff;padding:8px 12px;border-radius:20px;z-index:99999;font-size:13px;";
+cb.onclick=async()=>{
+if(!window.db){ alert("Firebase (db) পাইতাছি না! তোমার Firebase কোডে db নামে কিছু নাই"); return; }
+let s1=await db.ref('videos').once('value');
+let s2=await db.ref('posts').once('value');
+let v1=s1.val()?Object.values(s1.val()).length:0;
+let v2=s2.val()?Object.values(s2.val()).length:0;
+alert("Firebase এ আছে:\nVideos: "+v1+" টা\nPosts: "+v2+" টা\n\nযদি 0 দেখায়, মানে Upload Firebase এ যায় নাই।");
+};
+document.body.appendChild(cb);
+}
+
+// 2. আসল ভিডিও Home এ জোর কইরা দেখানো
+async function showRealVideos(){
+if(!window.db) return;
+let snap=await db.ref('videos').once('value');
+let data=snap.val();
+if(!data){ console.log("Firebase এ কোনো ভিডিও নাই"); return; }
+let videos=Object.values(data).sort((a,b)=>b.time-a.time);
+
+// Following / For You এর নিচের জায়গাটা খোঁজা
+let feedArea=document.getElementById("realFeed");
+if(!feedArea){
+feedArea=document.createElement("div");
+feedArea.id="realFeed";
+feedArea.style.cssText="width:100%;margin-top:5px;";
+// For You লেখার নিচে বসানো
+let topBar=document.body;
+topBar.insertBefore(feedArea, topBar.children[1] || null);
+// নিচের Home বাটনের উপরে যাতে থাকে
+}
+feedArea.innerHTML="";
+videos.forEach(v=>{
+let url=v.videoUrl||v.video||"";
+if(!url) return;
+let card=document.createElement("div");
+card.style.cssText="width:100%;height:75vh;background:#000;position:relative;margin-bottom:5px;";
+card.innerHTML=`
+<video src="${url}" controls autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover"></video>
+<div style="position:absolute;bottom:80px;left:12px;color:#fff;z-index:5;text-shadow:1px 1px 3px #000">
+<div style="font-weight:bold">@${v.name||"User"}</div>
+<div>${v.caption||""}</div>
+</div>
+<div style="position:absolute;right:12px;bottom:90px;color:#fff;text-align:center;z-index:5">
+<div style="font-size:28px">❤️</div><div>${v.likes||0}</div>
+</div>`;
+feedArea.appendChild(card);
+});
+}
+showRealVideos();
+setTimeout(showRealVideos, 2000);
+if(window.db) db.ref('videos').on('value', showRealVideos);
+
+},1500);
+});
+  </script>
 </body>
 </html>
