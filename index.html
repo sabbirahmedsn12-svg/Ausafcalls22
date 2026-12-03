@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoorTik</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#000;color:#fff;overflow:hidden}
+button{cursor:pointer}
+#splash{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100}
+#splash .logo{font-size:56px;font-weight:900}
+#splash .logo span{color:#FE2C55}
+#splash .load{width:130px;height:3px;background:#333;margin-top:22px;border-radius:10px;overflow:hidden}
+#splash .load div{width:0;height:100%;background:#FE2C55;transition:width 3s}
+#homePage{display:none;height:100vh}
+.feed-top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:center;gap:22px;padding:14px;z-index:10;font-size:17px}
+.feed-top span{color:#bbb}
+.feed-top span.active{color:#fff;border-bottom:2px solid #fff}
+.video-feed{height:100vh;overflow-y:scroll;scroll-snap-type:y mandatory}
+.feed-item{height:100vh;position:relative;background:#111}
+.feed-item img{width:100%;height:100%;object-fit:cover}
+.feed-right{position:absolute;right:10px;bottom:115px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.feed-right img{width:50px;height:50px;border-radius:50%;border:2px solid #fff;object-fit:cover}
+.feed-bottom{position:absolute;left:12px;bottom:115px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:10px 0 14px;border-top:1px solid #222;z-index:30}
+.bottom div{text-align:center;font-size:12px;color:#aaa;min-width:64px;padding:6px}
+.bottom .ic{font-size:28px;display:block}
+.bottom .plus-btn{background:#fff;color:#000;border-radius:10px;padding:4px 14px;font-size:22px;font-weight:900}
+.bottom .active{color:#fff;font-weight:900}
+#loginPage{display:none;position:fixed;inset:0;background:#fff;color:#000;z-index:40;overflow-y:auto;padding-bottom:20px}
+.l-box{padding:10px 22px;text-align:center}
+.l-logo{font-size:42px;font-weight:900;margin:25px 0 30px}
+.l-logo span{color:#FE2C55}
+.l-btn{width:100%;padding:17px;border:1px solid #ddd;border-radius:40px;background:#fff;font-size:16px;margin-bottom:14px}
+#emailBox{display:none;margin-top:10px}
+#emailBox input{width:100%;padding:15px;border:1px solid #ddd;border-radius:30px;outline:none;margin-top:8px}
+#emailBox button{width:100%;padding:15px;border:0;border-radius:30px;background:#000;color:#fff;font-weight:700;margin-top:10px}
+#msg{color:#FE2C55;min-height:20px}
+#profileReal{display:none;position:fixed;inset:0;background:#fff;color:#000;z-index:40;overflow-y:auto;padding-bottom:90px}
+#coverImg{width:100%;height:160px;object-fit:cover;background:#eee}
+.p-info{padding:5px 16px}
+.p-row{display:flex;justify-content:space-between;align-items:flex-start}
+.p-row img{width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid #FE2C55}
+.p-stats{display:flex;gap:26px;margin:14px 0}
+.p-btns{display:flex;gap:10px}
+.p-btns button{flex:1;padding:15px;border-radius:30px;font-weight:700;border:0;font-size:16px}
+.p-btns .edit{background:#f1f1f1;color:#000}
+.p-btns .logout{background:#000;color:#fff}
+</style>
+</head>
+<body>
+<div id="splash"><div class="logo">Noor<span>Tik</span></div><div class="load"><div id="loadBar"></div></div></div>
+<div id="homePage">
+<div class="feed-top"><span onclick="switchTab(this)">Following</span><span class="active" onclick="switchTab(this)">For You</span></div>
+<div class="video-feed"><div class="feed-item"><img src="https://via.placeholder.com/400x800"><div class="feed-right"><img src="https://via.placeholder.com/150"><div>❤️<br>12K</div><div>💬<br>1K</div><div>↗<br>500</div></div><div class="feed-bottom"><b>@noortik</b><p>NoorTik এ স্বাগতম</p></div></div></div>
+<div class="bottom">
+<div class="active" onclick="goHome()"><span class="ic">🏠</span>Home</div>
+<div onclick="alert('Friends পরে')"><span class="ic">👥</span>Friends</div>
+<div onclick="alert('Upload পরে')"><span class="ic plus-btn">＋</span></div>
+<div onclick="openInbox()"><span class="ic">💬</span>Inbox</div>
+<div onclick="openProfile()"><span class="ic">👤</span>Profile</div>
+</div>
+</div>
+<div id="loginPage">
+<div style="padding:14px;font-size:30px" onclick="closeLogin()">‹</div>
+<div class="l-box"><div class="l-logo">Noor<span>Tik</span></div>
+<button class="l-btn" id="googleBtn"><b>Continue with Google</b></button>
+<button class="l-btn" onclick="document.getElementById('emailBox').style.display='block'"><b>Continue with email</b></button>
+<div id="emailBox"><input id="emailInput" placeholder="Gmail"><input id="passInput" type="password" placeholder="Password"><button id="emailLoginBtn"><b>Log in / Create</b></button></div>
+<div id="msg"></div>
+</div>
+</div>
+<div id="profileReal">
+<div style="display:flex;justify-content:space-between;padding:14px 16px;align-items:center"><div style="font-size:30px" onclick="closeProfile()">‹</div><div style="font-weight:700;background:#f1f1f1;padding:10px 16px;border-radius:25px" onclick="openEdit()">Edit profile</div></div>
+<img id="coverImg" src="https://via.placeholder.com/600x200">
+<div class="p-info"><div class="p-row"><div><h1 id="uName">User</h1><p id="uUser">@user</p><p id="uEmail"></p></div><img id="uPic" src="https://via.placeholder.com/150"></div>
+<p id="uBio" style="margin-top:10px;color:#333"></p>
+<div class="p-stats"><div><b>0</b><br><span>Following</span></div><div><b>0</b><br><span>Followers</span></div><div><b>0</b><br><span>Likes</span></div></div>
+<div class="p-btns"><button class="edit" onclick="openEdit()">Edit profile</button><button class="logout" onclick="logout()">Log out</button></div>
+<p style="margin-top:14px;color:#25D366;font-size:14px">✅ Gmail দিয়া রিয়েল লগইন</p>
+<button onclick="clearMyChats()" style="width:100%;padding:14px;border-radius:25px;border:1px solid #ddd;background:#fff;font-weight:700;margin-top:12px">🗑️ আমার চ্যাট ডিলেট</button>
+</div>
+</div>
+<style>
+#inboxPage{display:none;position:fixed;inset:0;background:#fff;color:#000;z-index:40;padding-bottom:80px;overflow-y:auto}
+.userRow{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.userRow img{width:54px;height:54px;border-radius:50%;object-fit:cover}
+#chatPage{display:none;position:fixed;inset:0;background:#fff;color:#000;z-index:50;flex-direction:column}
+.msg{max-width:78%;padding:11px 14px;border-radius:18px;font-size:15px;word-break:break-word}
+.msg.mine{align-self:flex-end;background:#FE2C55;color:#fff}
+.msg.other{align-self:flex-start;background:#fff;color:#000;box-shadow:0 1px 3px #ddd}
+.msg img{max-width:100%;border-radius:12px}
+#editPage{display:none;position:fixed;inset:0;background:#fff;color:#000;z-index:60;overflow-y:auto;padding-bottom:30px}
+.e-cover img{width:100%;height:180px;object-fit:cover;background:#ddd}
+.e-ava img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #fff}
+.e-field{padding:10px 16px}
+.e-field input,.e-field textarea{width:100%;padding:14px;border:1px solid #ddd;border-radius:15px;margin-top:6px;outline:none;font-size:15px}
+#callPage{display:none;position:fixed;inset:0;background:#111;color:#fff;z-index:90;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#callPage img{width:110px;height:110px;border-radius:50%;object-fit:cover}
+#storyViewer{display:none;position:fixed;inset:0;background:#000;z-index:80;align-items:center;justify-content:center;flex-direction:column}
+</style>
+
+<div id="inboxPage">
+<div style="display:flex;justify-content:space-between;padding:14px 16px;align-items:center"><div style="font-size:28px" onclick="goHome()">‹</div><b style="font-size:19px">Inbox</b><div>✏️</div></div>
+<div style="display:flex;gap:14px;padding:5px 16px;overflow-x:auto">
+<div style="text-align:center;min-width:60px" onclick="document.getElementById('storyInput').click()"><img id="myStoryPic" src="https://via.placeholder.com/150" style="width:60px;height:60px;border-radius:50%;border:2px solid #FE2C55;object-fit:cover"><br><span style="font-size:11px">Your story +</span></div>
+<div id="storyList" style="display:flex;gap:14px"></div>
+</div>
+<input type="file" id="storyInput" accept="image/*,video/*" hidden>
+<div style="padding:12px 16px"><b>Messages</b></div>
+<div id="userList"></div>
+<p id="inboxMsg" style="text-align:center;color:#888;padding:20px">লোড হইতাছে...</p>
+<div style="padding:15px"><input id="searchEmail" placeholder="তার Gmail" style="width:100%;padding:14px;border:1px solid #ddd;border-radius:25px;outline:none"><button onclick="startChatByEmail()" style="width:100%;padding:15px;border:0;background:#000;color:#fff;border-radius:25px;margin-top:8px;font-weight:700;font-size:16px">Chat শুরু করো</button></div>
+</div>
+
+<div id="chatPage">
+<div style="display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #eee"><div style="font-size:26px" onclick="closeChat()">‹</div><img id="chatPic" src="https://via.placeholder.com/150" style="width:42px;height:42px;border-radius:50%;object-fit:cover"><div style="flex:1"><b id="chatName">User</b><div id="chatEmail" style="font-size:12px;color:#888"></div></div><button onclick="startCall('audio')" style="font-size:22px;padding:8px;border-radius:50%;border:0;background:#f1f1f1">📞</button><button onclick="startCall('video')" style="font-size:22px;padding:8px;border-radius:50%;border:0;background:#f1f1f1">📹</button></div>
+<div id="chatMessages" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f9f9f9"></div>
+<div style="display:flex;gap:8px;padding:10px;border-top:1px solid #eee;align-items:center"><button onclick="document.getElementById('galleryInput').click()" style="width:48px;height:48px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:20px">🖼️</button><input type="file" id="galleryInput" accept="image/*" hidden><input id="chatInput" placeholder="Message..." style="flex:1;padding:14px;border:1px solid #ddd;border-radius:25px;outline:none"><button id="voiceBtn" style="width:48px;height:48px;border-radius:50%;border:0;background:#000;color:#fff;font-size:20px">🎤</button><button onclick="sendMsg()" style="width:50px;height:50px;border-radius:50%;border:0;background:#FE2C55;color:#fff;font-size:20px">➤</button></div>
+<p style="font-size:11px;color:#888;text-align:center">মেসেজ চাইপা ধরলে ডিলেট • 🎤 চাইপা ধরলে ভয়েস</p>
+</div>
+
+<div id="editPage">
+<div style="display:flex;justify-content:space-between;padding:14px 16px;align-items:center;border-bottom:1px solid #eee"><div onclick="closeEdit()" style="font-size:26px">‹</div><b>Edit profile</b><button onclick="saveProfile()" style="border:0;background:#FE2C55;color:#fff;padding:10px 18px;border-radius:25px;font-weight:700">Save</button></div>
+<div class="e-cover" style="position:relative"><img id="eCover" src="https://via.placeholder.com/600x200"><button onclick="document.getElementById('coverInput').click()" style="position:absolute;bottom:10px;right:10px;background:#000;color:#fff;border:0;padding:10px 14px;border-radius:20px">Change background</button><input type="file" id="coverInput" accept="image/*" hidden></div>
+<div class="e-ava" style="position:relative;width:110px;margin:-40px auto 10px;text-align:center"><img id="ePic" src="https://via.placeholder.com/150"><button onclick="document.getElementById('photoInput').click()" style="position:absolute;bottom:5px;right:0;background:#000;color:#fff;border:0;width:32px;height:32px;border-radius:50%">📷</button><input type="file" id="photoInput" accept="image/*" hidden><div style="font-weight:700;margin-top:4px">Change photo</div></div>
+<div class="e-field"><label>Name</label><input id="editName" placeholder="Name"></div>
+<div class="e-field"><label>Username</label><input id="editUser" placeholder="username"></div>
+<div class="e-field"><label>Link</label><div style="display:flex;gap:8px"><input id="editLink" readonly><button onclick="copyLink()" style="background:#000;color:#fff;border:0;padding:0 16px;border-radius:15px;font-weight:700">Copy</button></div></div>
+<div class="e-field"><label>Bio</label><textarea id="editBio" rows="3" placeholder="Bio লিখো..."></textarea></div>
+</div>
+
+<div id="callPage"><img id="callPic" src="https://via.placeholder.com/150"><h2 id="callName">User</h2><p id="callType">Audio...</p><p id="callTimer">00:00</p><video id="localVideo" autoplay muted playsinline style="width:220px;height:160px;background:#000;border-radius:15px;display:none"></video><button onclick="endCall()" style="background:#f00;color:#fff;border:0;padding:16px 30px;border-radius:30px;font-size:18px;font-weight:700">📞 কাটো</button></div>
+<div id="storyViewer"><div id="storyContent" style="display:flex;justify-content:center;width:100%"></div><p id="storyText" style="color:#fff;margin-top:10px"></p><button onclick="document.getElementById('storyViewer').style.display='none'" style="margin-top:14px;padding:12px 24px;border-radius:25px;border:0;background:#fff;font-weight:700">Close</button></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+document.getElementById("loadBar").style.width="100%";
+setTimeout(()=>{document.getElementById("splash").style.display="none";document.getElementById("homePage").style.display="block";},3000);
+function switchTab(el){document.querySelectorAll(".feed-top span").forEach(s=>s.classList.remove("active"));el.classList.add("active");}
+function goHome(){["loginPage","profileReal","inboxPage","chatPage","editPage"].forEach(id=>document.getElementById(id).style.display="none");document.getElementById("homePage").style.display="block";}
+function closeLogin(){document.getElementById("loginPage").style.display="none";}
+function closeProfile(){document.getElementById("profileReal").style.display="none";}
+function closeChat(){document.getElementById("chatPage").style.display="none";}
+function closeEdit(){document.getElementById("editPage").style.display="none";}
+function openProfile(){if(window.currentUser){document.getElementById("profileReal").style.display="block";}else{document.getElementById("loginPage").style.display="block";}}
+const firebaseConfig={apiKey:"AIzaSyAqjh0wVy12bg8ZqOExgd23nKz1bMsLpo8",authDomain:"noortik-fb633.firebaseapp.com",databaseURL:"https://noortik-fb633-default-rtdb.firebaseio.com",projectId:"noortik-fb633",storageBucket:"noortik-fb633.firebasestorage.app",messagingSenderId:"634756583073",appId:"1:634756583073:web:390cb8b669409c55302ae0"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const db=firebase.database();
+const provider=new firebase.auth.GoogleAuthProvider();
+window.currentUser=null;
+let myData={};
+let currentChatId=null;
+let currentChatUser=null;
+let mediaRecorder=null;
+let audioChunks=[];
+let callTimerInt=null;
+let callSec=0;
+let localStream=null;
+document.getElementById("googleBtn").onclick=async()=>{try{await auth.signInWithPopup(provider);}catch(e){alert(e.message);document.getElementById("msg").innerText=e.message;}};
+document.getElementById("emailLoginBtn").onclick=async()=>{
+let e=document.getElementById("emailInput").value.trim();
+let p=document.getElementById("passInput").value;
+if(!e||!p){document.getElementById("msg").innerText="Gmail + Password দাও";return;}
+document.getElementById("msg").innerText="লোড হইতাছে...";
+try{await auth.signInWithEmailAndPassword(e,p);}
+catch(err){try{await auth.createUserWithEmailAndPassword(e,p);}catch(er){alert(er.message);document.getElementById("msg").innerText=er.message;}}
+};
+window.logout=()=>auth.signOut();
+auth.onAuthStateChanged(async(user)=>{
+window.currentUser=user;
+if(user){
+let snap=await db.ref('users_v2/'+user.uid).get();
+let old=snap.exists()?snap.val():{};
+myData={name:old.name||user.displayName||user.email.split("@")[0],username:old.username||('user'+user.uid.slice(0,8)),email:user.email,photo:old.photo||user.photoURL||"",cover:old.cover||"",bio:old.bio||"Everyone will support the new ID, I am new in this ID."};
+await db.ref('users_v2/'+user.uid).set(myData);
+document.getElementById("loginPage").style.display="none";
+document.getElementById("profileReal").style.display="block";
+refreshProfile();loadUsers();loadStories();
+}else{document.getElementById("profileReal").style.display="none";}
+});
+function refreshProfile(){
+document.getElementById("uName").innerText=myData.name;
+document.getElementById("uUser").innerText="@"+myData.username;
+document.getElementById("uEmail").innerText=myData.email;
+document.getElementById("uBio").innerText=myData.bio;
+document.getElementById("uPic").src=myData.photo||"https://via.placeholder.com/150";
+document.getElementById("myStoryPic").src=myData.photo||"https://via.placeholder.com/150";
+document.getElementById("coverImg").src=myData.cover||"https://via.placeholder.com/600x200";
+}
+window.openEdit=()=>{
+document.getElementById("editPage").style.display="block";
+document.getElementById("eCover").src=myData.cover||"https://via.placeholder.com/600x200";
+document.getElementById("ePic").src=myData.photo||"https://via.placeholder.com/150";
+document.getElementById("editName").value=myData.name;
+document.getElementById("editUser").value=myData.username;
+document.getElementById("editBio").value=myData.bio;
+document.getElementById("editLink").value="noortik.com/@"+myData.username;
+};
+window.copyLink=()=>{navigator.clipboard.writeText(document.getElementById("editLink").value);alert("Link কপি হইছে!");};
+function fileToBase64(file){return new Promise(r=>{let fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file);});}
+document.getElementById("photoInput").onchange=async(e)=>{let f=e.target.files[0];if(!f)return;myData.photo=await fileToBase64(f);document.getElementById("ePic").src=myData.photo;};
+document.getElementById("coverInput").onchange=async(e)=>{let f=e.target.files[0];if(!f)return;myData.cover=await fileToBase64(f);document.getElementById("eCover").src=myData.cover;};
+window.saveProfile=async()=>{myData.name=document.getElementById("editName").value.trim()||myData.name;myData.username=document.getElementById("editUser").value.trim().replace(/[^a-z0-9_]/gi,'')||myData.username;myData.bio=document.getElementById("editBio").value;await db.ref('users_v2/'+window.currentUser.uid).set(myData);refreshProfile();closeEdit();alert("Profile সেইভ হইছে!");};
+window.openInbox=()=>{if(!window.currentUser){alert("আগে Gmail দিয়া Login করো");document.getElementById("loginPage").style.display="block";return;}document.getElementById("inboxPage").style.display="block";loadUsers();loadStories();};
+function loadUsers(){
+db.ref('users_v2').on('value',(snap)=>{
+let list=document.getElementById("userList");list.innerHTML="";
+if(!snap.exists()){document.getElementById("inboxMsg").innerText="এখনো কেউ নাই";return;}
+document.getElementById("inboxMsg").innerText="";
+snap.forEach(c=>{let u=c.val();
+if(!u||!u.email||u.email==="undefined"||!u.email.includes("@")) return;
+if(window.currentUser && u.email===window.currentUser.email) return;
+let d=document.createElement("div");d.className="userRow";
+d.innerHTML=`<img src="${u.photo||'https://via.placeholder.com/150'}"><div style="flex:1"><b>${u.name||'User'}</b><div style="font-size:13px;color:#888">${u.email}</div></div><span style="color:#FE2C55">›</span>`;
+d.onclick=()=>openChat(u);list.appendChild(d);
+});
+});
+}
+window.startChatByEmail=async()=>{
+let email=document.getElementById("searchEmail").value.trim().toLowerCase();if(!email){alert("Gmail দাও");return;}
+let snap=await db.ref('users_v2').get();let found=null;snap.forEach(c=>{if(c.val().email && c.val().email.toLowerCase()===email) found=c.val();});
+if(found) openChat(found);else alert("এই Gmail দিয়া এখনো কেউ লগইন করে নাই");
+};
+function makeChatId(e1,e2){return [e1.replace(/[^a-z0-9]/gi,''),e2.replace(/[^a-z0-9]/gi,'')].sort().join("_");}
+document.getElementById("storyInput").onchange=async(e)=>{
+let f=e.target.files[0];if(!f)return;
+let storyKind="pic";
+if(f.type.startsWith("video/")){storyKind="vid";}
+let data=await fileToBase64(f);
+await db.ref('stories').push({email:window.currentUser.email,name:myData.name,photo:myData.photo,data:data,sk:storyKind});
+alert("Story আপলোড হইছে!");
+loadStories();
+};
+function loadStories(){
+db.ref('stories').on('value',(snap)=>{
+let box=document.getElementById("storyList");box.innerHTML="";if(!snap.exists())return;
+snap.forEach(c=>{let s=c.val();let d=document.createElement("div");d.style.textAlign="center";d.style.minWidth="60px";d.innerHTML=`<img src="${s.photo||'https://via.placeholder.com/150'}" style="width:60px;height:60px;border-radius:50%;border:2px solid #FE2C55;object-fit:cover"><br><span style="font-size:11px;color:#000">${s.name||'User'}</span>`;d.onclick=()=>{document.getElementById("storyViewer").style.display="flex";document.getElementById("storyText").innerText=s.name+" - Story";if(s.skind==="vid"){document.getElementById("storyContent").innerHTML=`<video src="${s.data}" controls autoplay style="width:100%"></video>`;}else{document.getElementById("storyContent").innerHTML=`<img src="${s.data}" style="max-width:100%;max-height:80vh">`;}};box.appendChild(d);});
+});
+}
+function openChat(u){
+currentChatUser=u;currentChatId=makeChatId(window.currentUser.email,u.email);
+document.getElementById("chatName").innerText=u.name;document.getElementById("chatEmail").innerText=u.email;document.getElementById("chatPic").src=u.photo||"https://via.placeholder.com/150";
+document.getElementById("chatPage").style.display="flex";
+db.ref('chats_v2/'+currentChatId+'/messages').on('value',(snap)=>{
+let box=document.getElementById("chatMessages");box.innerHTML="";
+if(snap.exists()){
+snap.forEach(c=>{let m=c.val();let key=c.key;let isMine=m.sender===window.currentUser.email;
+let d=document.createElement("div");d.className="msg "+(isMine?"mine":"other");
+if(m.mk=="pic") d.innerHTML=`<img src="${m.text}">`;
+else if(m.mk=="snd") d.innerHTML=`<audio controls src="${m.text}" style="width:200px"></audio>`;
+else d.innerText=m.text;
+let timer=null;
+d.addEventListener("touchstart",()=>{timer=setTimeout(()=>{if(confirm("এই মেসেজ ডিলেট করবা?")) db.ref('chats_v2/'+currentChatId+'/messages/'+key).remove();},600);});
+d.addEventListener("touchend",()=>clearTimeout(timer));
+d.addEventListener("contextmenu",(e)=>{e.preventDefault();if(confirm("এই মেসেজ ডিলেট করবা?")) db.ref('chats_v2/'+currentChatId+'/messages/'+key).remove();});
+box.appendChild(d);
+});
+box.scrollTop=box.scrollHeight;
+}
+});
+}
+window.sendMsg=()=>{let t=document.getElementById("chatInput").value.trim();if(!t||!currentChatId)return;db.ref('chats_v2/'+currentChatId+'/messages').push({text:t,sender:window.currentUser.email,time:Date.now(),mk:"txt"});document.getElementById("chatInput").value="";};
+document.getElementById("galleryInput").onchange=async(e)=>{let f=e.target.files[0];if(!f||!currentChatId)return;let data=await fileToBase64(f);db.ref('chats_v2/'+currentChatId+'/messages').push({text:data,sender:window.currentUser.email,time:Date.now(),mk:"pic"});};
+let vBtn=document.getElementById("voiceBtn");
+async function startVoice(){try{let s=await navigator.mediaDevices.getUserMedia({audio:true});mediaRecorder=new MediaRecorder(s);audioChunks=[];mediaRecorder.ondataavailable=e=>audioChunks.push(e.data);mediaRecorder.start();vBtn.style.background="#FE2C55";}catch(e){alert("মাইক অনুমতি দাও");}}
+function stopVoice(){if(!mediaRecorder)return;mediaRecorder.onstop=async()=>{let blob=new Blob(audioChunks,{type:"audio/webm"});let data=await fileToBase64(blob);db.ref('chats_v2/'+currentChatId+'/messages').push({text:data,sender:window.currentUser.email,time:Date.now(),mk:"snd"});vBtn.style.background="#000";};mediaRecorder.stop();}
+vBtn.addEventListener("touchstart",startVoice);vBtn.addEventListener("touchend",stopVoice);vBtn.addEventListener("mousedown",startVoice);vBtn.addEventListener("mouseup",stopVoice);
+window.startCall=async(ctype)=>{
+document.getElementById("callPage").style.display="flex";document.getElementById("callName").innerText=currentChatUser.name;document.getElementById("callPic").src=currentChatUser.photo||"https://via.placeholder.com/150";document.getElementById("callType").innerText=ctype==="video"?"Video Call...":"Audio Call...";
+callSec=0;callTimerInt=setInterval(()=>{callSec++;let m=String(Math.floor(callSec/60)).padStart(2,'0');let s=String(callSec%60).padStart(2,'0');document.getElementById("callTimer").innerText=m+":"+s;},1000);
+if(ctype==="video"){try{localStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});let v=document.getElementById("localVideo");v.style.display="block";v.srcObject=localStream;}catch(e){alert("ক্যামেরা অনুমতি দাও");}}
+else{try{localStream=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){}}
+};
+window.endCall=()=>{clearInterval(callTimerInt);if(localStream) localStream.getTracks().forEach(t=>t.stop());document.getElementById("localVideo").style.display="none";document.getElementById("callPage").style.display="none";};
+window.clearMyChats=async()=>{if(!confirm("তোমার সব চ্যাট ডিলেট হইবো, ঠিক তো?"))return;let snap=await db.ref('chats_v2').get();if(snap.exists()){snap.forEach(c=>{if(c.key.includes(window.currentUser.email.replace(/[^a-z0-9]/gi,''))) db.ref('chats_v2/'+c.key).remove();});}alert("তোমার চ্যাট ডিলেট হইছে!");};
+</script>
+</body>
+</html>
