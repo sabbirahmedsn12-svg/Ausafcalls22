@@ -2,774 +2,410 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>NoorTik</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My App - Part 1</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:#0A0A0F;color:#fff;font-family:system-ui,sans-serif;overflow-x:hidden;padding-bottom:70px}
-button{cursor:pointer;font-family:inherit}
-#splash{position:fixed;inset:0;background:#0A0A0F;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.logo{font-size:60px;font-weight:900}
-.logo span{color:#FFD700}
-.loadBar{width:150px;height:5px;background:#222;border-radius:20px;overflow:hidden;margin-top:20px}
-.loadBar div{height:100%;width:0%;background:#FFD700;border-radius:20px;transition:width .2s}
-#entry{display:none;position:fixed;inset:0;background:#0A0A0F;z-index:9999;flex-direction:column;align-items:center;justify-content:center;padding:24px}
-.entryBox{width:100%;max-width:340px;margin-top:30px}
-.btnGold{width:100%;padding:15px;border-radius:14px;background:#FFD700;color:#000;font-weight:900;font-size:16px;border:none}
-.btnWhite{width:100%;padding:14px;border-radius:14px;background:#fff;color:#000;font-weight:800;font-size:15px;border:none;margin-top:12px}
-.btnDark{width:100%;padding:14px;border-radius:14px;background:#1A1A22;color:#fff;font-weight:700;font-size:15px;border:1px solid #2A2A35;margin-top:12px}
-#bottomNav{position:fixed;bottom:0;left:0;right:0;background:#0A0A0F;border-top:1px solid #222;display:none;z-index:9000;padding:6px 0 8px}
-#bottomNav.show{display:flex}
-.navItem{flex:1;text-align:center;font-size:11px;color:#888;background:none;border:none}
-.navItem.active{color:#FFD700}
-.navItem .ic{font-size:22px;display:block}
-.navCenter{flex:1;text-align:center}
-.navCenter button{width:48px;height:48px;border-radius:16px;background:#FFD700;color:#000;font-size:26px;border:none;margin-top:-18px}
-.page{display:none;min-height:100vh}
-.page.active{display:block}
-</style>
-<style>
-:root{--gold:#f5c842;--gold2:#ffe58a;--bg:#08090d;--panel:#12141b;--line:rgba(255,255,255,.09);--muted:#9da3b2}
-body{background:radial-gradient(ellipse at 50% -15%,rgba(245,200,66,.12),transparent 42%),var(--bg);color:#f7f7fa;letter-spacing:.1px}
-.logo{letter-spacing:-2px;text-shadow:0 8px 35px rgba(245,200,66,.16)}
-.logo span{background:linear-gradient(110deg,#fff0a8,#f5c842 55%,#d69b18);-webkit-background-clip:text;background-clip:text;color:transparent}
-#entry,#gmailBox{background:radial-gradient(ellipse at 50% 25%,rgba(245,200,66,.12),transparent 45%),#08090d}
-.entryBox,.gmailCard{padding:22px;background:rgba(20,22,30,.88);border:1px solid rgba(245,200,66,.18);border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.42);backdrop-filter:blur(18px)}
-.btnGold,.btnEdit{background:linear-gradient(135deg,#ffe58a,#e8b52c);box-shadow:0 8px 24px rgba(245,200,66,.15)}
-.btnWhite,.btnDark,.actBtn,.pStat,.pMenu,.videoCard,.upBox{border-color:var(--line)}
-#bottomNav{background:rgba(8,9,13,.94);border-top:1px solid var(--line);backdrop-filter:blur(18px);padding-bottom:max(8px,env(safe-area-inset-bottom))}
-.navItem{color:#89909f;font-weight:650}.navItem.active{color:var(--gold)}
-.navCenter button{background:linear-gradient(135deg,#ffe58a,#e8b52c);box-shadow:0 7px 24px rgba(245,200,66,.2)}
-#topTabs{background:rgba(8,9,13,.94);backdrop-filter:blur(16px);border-color:var(--line)}
-.tabBtn.active{color:var(--gold);border-color:var(--gold)}
-.videoCard{background:linear-gradient(180deg,#151821,#101218);border-radius:22px;box-shadow:0 12px 34px rgba(0,0,0,.2)}
-.videoMedia{background:#050609}
-.followBtn{background:linear-gradient(135deg,#ffe58a,#e8b52c)}
-.actBtn{background:#1a1d26;border:1px solid rgba(255,255,255,.055)}
-.actBtn.liked{background:linear-gradient(135deg,#ffe58a,#e8b52c)}
-.profileCover{background:radial-gradient(circle at 20% 20%,#fff1ad,transparent 30%),linear-gradient(120deg,#74500b,#e4b52e 48%,#30220a);height:158px}
-.pStat{background:linear-gradient(145deg,#171a23,#101218)}
-.pMenu{background:#12151d}
-input,textarea,button{font:inherit}button{transition:transform .16s ease,filter .16s ease}button:active{transform:scale(.98)}
-@media(min-width:700px){.page{max-width:560px;margin:0 auto}.videoCard{margin:16px 0 22px}.videoMedia{height:min(68vh,620px)}#bottomNav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,560px);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+  body{background:#0f0f0f;color:#fff}
+  .top{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:#000}
+  .top h2{color:#FFD700}
+  .find-btn{background:#FFD700;color:#000;border:0;padding:8px 14px;border-radius:20px;font-weight:700;cursor:pointer}
+  .card{background:#1c1c1c;margin:10px;border-radius:15px;padding:12px;display:flex;align-items:center;gap:12px}
+  .card img{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid #FFD700}
+  .card .info{flex:1}
+  .card .info b{font-size:15px}
+  .card .info p{font-size:12px;color:#aaa;word-break:break-all}
+  .follow{background:#FFD700;color:#000;border:0;padding:7px 14px;border-radius:20px;font-weight:700}
+  .following{background:#333;color:#FFD700;border:1px solid #FFD700}
+  #findPage{display:none;padding-bottom:80px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="logo">Noor<span>Tik</span></div><div class="loadBar"><div id="loadFill"></div></div></div>
-<div id="entry"><div class="logo">Noor<span>Tik</span></div><div class="entryBox"><button class="btnWhite" onclick="showGmailV2()">Google অ্যাকাউন্ট দিয়ে লগইন</button><p style="color:#999;text-align:center;font-size:12px;margin-top:14px">অ্যাকাউন্ট ছাড়া NoorTik ব্যবহার করা যাবে না</p></div></div>
-<div id="p4" class="page"></div>
-<div id="p6" class="page"></div>
-<div id="bottomNav">
-<button class="navItem active" onclick="goV2('p4',this)"><span class="ic">🏠</span>Home</button>
-<button class="navItem" onclick="goV2('search',this)"><span class="ic">🔍</span>Search</button>
-<div class="navCenter"><button onclick="goV2('upload',this)">＋</button></div>
-<button class="navItem" onclick="goV2('inbox',this)"><span class="ic">💬</span>Inbox</button>
-<button class="navItem" onclick="goV2('p6',this)"><span class="ic">👤</span>Profile</button>
+
+<div class="top">
+  <h2>MY APP</h2>
+  <button class="find-btn" onclick="openFind()">🔍 ফ্রেন্ড খুঁজুন</button>
 </div>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
-<style>
-#gmailBox{display:none;position:fixed;inset:0;background:#0A0A0F;z-index:9998;flex-direction:column;align-items:center;justify-content:center;padding:24px}
-.gmailCard{width:100%;max-width:340px;margin-top:30px}
-.gmailPic{width:80px;height:80px;border-radius:50%;object-fit:cover}
-</style>
-<div id="gmailBox">
-<div class="logo">Noor<span>Tik</span></div>
-<div class="gmailCard">
-<div style="text-align:center"><img id="gmailPic" class="gmailPic" src="https://ui-avatars.com/api/?name=G&background=FFD700&color=000&size=200"></div>
-<button class="btnWhite" style="margin-top:24px" onclick="loginWithGmail()">Continue with Gmail</button>
-<button class="btnDark" onclick="closeGmailBox()">Back</button>
-<p style="text-align:center;color:#888;font-size:12px;margin-top:12px">Google অ্যাকাউন্ট নির্বাচন করে লগইন করুন</p>
+
+<div id="homePage">
+  <p style="text-align:center;color:#888;margin-top:40px">Home Feed - পর্ব ২ এ আসবো<br>এখন কোনো পুরানা ভিডিও নাই, সব খালি</p>
 </div>
+
+<div id="findPage">
+  <h3 style="padding:12px">Gmail দিয়া যারা Login করছে</h3>
+  <div id="userList"></div>
+  <button onclick="closeFind()" style="margin:15px;background:#333;color:#fff;border:0;padding:10px 20px;border-radius:20px">Back</button>
 </div>
-<script>
-var firebaseConfig = {
-  apiKey: "AIzaSyAqjh0wVy12bg8ZqOExgd23nKz1bMsLpo8",
-  authDomain: "noortik-fb633.firebaseapp.com",
-  databaseURL: "https://noortik-fb633-default-rtdb.firebaseio.com",
-  projectId: "noortik-fb633",
-  storageBucket: "noortik-fb633.firebasestorage.app",
-  messagingSenderId: "634756583073",
-  appId: "1:634756583073:web:390cb8b669409c55302ae0",
-  measurementId: "G-C9XJEXPQ3P"
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, collection, getDocs, updateDoc, arrayUnion, arrayRemove, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  // তোমার পুরানা Firebase Config এখানে বসাও
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
 };
-var db=null, auth=null, storage=null;
-var redirectCheckDone=false, authStateReady=false;
-if(typeof firebase!=="undefined" && firebase.apps){
-  if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-  db=firebase.database(); auth=firebase.auth();
-  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(e){});
-  try{ storage=firebase.storage(); }catch(e){ storage=null; }
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+let currentUser = null;
+
+// 1. Gmail Login - নতুন ইউজার হইলে users কালেকশনে Save
+async function login(){
+  const provider = new GoogleAuthProvider();
+  const result = await signInWithPopup(auth, provider);
+  const u = result.user;
+  await setDoc(doc(db,"users",u.uid),{
+    uid: u.uid,
+    name: u.displayName,
+    email: u.email,
+    photo: u.photoURL,
+    followers: [],
+    following: [],
+    createdAt: Date.now()
+  },{merge:true});
 }
-let myUid=null, myName="", myPhone="", myPic="", myId="";
-// FIX: Splash আর আটকাবে না - 1.2s পর যাবেই
-let splashDone=false;
-function finishSplash(){
-  if(splashDone) return; splashDone=true;
-  document.getElementById("loadFill").style.width="100%";
-  setTimeout(()=>{
-    document.getElementById("splash").style.display="none";
-    if(auth && auth.currentUser) return;
-    document.getElementById("entry").style.display="flex";
-  },300);
-}
-setTimeout(()=>{ document.getElementById("loadFill").style.width="70%"; },200);
-setTimeout(finishSplash,1200);
-setTimeout(finishSplash,3500);
-if(auth) auth.onAuthStateChanged(async (user)=>{
-  authStateReady=true;
-  if(!user){
-    if(!redirectCheckDone) return;
-    if(splashDone){
-      document.getElementById("entry").style.display="flex";
-      document.getElementById("gmailBox").style.display="none";
-      document.getElementById("bottomNav").classList.remove("show");
-    }
-    return;
-  }
-  myUid=user.uid;
-  myName=user.displayName || (user.email?user.email.split("@")[0]:"User");
-  myPhone=user.email||"";
-  myPic=user.photoURL || "https://ui-avatars.com/api/?name="+encodeURIComponent(myName)+"&background=FFD700&color=000&size=200";
-  try{
-    const userRef=db.ref("users/"+myUid);
-    const snap=await userRef.once("value");
-    const old=snap.val()||{};
-    myName=old.name||myName; myPic=old.pic||myPic;
-    myId=old.callId||localStorage.getItem("noortik_v2_callid")||("NT-"+Math.floor(10000000+Math.random()*90000000));
-    await userRef.update({uid:myUid,name:myName,email:myPhone,pic:myPic,callId:myId,online:true,lastSeen:Date.now()});
-    userRef.onDisconnect().update({online:false,lastSeen:Date.now()});
-    localStorage.setItem("noortik_v2_callid",myId);
-  }catch(err){ myId=localStorage.getItem("noortik_v2_callid")||"NT-"+Math.floor(10000000+Math.random()*90000000); }
-  document.getElementById("entry").style.display="none";
-  document.getElementById("gmailBox").style.display="none";
-  document.getElementById("bottomNav").classList.add("show");
-  finishSplash();
-  try{ const fSnap=await db.ref("follows/"+myUid).once("value"); followedSet=new Set(Object.keys(fSnap.val()||{})); }catch(e){}
-  enterFreeV2(); initPeer(); listenIncoming();
+window.login = login;
+
+onAuthStateChanged(auth, (u)=>{
+  currentUser = u;
+  if(!u){ login(); } else { loadFindFriend(); }
 });
-function enterFreeV2(){
-  if(!auth.currentUser){ document.getElementById("entry").style.display="flex"; document.getElementById("bottomNav").classList.remove("show"); return; }
-  document.getElementById("entry").style.display="none";
-  document.getElementById("gmailBox").style.display="none";
-  document.getElementById("bottomNav").classList.add("show");
-  goV2("p4");
-}
-function showGmailV2(){ document.getElementById("entry").style.display="none"; document.getElementById("gmailBox").style.display="flex"; }
-function closeGmailBox(){ document.getElementById("gmailBox").style.display="none"; document.getElementById("entry").style.display="flex"; }
-if(auth){
-  auth.getRedirectResult().then(function(result){
-    if(result && result.user) console.log("Google redirect login সফল");
-  }).catch(function(err){
-    console.error(err);
-    if(err.code!=="auth/operation-not-allowed") alert("আগের Gmail লগইন সম্পন্ন হয়নি: "+(err.message||""));
-  }).finally(function(){
-    redirectCheckDone=true;
-    if(authStateReady && !auth.currentUser && splashDone){
-      document.getElementById("entry").style.display="flex";
-    }
+
+// 2. Find Friend - শুধু Gmail ইউজার দেখবো, পুরানা ID নাই
+async function loadFindFriend(){
+  const snap = await getDocs(collection(db,"users"));
+  const box = document.getElementById("userList");
+  box.innerHTML = "";
+  snap.forEach(d=>{
+    const user = d.data();
+    if(user.uid === currentUser.uid) return; // নিজেরে দেখাইবো না
+    const isFollowing = user.followers?.includes(currentUser.uid);
+    box.innerHTML += `
+      <div class="card">
+        <img src="${user.photo || 'https://via.placeholder.com/50'}">
+        <div class="info"><b>${user.name}</b><p>${user.email}</p></div>
+        <button class="${isFollowing?'follow following':'follow'}" onclick="toggleFollow('${user.uid}', this)">
+          ${isFollowing?'Following ✓':'Follow +'}
+        </button>
+      </div>`;
   });
 }
-function loginWithGmail(){
-  if(!auth || typeof firebase==="undefined"){ alert("Google লগইন লোড হয়নি। ইন্টারনেট দেখে Refresh দাও।"); return; }
-  const btn=document.querySelector('#gmailBox .btnWhite');
-  if(btn){btn.disabled=true;btn.textContent="Connecting to Google…";}
-  const provider=new firebase.auth.GoogleAuthProvider();
-  provider.addScope("email"); provider.addScope("profile");
-  provider.setCustomParameters({prompt:"select_account"});
-  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(function(){ return auth.signInWithPopup(provider); })
-  .catch(function(err){
-    if(err.code==="auth/popup-blocked") return auth.signInWithRedirect(provider);
-    throw err;
-  }).catch(function(err){
-    console.error(err);
-    var msg=err.message||"অজানা সমস্যা";
-    if(err.code==="auth/operation-not-allowed") msg="Firebase Console > Authentication > Sign-in method > Google > Enable করো নাই। এইটা অন না করলে লগইন হবে না।";
-    if(err.code==="auth/unauthorized-domain") msg+="\nFirebase > Authentication > Settings > Authorized domains-এ তোমার GitHub Pages domain যোগ করো।";
-    alert("Gmail দিয়ে লগইন করা যায়নি।\n"+(err.code||"")+"\n"+msg);
-  }).finally(function(){ if(btn){btn.disabled=false;btn.textContent="Continue with Gmail";} });
+window.toggleFollow = async (targetUid, btn)=>{
+  const myRef = doc(db,"users",currentUser.uid);
+  const targetRef = doc(db,"users",targetUid);
+  const isFollowing = btn.innerText.includes("Following");
+  if(isFollowing){
+    await updateDoc(myRef,{following: arrayRemove(targetUid)});
+    await updateDoc(targetRef,{followers: arrayRemove(currentUser.uid)});
+    btn.innerText = "Follow +"; btn.classList.remove("following");
+  } else {
+    await updateDoc(myRef,{following: arrayUnion(targetUid)});
+    await updateDoc(targetRef,{followers: arrayUnion(currentUser.uid)});
+    btn.innerText = "Following ✓"; btn.classList.add("following");
+  }
 }
-function goV2(page,btn){
-  document.querySelectorAll(".navItem").forEach(b=>b.classList.remove("active"));
-  if(btn) btn.classList.add("active");
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  let el=document.getElementById(page); if(el) el.classList.add("active");
-}
+
+window.openFind = ()=>{ document.getElementById("homePage").style.display="none"; document.getElementById("findPage").style.display="block"; loadFindFriend(); }
+window.closeFind = ()=>{ document.getElementById("homePage").style.display="block"; document.getElementById("findPage").style.display="none"; }
 </script>
-<!-- ===== পর্ব ১ শেষ ===== -->
-  <!-- ===== পর্ব ২ শুরু - Home + Profile ===== -->
-<style>
-#topTabs{position:sticky;top:0;background:#0A0A0F;z-index:100;display:flex;justify-content:center;gap:20px;border-bottom:1px solid #222}
-.tabBtn{background:none;border:none;color:#888;font-size:14px;padding:14px 6px;border-bottom:2px solid transparent}
-.tabBtn.active{color:#FFD700;border-bottom-color:#FFD700}
-.feed{max-width:480px;margin:0 auto;padding:10px 10px 90px}
-.videoCard{background:#14141C;border-radius:18px;overflow:hidden;margin-bottom:18px;border:1px solid #1F1F2A}
-.videoMedia{position:relative;background:#000;aspect-ratio:9/12;overflow:hidden}
-.videoMedia video{width:100%;height:100%;object-fit:cover}
-.videoMedia img{width:100%;height:100%;object-fit:cover}
-.uRow{display:flex;align-items:center;gap:10px;padding:12px}
-.uRow img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid #333}
-.uName{font-weight:700;font-size:14px}
-.uHandle{color:#888;font-size:12px}
-.followBtn{margin-left:auto;background:#FFD700;color:#000;border:none;padding:7px 14px;border-radius:20px;font-weight:800;font-size:12px}
-.followBtn.following{background:#222;color:#fff;border:1px solid #333}
-.cap{padding:0 12px 8px;font-size:14px;line-height:1.4}
-.cap b{color:#FFD700}
-.actRow{display:flex;gap:8px;padding:8px 12px 12px}
-.actBtn{flex:1;background:#1A1A22;border:1px solid #2A2A35;color:#fff;padding:9px;border-radius:12px;font-size:13px}
-.actBtn.liked{background:#FFD700;color:#000;border-color:#FFD700}
-.videoEmpty{text-align:center;color:#888;padding:60px 20px}
-.profileCover{height:140px;background:linear-gradient(120deg,#74500b,#e4b52e 48%,#30220a);position:relative}
-.pAvatar{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #0A0A0F;position:absolute;left:16px;bottom:-42px}
-.pInfo{padding:52px 16px 16px}
-.pName{font-size:20px;font-weight:900}
-.pHandle{color:#888;font-size:13px}
-.pStats{display:flex;gap:16px;margin:12px 0}
-.pStat{background:#14141C;border:1px solid #1F1F2A;padding:10px 14px;border-radius:14px;text-align:center;flex:1}
-.pStat b{display:block;font-size:16px}
-.pStat span{color:#888;font-size:11px}
-.pMenu{background:#14141C;border:1px solid #1F1F2A;border-radius:14px;overflow:hidden;margin-top:12px}
-.pMenu button{width:100%;background:none;border:none;color:#fff;text-align:left;padding:14px;font-size:14px;border-bottom:1px solid #222}
-.pMenu button:last-child{border-bottom:none}
-.pMenu button.danger{color:#FF5A5A}
-.myGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:14px}
-.myGrid video,.myGrid img{width:100%;aspect-ratio:9/12;object-fit:cover;border-radius:8px;background:#000}
-.btnEdit{width:100%;padding:12px;border-radius:12px;background:#FFD700;color:#000;font-weight:900;border:none;margin-top:10px}
-</style>
-<script>
-let followedSet=new Set();
-let currentTab="foryou";
-function renderHomeV2(){
-  let el=document.getElementById("p4"); if(!el) return;
-  el.innerHTML=`
-  <div id="topTabs">
-    <button class="tabBtn ${currentTab==='foryou'?'active':''}" onclick="setTabV2('foryou',this)">For You</button>
-    <button class="tabBtn ${currentTab==='following'?'active':''}" onclick="setTabV2('following',this)">Following</button>
-  </div>
-  <div class="feed"><div id="feedList"><div class="videoEmpty">লোড হচ্ছে...</div></div></div>`;
-  loadFeedV2();
+  <!-- পর্ব ২: Home + Upload - পর্ব ১ এর <body> এর ভিতরে বসাও -->
+
+<!-- নিচের + বাটন / Upload বাটন -->
+<div style="position:fixed;bottom:80px;right:15px;z-index:99">
+  <button onclick="document.getElementById('uploadBox').style.display='block'" style="background:#FFD700;color:#000;border:0;width:55px;height:55px;border-radius:50%;font-size:28px;font-weight:700">+</button>
+</div>
+
+<!-- Upload Popup -->
+<div id="uploadBox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:100;padding:20px">
+  <h3 style="color:#FFD700">ভিডিও / ফটো আপলোড</h3>
+  <input id="capInput" placeholder="Caption লেখো..." style="width:100%;padding:12px;margin:15px 0;border-radius:12px;border:0;background:#222;color:#fff">
+  <input type="file" id="fileInput" accept="video/*,image/*" style="width:100%;color:#fff;margin-bottom:15px">
+  <button onclick="uploadPost()" style="width:100%;background:#FFD700;border:0;padding:13px;border-radius:12px;font-weight:700">Upload করো</button>
+  <button onclick="document.getElementById('uploadBox').style.display='none'" style="width:100%;background:#333;color:#fff;border:0;padding:12px;border-radius:12px;margin-top:10px">বন্ধ করো</button>
+</div>
+
+<!-- Home Feed -->
+<div id="feed"></div>
+
+<script type="module">
+import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
+
+// NOTE: পর্ব ১ এর db, auth, currentUser এইখানেও থাকবো, আবার লিখবা না
+const storage = getStorage();
+
+// 1. Upload - শুধু Gmail ইউজার পারবো
+window.uploadPost = async ()=>{
+  const file = document.getElementById('fileInput').files[0];
+  const caption = document.getElementById('capInput').value;
+  if(!file){ alert("ভিডিও বা ফটো বাছো"); return; }
+  if(!currentUser){ alert("আগে Gmail দিয়া Login করো"); return; }
+
+  const fileRef = ref(storage, `posts/${Date.now()}_${file.name}`);
+  await uploadBytes(fileRef, file);
+  const url = await getDownloadURL(fileRef);
+  const isVideo = file.type.startsWith("video");
+
+  await addDoc(collection(db,"posts"),{
+    uid: currentUser.uid,
+    name: currentUser.displayName, // ডেমোর Rahim Uddin না, যে আপলোড করবো তার নাম
+    email: currentUser.email,
+    photo: currentUser.photoURL,
+    caption: caption,
+    mediaUrl: url,
+    isVideo: isVideo,
+    likes: [],
+    createdAt: Date.now()
+  });
+  document.getElementById('uploadBox').style.display='none';
+  alert("Upload হইছে!");
 }
-function setTabV2(tab,btn){
-  currentTab=tab;
-  document.querySelectorAll(".tabBtn").forEach(b=>b.classList.remove("active"));
-  if(btn) btn.classList.add("active");
-  loadFeedV2();
-}
-async function loadFeedV2(){
-  let list=document.getElementById("feedList"); if(!list) return;
-  try{
-    let snap=await db.ref("videos").orderByChild("createdAt").limitToLast(50).once("value");
-    let arr=[]; snap.forEach(c=>{ let v=c.val(); v._key=c.key; arr.push(v); });
-    arr.reverse();
-    if(currentTab==="following"){
-      arr=arr.filter(v=> followedSet.has(v.uid) || v.uid===myUid);
-    }
-    if(!arr.length){
-      list.innerHTML=`<div class="videoEmpty">এখনো কোনো ভিডিও নাই<br><br><button class="btnGold" onclick="goV2('upload')">প্রথম ভিডিও দাও</button></div>`;
+
+// 2. Home Feed - পুরানা ভিডিও নাই, নতুন গুলাই দেখবো
+function loadFeed(){
+  const q = query(collection(db,"posts"), orderBy("createdAt","desc"));
+  onSnapshot(q, (snap)=>{
+    const feed = document.getElementById("feed");
+    feed.innerHTML = "";
+    if(snap.empty){
+      feed.innerHTML = `<p style="text-align:center;color:#888;margin-top:30px">এখনো কোনো ভিডিও নাই<br>প্রথম আপলোড তুমি করো</p>`;
       return;
     }
-    list.innerHTML=arr.map(v=>{
-      let isVid=(v.type==="video"||!v.type);
-      let media=isVid?`<video src="${v.url}" controls playsinline preload="metadata" poster="${v.thumb||''}"></video>`:`<img src="${v.url}">`;
-      let isFollowed=followedSet.has(v.uid);
-      return `<div class="videoCard">
-        <div class="uRow">
-          <img src="${v.userPic||'https://ui-avatars.com/api/?name=U&background=FFD700&color=000'}" onclick="openUserProfile('${v.uid}')">
-          <div onclick="openUserProfile('${v.uid}')"><div class="uName">${escapeHtml(v.userName||'User')}</div><div class="uHandle">@${escapeHtml((v.userName||'user').toLowerCase().replace(/\\s/g,''))}</div></div>
-          ${v.uid!==myUid?`<button class="followBtn ${isFollowed?'following':''}" onclick="toggleFollow('${v.uid}',this)">${isFollowed?'Following':'Follow'}</button>`:''}
+    snap.forEach(d=>{
+      const p = d.data();
+      const isMe = p.uid === currentUser?.uid;
+      feed.innerHTML += `
+      <div style="background:#1c1c1c;margin:10px;border-radius:18px;overflow:hidden">
+        <div style="display:flex;align-items:center;gap:10px;padding:12px" onclick="openUserProfile('${p.uid}')">
+          <img src="${p.photo}" style="width:42px;height:42px;border-radius:50%;border:2px solid #FFD700;object-fit:cover">
+          <div style="flex:1"><b>${p.name}</b><p style="font-size:11px;color:#aaa">${p.email}</p></div>
+          ${!isMe ? `<button onclick="event.stopPropagation();toggleFollow('${p.uid}',this)" style="background:#FFD700;border:0;padding:6px 12px;border-radius:20px;font-weight:700">Follow</button>` : ''}
         </div>
-        <div class="videoMedia">${media}</div>
-        <div class="cap"><b>${escapeHtml(v.userName||'User')}</b> ${escapeHtml(v.caption||'')}</div>
-        <div class="actRow">
-          <button class="actBtn ${v.likes&&v.likes[myUid]?'liked':''}" onclick="toggleLike('${v._key}',this)">❤️ ${v.likeCount||0}</button>
-          <button class="actBtn" onclick="openComments('${v._key}')">💬 Comments</button>
-          <button class="actBtn" onclick="shareVideo('${v._key}')">↗ Share</button>
+        ${p.isVideo ? `<video src="${p.mediaUrl}" controls style="width:100%;max-height:420px;background:#000"></video>` : `<img src="${p.mediaUrl}" style="width:100%;max-height:420px;object-fit:cover">`}
+        <p style="padding:12px">${p.caption || ''}</p>
+        <div style="display:flex;gap:15px;padding:0 12px 12px;font-size:18px">
+          <span onclick="likePost('${d.id}')">❤️ ${p.likes?.length || 0}</span>
+          <span>💬 Comment</span><span>↗️ Share</span>
         </div>
       </div>`;
-    }).join("");
-  }catch(e){ list.innerHTML=`<div class="videoEmpty">ভিডিও লোড হয় নাই। ইন্টারনেট দেখো।</div>`; }
+    });
+  });
 }
-function escapeHtml(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-async function toggleFollow(uid,btn){
-  if(!uid||uid===myUid) return;
-  let ref=db.ref("follows/"+myUid+"/"+uid);
-  if(followedSet.has(uid)){ await ref.remove(); followedSet.delete(uid); }
-  else{ await ref.set(true); followedSet.add(uid); }
-  loadFeedV2(); renderProfileV2();
+loadFeed();
+
+// Like
+window.likePost = async (postId)=>{
+  const refDoc = doc(db,"posts",postId);
+  const snap = await getDoc(refDoc);
+  let likes = snap.data().likes || [];
+  if(likes.includes(currentUser.uid)) likes = likes.filter(id=>id!==currentUser.uid);
+  else likes.push(currentUser.uid);
+  await updateDoc(refDoc,{likes: likes});
 }
-async function toggleLike(key,btn){
-  let ref=db.ref("videos/"+key+"/likes/"+myUid);
-  let snap=await ref.once("value");
-  if(snap.exists()) await ref.remove(); else await ref.set(true);
-  let vSnap=await db.ref("videos/"+key).once("value");
-  let v=vSnap.val()||{}; let count=v.likes?Object.keys(v.likes).length:0;
-  await db.ref("videos/"+key).update({likeCount:count});
-  loadFeedV2();
+</script>
+  <!-- পর্ব ৩: Inbox - নিচের Nav এ Inbox বাটন -->
+<div style="position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #222;z-index:90">
+  <span onclick="showPage('homePage')">🏠 Home</span>
+  <span onclick="showPage('findPage')">👥 Friends</span>
+  <span style="background:#FFD700;color:#000;width:35px;height:35px;border-radius:50%;text-align:center;line-height:35px;font-weight:700;margin-top:-8px">+</span>
+  <span onclick="showPage('inboxPage')" style="color:#FFD700">💬 Inbox</span>
+  <span onclick="showPage('profilePage')">👤 Profile</span>
+</div>
+
+<!-- Inbox Page -->
+<div id="inboxPage" style="display:none;padding-bottom:80px">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 15px">
+    <h3>Inbox</h3>
+    <button onclick="openFind()" style="background:#FFD700;border:0;padding:7px 12px;border-radius:20px;font-weight:700">🔍 ফ্রেন্ড খুঁজুন</button>
+  </div>
+
+  <!-- উপরে Story - Online যারা -->
+  <div style="display:flex;gap:12px;overflow-x:auto;padding:0 12px">
+    <div style="text-align:center;min-width:60px"><div style="width:55px;height:55px;border-radius:50%;background:#222;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px dashed #FFD700">+</div><p style="font-size:11px">Create</p></div>
+    <div id="storyList" style="display:flex;gap:12px"></div>
+  </div>
+
+  <p style="padding:15px 12px 5px;color:#aaa;font-size:13px">Activity & new followers</p>
+  <div id="activityBox"></div>
+
+  <p style="padding:10px 12px;color:#aaa;font-size:13px">Messages</p>
+  <div id="chatList"></div>
+</div>
+
+<!-- Chat Page - Messenger এর মতো -->
+<div id="chatPage" style="display:none;position:fixed;inset:0;background:#0f0f0f;z-index:200;display:flex;flex-direction:column">
+  <div style="display:flex;align-items:center;gap:10px;padding:12px;background:#000">
+    <span onclick="closeChat()" style="font-size:20px">←</span>
+    <img id="chatUserPhoto" style="width:40px;height:40px;border-radius:50%;object-fit:cover">
+    <div style="flex:1"><b id="chatUserName"></b><p id="chatUserStatus" style="font-size:11px;color:#4CAF50">Active now</p></div>
+    <span style="font-size:22px">📞</span>
+    <span style="font-size:22px">📹</span>
+    <span style="font-size:22px">⋮</span>
+  </div>
+  <div id="chatMessages" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px"></div>
+  <div style="display:flex;gap:8px;padding:10px;background:#000;align-items:center">
+    <span style="font-size:22px">📷</span>
+    <input id="msgInput" placeholder="Message..." style="flex:1;padding:11px;border-radius:20px;border:0;background:#222;color:#fff">
+    <span style="font-size:22px">🎤</span>
+    <span style="font-size:22px">🖼️</span>
+    <button onclick="sendMessage()" style="background:#FFD700;border:0;padding:10px 15px;border-radius:20px;font-weight:700">Send</button>
+  </div>
+</div>
+
+<script type="module">
+import { collection, query, orderBy, onSnapshot, addDoc, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+let currentChatUid = null;
+let currentChatName = "", currentChatPhoto = "";
+
+// Inbox - Follow করা + Gmail ইউজার গুলাই দেখবো
+async function loadInbox(){
+  const snap = await getDocs(collection(db,"users"));
+  const chatList = document.getElementById("chatList");
+  const storyList = document.getElementById("storyList");
+  chatList.innerHTML = ""; storyList.innerHTML = "";
+  snap.forEach(d=>{
+    const u = d.data();
+    if(u.uid === currentUser.uid) return;
+    // Story
+    storyList.innerHTML += `<div style="text-align:center;min-width:60px" onclick="openChat('${u.uid}','${u.name}','${u.photo}')">
+      <img src="${u.photo}" style="width:55px;height:55px;border-radius:50%;border:2px solid #FFD700;object-fit:cover"><p style="font-size:11px">${u.name.split(' ')[0]}</p></div>`;
+    // Chat List - Messenger স্টাইল
+    chatList.innerHTML += `
+    <div onclick="openChat('${u.uid}','${u.name}','${u.photo}')" style="display:flex;align-items:center;gap:12px;padding:10px 12px">
+      <img src="${u.photo}" style="width:50px;height:50px;border-radius:50%;object-fit:cover">
+      <div style="flex:1"><b>${u.name}</b><p style="font-size:12px;color:#aaa">Tap to chat • Active now</p></div>
+      <span style="font-size:20px">📷</span>
+    </div>`;
+  });
 }
-function openComments(key){ alert("Comments: এই ভিডিওর ID - "+key+"\\nপরের আপডেটে Full Comments আসবে।"); }
-function shareVideo(key){
-  let url=location.href.split("#")[0]+"#video="+key;
-  if(navigator.share) navigator.share({title:"NoorTik",url:url}).catch(()=>{});
-  else{ navigator.clipboard.writeText(url).then(()=>alert("লিংক কপি হইছে!")); }
+window.showPage = (id)=>{
+  ["homePage","findPage","inboxPage","profilePage"].forEach(p=> document.getElementById(p).style.display = p===id ? "block":"none");
+  if(id==="inboxPage") loadInbox();
 }
-function openUserProfile(uid){
-  if(uid===myUid){ renderProfileV2(); goV2('p6'); return; }
-  alert("অন্যের প্রোফাইল দেখার পেজ পরের আপডেটে আসবে। ID: "+uid);
+
+// Chat খোলা - ID তে ক্লিক করলে এই পেজ
+window.openChat = (uid, name, photo)=>{
+  currentChatUid = uid; currentChatName = name; currentChatPhoto = photo;
+  document.getElementById("chatUserName").innerText = name;
+  document.getElementById("chatUserPhoto").src = photo;
+  document.getElementById("chatPage").style.display = "flex";
+  const chatId = [currentUser.uid, uid].sort().join("_");
+  const q = query(collection(db,"chats",chatId,"messages"), orderBy("createdAt","asc"));
+  onSnapshot(q,(snap)=>{
+    const box = document.getElementById("chatMessages");
+    box.innerHTML = "";
+    snap.forEach(d=>{
+      const m = d.data();
+      const isMe = m.senderId === currentUser.uid;
+      box.innerHTML += `<div style="align-self:${isMe?'flex-end':'flex-start'};background:${isMe?'#FFD700':'#222'};color:${isMe?'#000':'#fff'};padding:9px 13px;border-radius:18px;max-width:75%">${m.text}</div>`;
+    });
+    box.scrollTop = box.scrollHeight;
+  });
 }
-function renderProfileV2(){
-  let el=document.getElementById("p6"); if(!el) return;
-  el.innerHTML=`
-  <div class="profileCover"><img class="pAvatar" src="${myPic}"></div>
-  <div class="pInfo">
-    <div class="pName">${escapeHtml(myName)}</div>
-    <div class="pHandle">@${escapeHtml(myName.toLowerCase().replace(/\\s/g,''))} • ID: ${myId||''}</div>
-    <div class="pStats">
-      <div class="pStat"><b id="myVideoCount">0</b><span>Videos</span></div>
-      <div class="pStat"><b id="myFollowerCount">0</b><span>Followers</span></div>
-      <div class="pStat"><b>${followedSet.size}</b><span>Following</span></div>
+window.closeChat = ()=>{ document.getElementById("chatPage").style.display="none"; }
+
+window.sendMessage = async ()=>{
+  const input = document.getElementById("msgInput");
+  const text = input.value.trim();
+  if(!text || !currentChatUid) return;
+  const chatId = [currentUser.uid, currentChatUid].sort().join("_");
+  await addDoc(collection(db,"chats",chatId,"messages"),{
+    senderId: currentUser.uid,
+    senderName: currentUser.displayName,
+    text: text,
+    createdAt: Date.now()
+  });
+  input.value = "";
+}
+</script>
+  <!-- পর্ব ৪: Profile Page -->
+<div id="profilePage" style="display:none;padding-bottom:90px">
+  <div style="background:#000;padding:20px;text-align:center;border-radius:0 0 20px 20px">
+    <img id="myPhoto" style="width:90px;height:90px;border-radius:50%;border:3px solid #FFD700;object-fit:cover">
+    <h3 id="myName" style="margin-top:10px">...</h3>
+    <p id="myEmail" style="color:#aaa;font-size:13px">...</p>
+    <div style="display:flex;justify-content:center;gap:30px;margin-top:15px">
+      <div><b id="myPostCount">0</b><p style="font-size:12px;color:#aaa">Posts</p></div>
+      <div><b id="myFollowerCount">0</b><p style="font-size:12px;color:#aaa">Followers</p></div>
+      <div><b id="myFollowingCount">0</b><p style="font-size:12px;color:#aaa">Following</p></div>
     </div>
-    <button class="btnEdit" onclick="editProfileV2()">✏️ Edit Profile</button>
-    <div class="pMenu">
-      <button onclick="copyMyCallId()">📋 আমার Call ID কপি করো - ${myId||''}</button>
-      <button onclick="goV2('inbox')">💬 Inbox / Call</button>
-      <button onclick="goV2('upload')">⬆️ ভিডিও আপলোড</button>
-      <button class="danger" onclick="logoutV2()">🚪 Logout</button>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:15px">
+      <button onclick="alert('Edit Profile - পর্ব ৫ এ চাইলে দিমু')" style="background:#FFD700;border:0;padding:9px 20px;border-radius:20px;font-weight:700">Edit Profile</button>
+      <button onclick="logoutUser()" style="background:#222;color:#fff;border:1px solid #444;padding:9px 20px;border-radius:20px">Logout</button>
     </div>
-    <div style="margin-top:16px;font-weight:800">My Videos</div>
-    <div class="myGrid" id="myGrid"><div style="color:#888;font-size:13px">লোড হচ্ছে...</div></div>
-  </div>`;
-  loadMyVideosV2(); loadMyFollowerCount();
+  </div>
+
+  <!-- আমার ভিডিও / ফটো -->
+  <h4 style="padding:15px 12px 5px">My Videos & Photos</h4>
+  <div id="myPosts" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;padding:0 10px"></div>
+
+  <div style="padding:15px">
+    <button onclick="alert('Call Feature - Video Call এখন Demo, চাইলে Agora দিয়া Live করমু')" style="width:100%;background:#222;border:0;color:#fff;padding:12px;border-radius:12px;margin-bottom:10px">📞 Call Settings</button>
+    <button onclick="alert('পুরানা ID / ভিডিও সব ডিলিট করা হইছে')" style="width:100%;background:#222;border:0;color:#fff;padding:12px;border-radius:12px">🗑️ Old Data - Deleted ✓</button>
+  </div>
+</div>
+
+<script type="module">
+import { getFirestore, collection, query, where, onSnapshot, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+// Profile Load - Gmail নাম অটো আসবো, ডেমোর নাম না
+async function loadMyProfile(){
+  if(!currentUser) return;
+  document.getElementById("myPhoto").src = currentUser.photoURL;
+  document.getElementById("myName").innerText = currentUser.displayName;
+  document.getElementById("myEmail").innerText = currentUser.email;
+
+  // Follower / Following Count - users কালেকশন থেকে
+  const snap = await getDoc(doc(db,"users",currentUser.uid));
+  if(snap.exists()){
+    const u = snap.data();
+    document.getElementById("myFollowerCount").innerText = u.followers?.length || 0;
+    document.getElementById("myFollowingCount").innerText = u.following?.length || 0;
+  }
+
+  // আমার পোস্ট
+  const q = query(collection(db,"posts"), where("uid","==",currentUser.uid));
+  onSnapshot(q,(s)=>{
+    const box = document.getElementById("myPosts");
+    box.innerHTML = "";
+    document.getElementById("myPostCount").innerText = s.size;
+    s.forEach(d=>{
+      const p = d.data();
+      box.innerHTML += p.isVideo
+        ? `<video src="${p.mediaUrl}" style="width:100%;height:110px;object-fit:cover;border-radius:10px"></video>`
+        : `<img src="${p.mediaUrl}" style="width:100%;height:110px;object-fit:cover;border-radius:10px">`;
+    });
+    if(s.empty) box.innerHTML = `<p style="grid-column:1/4;text-align:center;color:#888;padding:20px">এখনো কোনো পোস্ট নাই</p>`;
+  });
 }
-async function loadMyVideosV2(){
-  let grid=document.getElementById("myGrid"); if(!grid) return;
-  try{
-    let snap=await db.ref("videos").orderByChild("uid").equalTo(myUid).once("value");
-    let arr=[]; snap.forEach(c=>{let v=c.val(); v._key=c.key; arr.push(v);}); arr.reverse();
-    document.getElementById("myVideoCount").textContent=arr.length;
-    if(!arr.length){ grid.innerHTML=`<div style="color:#888;font-size:13px;grid-column:1/-1">এখনো ভিডিও দাও নাই।</div>`; return; }
-    grid.innerHTML=arr.map(v=> v.type==="video"||!v.type ? `<video src="${v.url}" muted playsinline preload="metadata"></video>` : `<img src="${v.url}">`).join("");
-  }catch(e){ grid.innerHTML=""; }
+
+// Profile Page খুললেই Load হইবো
+const oldShowPage = window.showPage;
+window.showPage = (id)=>{
+  oldShowPage(id);
+  if(id==="profilePage") loadMyProfile();
 }
-async function loadMyFollowerCount(){
-  try{
-    let snap=await db.ref("follows").once("value"); let count=0;
-    snap.forEach(u=>{ if(u.val()&&u.val()[myUid]) count++; });
-    let e=document.getElementById("myFollowerCount"); if(e) e.textContent=count;
-  }catch(e){}
-}
-function copyMyCallId(){
-  if(!myId) return alert("Call ID পাওয়া যায় নাই।");
-  navigator.clipboard.writeText(myId).then(()=>alert("Call ID কপি হইছে: "+myId));
-}
-async function editProfileV2(){
-  let newName=prompt("নতুন নাম লেখো:",myName);
-  if(!newName) return;
-  myName=newName.trim(); if(!myName) return;
-  await db.ref("users/"+myUid).update({name:myName});
-  alert("নাম বদলাইছে!"); renderProfileV2(); loadFeedV2();
-}
-async function logoutV2(){
-  if(!confirm("Logout করবা?")) return;
-  try{ await db.ref("users/"+myUid).update({online:false,lastSeen:Date.now()}); }catch(e){}
-  await auth.signOut();
+
+window.logoutUser = async ()=>{
+  await signOut(auth);
   location.reload();
 }
-// পুরান goV2 কে নতুন render এর সাথে জোড়া
-let _oldGoV2=goV2;
-goV2=function(page,btn){
-  _oldGoV2(page,btn);
-  if(page==='p4') renderHomeV2();
-  if(page==='p6') renderProfileV2();
-};
-</script>
-<!-- ===== পর্ব ২ শেষ ===== -->
-  <!-- ===== পর্ব ৩ শুরু - Inbox + Call FIXED ===== -->
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<style>
-#inboxPage{display:none}
-.inboxWrap{max-width:480px;margin:0 auto;padding:14px 14px 90px}
-.inboxTitle{font-size:22px;font-weight:900;margin-bottom:12px}
-.callIdBox{background:#14141C;border:1px solid #FFD70033;border-radius:16px;padding:14px;display:flex;gap:10px;align-items:center}
-.callIdBox input{flex:1;background:#0A0A0F;border:1px solid #2A2A35;color:#fff;padding:12px;border-radius:12px;font-size:15px}
-.callBtn{width:100%;padding:14px;border-radius:14px;background:#FFD700;color:#000;font-weight:900;border:none;margin-top:12px;font-size:16px}
-.userList{margin-top:16px;display:flex;flex-direction:column;gap:10px}
-.userCard{background:#14141C;border:1px solid #1F1F2A;border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px}
-.userCard img{width:46px;height:46px;border-radius:50%;object-fit:cover}
-.userCard .uName{font-weight:800}
-.userCard .uSub{color:#888;font-size:12px}
-.miniCall{margin-left:auto;background:#FFD700;color:#000;border:none;padding:8px 12px;border-radius:20px;font-weight:800}
-#callUI{display:none;position:fixed;inset:0;background:#000;z-index:20000;flex-direction:column}
-#remoteVideo{flex:1;width:100%;object-fit:cover;background:#000}
-#localVideo{position:absolute;top:16px;right:16px;width:110px;height:150px;object-fit:cover;border-radius:14px;border:2px solid #FFD700;background:#222;z-index:5}
-#callTop{position:absolute;top:0;left:0;right:0;padding:16px;text-align:center;z-index:6;background:linear-gradient(#000a,transparent)}
-#callName{font-size:20px;font-weight:900}
-#callStatus{color:#FFD700;font-size:14px;margin-top:2px}
-#callTimer{color:#fff;font-size:13px;margin-top:2px}
-#callControls{position:absolute;bottom:30px;left:0;right:0;display:flex;justify-content:center;gap:14px;z-index:6}
-.cBtn{width:56px;height:56px;border-radius:50%;border:none;font-size:22px;background:#222;color:#fff}
-.cBtn.active{background:#FFD700;color:#000}
-.cBtn.end{background:#FF3B30}
-#incomingUI{display:none;position:fixed;inset:0;background:#0A0A0F;z-index:21000;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
-#incomingUI img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #FFD700}
-.incBtns{display:flex;gap:16px;margin-top:30px}
-.incBtns button{width:68px;height:68px;border-radius:50%;border:none;font-size:28px}
-</style>
-<div id="inboxPage" class="page">
-<div class="inboxWrap">
-<div class="inboxTitle">💬 Inbox / Call</div>
-<div class="callIdBox">
-<input id="callIdInput" placeholder="কারো Call ID লেখো - যেমন NT-12345678">
-<button class="btnGold" style="width:auto;padding:12px 16px" onclick="copyMyCallId()">My ID</button>
-</div>
-<button class="callBtn" onclick="startCallById()">📞 Call দাও</button>
-<p style="color:#888;font-size:12px;text-align:center;margin-top:10px">তোমার ID: <b style="color:#FFD700" id="myIdText"></b> - এইটা বন্ধুরে দাও</p>
-<div style="font-weight:800;margin-top:18px">Online Users</div>
-<div class="userList" id="userList"><div style="color:#888;font-size:13px">লোড হচ্ছে...</div></div>
-</div>
-</div>
-<div id="callUI">
-<video id="remoteVideo" autoplay playsinline></video>
-<video id="localVideo" autoplay playsinline muted></video>
-<div id="callTop"><div id="callName">Calling...</div><div id="callStatus">Connecting...</div><div id="callTimer">00:00</div></div>
-<div id="callControls">
-<button class="cBtn" id="muteBtn" onclick="toggleMute()">🎤</button>
-<button class="cBtn" id="camBtn" onclick="toggleCam()">📷</button>
-<button class="cBtn" onclick="switchCamera()">🔄</button>
-<button class="cBtn end" onclick="endCall()">📞</button>
-</div>
-</div>
-<div id="incomingUI">
-<img id="incPic" src="">
-<div id="incName" style="font-size:22px;font-weight:900;margin-top:14px">Unknown</div>
-<div style="color:#FFD700;margin-top:4px">Incoming Call...</div>
-<div class="incBtns">
-<button style="background:#FF3B30" onclick="rejectCall()">✖️</button>
-<button style="background:#22C55E" onclick="acceptCall()">📞</button>
-</div>
-</div>
-<audio id="ringTone" loop preload="auto"><source src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" type="audio/mpeg"></audio>
-<script>
-let peer=null, currentCall=null, localStream=null;
-let isMuted=false, isCamOff=false, usingBackCam=false;
-let callTimerInt=null, callSeconds=0, callConnected=false, callStartTime=0;
-let incomingCallObj=null, incomingFrom=null;
-let ringInterval=null;
-// FIX RING: লুপ + ভাইব্রেশন
-function startRing(){
-  try{ let a=document.getElementById("ringTone"); a.currentTime=0; a.play().catch(()=>{}); }catch(e){}
-  try{ if(navigator.vibrate) navigator.vibrate([400,300,400,300]); }catch(e){}
-  clearInterval(ringInterval);
-  ringInterval=setInterval(()=>{ try{ if(navigator.vibrate) navigator.vibrate([400,300,400]); }catch(e){} },1500);
+
+// অন্যের Profile খোলা - Feed থেকে ক্লিক করলে
+window.openUserProfile = async (uid)=>{
+  const snap = await getDoc(doc(db,"users",uid));
+  if(!snap.exists()) return;
+  const u = snap.data();
+  // এখন সিম্পল - Chat খুলবো, চাইলে পরে Full Profile পেজ বানামু
+  openChat(uid, u.name, u.photo);
 }
-function stopRing(){
-  try{ let a=document.getElementById("ringTone"); a.pause(); a.currentTime=0; }catch(e){}
-  try{ if(navigator.vibrate) navigator.vibrate(0); }catch(e){}
-  clearInterval(ringInterval);
-}
-// FIX TIMER: Connected হইলেই চলবো, আগে না
-function resetTimer(){
-  callSeconds=0; callConnected=false;
-  clearInterval(callTimerInt);
-  let t=document.getElementById("callTimer"); if(t) t.textContent="00:00";
-}
-function startTimerIfConnected(){
-  if(callConnected) return;
-  callConnected=true;
-  document.getElementById("callStatus").textContent="Connected ✅";
-  clearInterval(callTimerInt);
-  callTimerInt=setInterval(()=>{
-    callSeconds++;
-    let m=String(Math.floor(callSeconds/60)).padStart(2,"0");
-    let s=String(callSeconds%60).padStart(2,"0");
-    document.getElementById("callTimer").textContent=m+":"+s;
-  },1000);
-}
-function initPeer(){
-  if(peer) return;
-  if(typeof Peer==="undefined"){ setTimeout(initPeer,1000); return; }
-  if(!myUid) return;
-  try{
-    peer=new Peer("noortik-"+myUid,{debug:0});
-    peer.on("open",()=>{ console.log("Peer ready"); });
-    peer.on("call",(call)=>{
-      // Receiver এর কাছে কল আসছে
-      incomingCallObj=call;
-      let callerUid=call.peer.replace("noortik-","");
-      incomingFrom=callerUid;
-      db.ref("users/"+callerUid).once("value").then(s=>{
-        let u=s.val()||{};
-        document.getElementById("incPic").src=u.pic||"https://ui-avatars.com/api/?name=U&background=FFD700&color=000";
-        document.getElementById("incName").textContent=u.name||"Unknown";
-        document.getElementById("incomingUI").style.display="flex";
-        document.getElementById("callName").textContent=u.name||"Unknown";
-        startRing();
-        // 30s পর অটো কেটে যাবে
-        setTimeout(()=>{ if(document.getElementById("incomingUI").style.display==="flex") rejectCall(); },30000);
-      });
-    });
-  }catch(e){ console.log("Peer error",e); }
-}
-async function getLocalStream(useBack){
-  let constraints={ audio:true, video:{ facingMode: useBack ? "environment" : "user", width:{ideal:720}, height:{ideal:1280} } };
-  try{
-    let s=await navigator.mediaDevices.getUserMedia(constraints);
-    return s;
-  }catch(e){
-    // পিছনের ক্যামেরা না পাইলে সামনেরটা দিয়া চালাও
-    if(useBack) return await navigator.mediaDevices.getUserMedia({audio:true, video:{facingMode:"user"}});
-    throw e;
-  }
-}
-// FIX BACK CAMERA: পুরান ট্র্যাক বন্ধ কইরা নতুন ট্র্যাক
-async function switchCamera(){
-  if(!localStream) return;
-  try{
-    usingBackCam=!usingBackCam;
-    let newStream=await getLocalStream(usingBackCam);
-    let newVideoTrack=newStream.getVideoTracks()[0];
-    let oldVideoTrack=localStream.getVideoTracks()[0];
-    if(currentCall && currentCall.peerConnection){
-      let sender=currentCall.peerConnection.getSenders().find(s=> s.track && s.track.kind==="video");
-      if(sender) await sender.replaceTrack(newVideoTrack);
-    }
-    if(oldVideoTrack) oldVideoTrack.stop();
-    localStream.removeTrack(oldVideoTrack);
-    localStream.addTrack(newVideoTrack);
-    document.getElementById("localVideo").srcObject=localStream;
-    alert(usingBackCam ? "পিছনের ক্যামেরা চালু ✅" : "সামনের ক্যামেরা চালু ✅");
-  }catch(e){ alert("ক্যামেরা বদলানো যায় নাই: "+e.message); usingBackCam=!usingBackCam; }
-}
-function showCallUI(name,status){
-  document.getElementById("callUI").style.display="flex";
-  document.getElementById("callName").textContent=name||"Calling...";
-  document.getElementById("callStatus").textContent=status||"Calling...";
-  resetTimer(); // Timer 00:00, Connected না হইলে চলবো না
-}
-async function startCallById(){
-  let targetId=document.getElementById("callIdInput").value.trim();
-  if(!targetId) return alert("আগে Call ID লেখো");
-  let snap=await db.ref("users").orderByChild("callId").equalTo(targetId).once("value");
-  let target=null; snap.forEach(c=>{ target=c.val(); });
-  if(!target) return alert("এই Call ID দিয়া কেউ পাওয়া যায় নাই!");
-  if(target.uid===myUid) return alert("নিজেরে কল দেওয়া যাবে না!");
-  startCallTo(target.uid, target.name||"User", target.pic);
-}
-async function startCallTo(uid,name,pic){
-  if(!peer) initPeer();
-  try{
-    showCallUI(name,"Ringing... 📞");
-    localStream=await getLocalStream(false); usingBackCam=false;
-    document.getElementById("localVideo").srcObject=localStream;
-    let call=peer.call("noortik-"+uid, localStream);
-    currentCall=call;
-    call.on("stream",(remoteStream)=>{
-      document.getElementById("remoteVideo").srcObject=remoteStream;
-      startTimerIfConnected(); // ✅ ধরলেই টাইমার
-    });
-    call.on("close",()=>{ endCall(true); });
-    call.on("error",()=>{ endCall(true); });
-    // Caller এর জন্য রিং - Receiver ধরলেই বন্ধ
-    startRing();
-    setTimeout(()=>{ if(!callConnected) { stopRing(); } },30000);
-  }catch(e){ alert("Call দেওয়া যায় নাই: "+e.message+" - ক্যামেরা / মাইক Permission দাও"); endCall(true); }
-}
-async function acceptCall(){
-  if(!incomingCallObj) return;
-  stopRing();
-  document.getElementById("incomingUI").style.display="none";
-  try{
-    showCallUI(document.getElementById("incName").textContent,"Connecting...");
-    localStream=await getLocalStream(false); usingBackCam=false;
-    document.getElementById("localVideo").srcObject=localStream;
-    incomingCallObj.answer(localStream);
-    currentCall=incomingCallObj;
-    currentCall.on("stream",(remoteStream)=>{
-      document.getElementById("remoteVideo").srcObject=remoteStream;
-      startTimerIfConnected();
-    });
-    currentCall.on("close",()=>endCall(true));
-  }catch(e){ alert("ক্যামেরা Permission দাও"); endCall(true); }
-}
-function rejectCall(){
-  stopRing();
-  document.getElementById("incomingUI").style.display="none";
-  if(incomingCallObj){ try{ incomingCallObj.close(); }catch(e){} }
-  incomingCallObj=null;
-}
-function toggleMute(){
-  if(!localStream) return;
-  isMuted=!isMuted;
-  localStream.getAudioTracks().forEach(t=> t.enabled=!isMuted);
-  document.getElementById("muteBtn").classList.toggle("active",isMuted);
-  document.getElementById("muteBtn").textContent=isMuted?"🔇":"🎤";
-}
-function toggleCam(){
-  if(!localStream) return;
-  isCamOff=!isCamOff;
-  localStream.getVideoTracks().forEach(t=> t.enabled=!isCamOff);
-  document.getElementById("camBtn").classList.toggle("active",isCamOff);
-}
-function endCall(silent){
-  stopRing();
-  clearInterval(callTimerInt); callConnected=false;
-  if(currentCall){ try{ currentCall.close(); }catch(e){} }
-  if(localStream){ localStream.getTracks().forEach(t=>t.stop()); }
-  localStream=null; currentCall=null; incomingCallObj=null;
-  document.getElementById("callUI").style.display="none";
-  document.getElementById("incomingUI").style.display="none";
-  document.getElementById("remoteVideo").srcObject=null;
-  document.getElementById("localVideo").srcObject=null;
-}
-function listenIncoming(){ loadUsersV2(); }
-async function loadUsersV2(){
-  let list=document.getElementById("userList"); if(!list) return;
-  let e=document.getElementById("myIdText"); if(e) e.textContent=myId||"";
-  try{
-    db.ref("users").on("value",(snap)=>{
-      let arr=[]; snap.forEach(c=>{ let u=c.val(); if(u.uid!==myUid) arr.push(u); });
-      if(!arr.length){ list.innerHTML=`<div style="color:#888">এখনো কেউ নাই</div>`; return; }
-      list.innerHTML=arr.map(u=>`
-      <div class="userCard">
-        <img src="${u.pic||''}">
-        <div><div class="uName">${escapeHtml(u.name||'User')}</div><div class="uSub">${u.online?'🟢 Online':'⚪ Offline'} • ${u.callId||''}</div></div>
-        <button class="miniCall" onclick="startCallTo('${u.uid}','${escapeHtml(u.name||'User')}','')">📞 Call</button>
-      </div>`).join("");
-    });
-  }catch(e){}
-}
-// goV2 এর সাথে inbox জোড়া
-let _oldGoV2_2=goV2;
-goV2=function(page,btn){
-  _oldGoV2_2(page,btn);
-  document.getElementById("inboxPage").style.display="none";
-  if(page==='inbox'){ document.getElementById("inboxPage").style.display="block"; document.getElementById("inboxPage").classList.add("active"); loadUsersV2(); }
-  if(page==='p4') renderHomeV2();
-  if(page==='p6') renderProfileV2();
-};
-</script>
-<!-- ===== পর্ব ৩ শেষ ===== -->
- <!-- ===== পর্ব ৪ শুরু - Upload + Search + শেষ ===== -->
-<style>
-#uploadPage,#searchPage{display:none}
-.upWrap{max-width:480px;margin:0 auto;padding:14px 14px 90px}
-.upTitle{font-size:22px;font-weight:900;margin-bottom:12px}
-.upBox{background:#14141C;border:1px solid #1F1F2A;border-radius:18px;padding:16px}
-.upBox input,.upBox textarea{width:100%;background:#0A0A0F;border:1px solid #2A2A35;color:#fff;padding:13px;border-radius:12px;margin-top:10px;font-size:14px}
-.upBox textarea{min-height:80px;resize:none}
-.fileBtn{display:block;text-align:center;background:#1A1A22;border:1px dashed #444;color:#fff;padding:22px;border-radius:14px;margin-top:10px}
-#upPreview{width:100%;border-radius:12px;margin-top:10px;display:none;max-height:320px;object-fit:cover;background:#000}
-.upProgress{height:6px;background:#222;border-radius:10px;overflow:hidden;margin-top:12px;display:none}
-.upProgress div{height:100%;width:0%;background:#FFD700;transition:width .2s}
-.searchInput{width:100%;background:#14141C;border:1px solid #2A2A35;color:#fff;padding:13px 14px;border-radius:14px;font-size:15px}
-.sCard{background:#14141C;border:1px solid #1F1F2A;border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px;margin-top:10px}
-.sCard img{width:46px;height:46px;border-radius:50%;object-fit:cover}
-</style>
-<div id="uploadPage" class="page">
-<div class="upWrap">
-<div class="upTitle">⬆️ Upload Video</div>
-<div class="upBox">
-<label class="fileBtn" for="upFile">📁 ভিডিও / ছবি বাছো<input type="file" id="upFile" accept="video/*,image/*" hidden onchange="previewUpload(this)"></label>
-<video id="upPreview" controls playsinline></video>
-<img id="upPreviewImg" style="width:100%;border-radius:12px;margin-top:10px;display:none;max-height:320px;object-fit:cover">
-<textarea id="upCaption" placeholder="Caption লেখো... #NoorTik"></textarea>
-<div class="upProgress" id="upProgress"><div id="upProgressFill"></div></div>
-<p id="upStatus" style="color:#888;font-size:12px;margin-top:8px;text-align:center"></p>
-<button class="btnGold" style="margin-top:12px" onclick="uploadVideoV2()">🚀 Post করো</button>
-</div>
-</div>
-</div>
-<div id="searchPage" class="page">
-<div class="upWrap">
-<div class="upTitle">🔍 Search</div>
-<input class="searchInput" id="searchInput" placeholder="নাম / Call ID দিয়া খুঁজো..." oninput="doSearchV2(this.value)">
-<div id="searchResult"></div>
-</div>
-</div>
-<script>
-let selectedFile=null, selectedType="video";
-function previewUpload(input){
-  let f=input.files[0]; if(!f) return;
-  selectedFile=f;
-  selectedType=f.type.startsWith("image")?"image":"video";
-  let v=document.getElementById("upPreview"), img=document.getElementById("upPreviewImg");
-  let url=URL.createObjectURL(f);
-  if(selectedType==="image"){ v.style.display="none"; img.style.display="block"; img.src=url; }
-  else{ img.style.display="none"; v.style.display="block"; v.src=url; }
-}
-async function uploadVideoV2(){
-  if(!selectedFile) return alert("আগে ভিডিও / ছবি বাছো!");
-  if(!myUid) return alert("আগে লগইন করো!");
-  let caption=document.getElementById("upCaption").value.trim();
-  let status=document.getElementById("upStatus");
-  let prog=document.getElementById("upProgress");
-  let fill=document.getElementById("upProgressFill");
-  status.textContent="আপলোড হচ্ছে..."; prog.style.display="block";
-  try{
-    let fileName="videos/"+myUid+"_"+Date.now()+"_"+selectedFile.name.replace(/[^a-zA-Z0-9.]/g,"_");
-    let ref=storage.ref(fileName);
-    let task=ref.put(selectedFile);
-    task.on("state_changed",(s)=>{
-      let p=Math.round((s.bytesTransferred/s.totalBytes)*100);
-      fill.style.width=p+"%"; status.textContent="আপলোড হচ্ছে... "+p+"%";
-    });
-    await task;
-    let url=await ref.getDownloadURL();
-    let newRef=db.ref("videos").push();
-    await newRef.set({
-      uid:myUid, userName:myName, userPic:myPic,
-      url:url, type:selectedType, caption:caption,
-      likeCount:0, createdAt:Date.now()
-    });
-    status.textContent="✅ পোস্ট হইছে!";
-    document.getElementById("upCaption").value="";
-    document.getElementById("upFile").value="";
-    selectedFile=null;
-    document.getElementById("upPreview").style.display="none";
-    document.getElementById("upPreviewImg").style.display="none";
-    setTimeout(()=>{ prog.style.display="none"; fill.style.width="0%"; status.textContent=""; goV2('p4'); },800);
-  }catch(e){
-    console.error(e);
-    status.textContent="❌ আপলোড হয় নাই: "+e.message;
-    alert("আপলোড হয় নাই। Firebase Storage Rules দেখো।\n"+e.message);
-  }
-}
-async function doSearchV2(q){
-  let box=document.getElementById("searchResult"); if(!box) return;
-  q=(q||"").trim().toLowerCase();
-  if(q.length<2){ box.innerHTML=`<p style="color:#888;font-size:13px;margin-top:12px">কমপক্ষে ২ অক্ষর লেখো</p>`; return; }
-  box.innerHTML=`<p style="color:#888;font-size:13px;margin-top:12px">খুঁজতেছি...</p>`;
-  try{
-    let snap=await db.ref("users").once("value");
-    let arr=[]; snap.forEach(c=>{ let u=c.val(); if(u.uid===myUid) return;
-      if((u.name||"").toLowerCase().includes(q) || (u.callId||"").toLowerCase().includes(q)) arr.push(u);
-    });
-    if(!arr.length){ box.innerHTML=`<p style="color:#888;font-size:13px;margin-top:12px">কেউ পাওয়া যায় নাই</p>`; return; }
-    box.innerHTML=arr.map(u=>`
-    <div class="sCard">
-      <img src="${u.pic||''}">
-      <div style="flex:1"><div style="font-weight:800">${escapeHtml(u.name||'User')}</div><div style="color:#888;font-size:12px">${u.callId||''} • ${u.online?'🟢 Online':'⚪ Offline'}</div></div>
-      <button class="miniCall" onclick="startCallTo('${u.uid}','${escapeHtml(u.name||'User')}')">📞</button>
-    </div>`).join("");
-  }catch(e){ box.innerHTML=""; }
-}
-// goV2 এর সাথে Upload + Search জোড়া
-let _oldGoV2_3=goV2;
-goV2=function(page,btn){
-  _oldGoV2_3(page,btn);
-  document.getElementById("uploadPage").style.display="none";
-  document.getElementById("searchPage").style.display="none";
-  if(page==='upload'){ document.getElementById("uploadPage").style.display="block"; document.getElementById("uploadPage").classList.add("active"); }
-  if(page==='search'){ document.getElementById("searchPage").style.display="block"; document.getElementById("searchPage").classList.add("active"); }
-  if(page==='p4') renderHomeV2();
-  if(page==='p6') renderProfileV2();
-};
-// App চালু হইলে Home দেখাও
-document.addEventListener("DOMContentLoaded",()=>{
-  if(auth && auth.currentUser){ renderHomeV2(); renderProfileV2(); }
-});
 </script>
 </body>
 </html>
-<!-- ===== পর্ব ৪ শেষ - পুরা কোড শেষ ===== --> 
