@@ -1053,5 +1053,111 @@ if(window.db) db.ref('videos').on('value', loadTikTok);
 },1500);
 });
 </script>
+  <style>
+*{ margin:0; padding:0; box-sizing:border-box; font-family:Arial; }
+#dreamFeed{ width:100%; height:100vh; overflow-y:scroll; scroll-snap-type:y mandatory; background:#000; scrollbar-width:none; }
+#dreamFeed::-webkit-scrollbar{ display:none; }
+.dreamCard{ width:100%; height:100vh; scroll-snap-align:start; position:relative; overflow:hidden; background:#000; }
+.dreamCard video{ width:100%; height:100%; object-fit:cover; }
+/* উপরের বার */
+.dTop{ position:absolute; top:0; left:0; width:100%; display:flex; align-items:center; justify-content:space-between; padding:12px 10px; z-index:20; background:linear-gradient(to bottom, rgba(0,0,0,0.6), transparent); }
+.dLogo{ font-size:34px; font-weight:900; color:#A855F7; text-shadow:2px 2px 0 #EC4899; }
+.dTopMid{ display:flex; gap:14px; align-items:center; }
+.dTopMid span{ color:#fff; font-size:14px; font-weight:600; }
+.dTopMid .active{ background:#7C3AED; padding:6px 14px; border-radius:20px; border:1px solid #A855F7; box-shadow:0 0 12px #7C3AED; }
+.dBell{ position:relative; font-size:22px; color:#fff; }
+.dBell b{ position:absolute; top:-8px; right:-8px; background:#E11D48; font-size:10px; width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+/* Trending */
+.dTrend{ position:absolute; top:62px; left:12px; z-index:20; background:rgba(0,0,0,0.45); color:#fff; padding:7px 14px; border-radius:20px; font-size:13px; border:1px solid rgba(255,255,255,0.2); }
+/* ডানের বাটন */
+.dRight{ position:absolute; right:10px; bottom:120px; z-index:20; display:flex; flex-direction:column; align-items:center; gap:16px; color:#fff; text-align:center; }
+.dAvatar{ width:58px; height:58px; border-radius:50%; border:3px solid #EC4899; box-shadow:0 0 12px #A855F7; overflow:hidden; position:relative; }
+.dAvatar img{ width:100%; height:100%; object-fit:cover; }
+.dPlus{ position:absolute; bottom:-8px; left:50%; transform:translateX(-50%); background:#EC4899; width:20px; height:20px; border-radius:50%; font-size:16px; line-height:20px; border:2px solid #fff; }
+.dIcon{ font-size:32px; line-height:1; }
+.dCount{ font-size:12px; font-weight:bold; margin-top:2px; }
+.dGiftBtn{ background:#7C3AED; padding:6px 10px; border-radius:16px; font-size:12px; font-weight:bold; box-shadow:0 0 10px #7C3AED; }
+/* নিচের ইনফো */
+.dBottom{ position:absolute; left:12px; right:80px; bottom:105px; z-index:20; color:#fff; }
+.dUserRow{ display:flex; align-items:center; gap:8px; }
+.dUserLogo{ width:38px; height:38px; border-radius:50%; background:#1E1B4B; border:2px solid #A855F7; display:flex; align-items:center; justify-content:center; font-size:18px; }
+.dFollow{ border:1px solid #fff; padding:4px 14px; border-radius:20px; font-size:13px; }
+.dCaption{ margin-top:10px; font-size:17px; line-height:1.4; font-weight:600; }
+.dTags{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+.dTags span{ background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.25); padding:5px 12px; border-radius:20px; font-size:12px; }
+.dMusic{ margin-top:10px; background:rgba(0,0,0,0.5); display:inline-block; padding:6px 12px; border-radius:20px; font-size:13px; border:1px solid rgba(255,255,255,0.2); }
+/* নিচের মেনু */
+.dNav{ position:fixed; bottom:0; left:0; width:100%; height:72px; background:#000; display:flex; justify-content:space-around; align-items:center; z-index:100; border-top:2px solid #7C3AED; border-top-left-radius:20px; border-top-right-radius:20px; }
+.dNav div{ color:#fff; text-align:center; font-size:12px; }
+.dNav .nIcon{ font-size:26px; }
+.dCenter{ width:56px; height:56px; border-radius:50%; background:radial-gradient(circle, #EC4899, #7C3AED, #2563EB); display:flex; align-items:center; justify-content:center; font-size:32px; border:3px solid #000; box-shadow:0 0 15px #7C3AED; margin-top:-22px; }
+.dInboxBadge{ position:absolute; top:6px; right:18%; background:#E11D48; width:18px; height:18px; border-radius:50%; font-size:10px; display:flex; align-items:center; justify-content:center; }
+</style>
+
+<div id="dreamFeed"></div>
+<div class="dNav">
+<div><div class="nIcon" style="color:#F472B6">🏠</div>Home</div>
+<div><div class="nIcon">⭐</div>Discover</div>
+<div class="dCenter">+</div>
+<div style="position:relative"><div class="nIcon">✉️</div>Inbox<span class="dInboxBadge">8</span></div>
+<div><div class="nIcon">👤</div>Profile</div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", ()=>{
+setTimeout(async()=>{
+if(window.firebase && !window.db){ try{ window.db=firebase.database(); }catch(e){} }
+let feed=document.getElementById("dreamFeed");
+let cb=document.getElementById("checkVideoBtn"); if(cb) cb.style.display="none";
+let old=document.getElementById("tiktokFeed"); if(old) old.style.display="none";
+let old2=document.getElementById("realFeed"); if(old2) old2.style.display="none";
+let soundUnlocked=false;
+document.addEventListener("click", ()=>{ soundUnlocked=true; let v=document.querySelector(".dreamCard.active video"); if(v){ v.muted=false; v.volume=1; v.play(); } });
+
+async function load(){
+if(!window.db) return;
+let snap=await db.ref('videos').once('value');
+let data=snap.val(); if(!data) return;
+let videos=Object.values(data).sort((a,b)=>b.time-a.time);
+feed.innerHTML="";
+videos.forEach(v=>{
+let url=v.videoUrl||v.video||""; if(!url) return;
+let card=document.createElement("div"); card.className="dreamCard";
+card.innerHTML=`
+<video src="${url}" loop playsinline muted preload="auto"></video>
+<div class="dTop"><div class="dLogo">▶</div><div class="dTopMid"><span class="active">🏠 Home</span><span>🧭 Explore</span><span>👥 Following</span><span style="font-size:20px">🔍</span></div><div class="dBell">🔔<b>12</b></div></div>
+<div class="dTrend">🔥 Trending Now &gt;</div>
+<div class="dRight">
+<div style="position:relative"><div class="dAvatar"><img src="${v.photo||'https://i.pravatar.cc/100'}"></div><div class="dPlus">+</div></div>
+<div><div class="dIcon">❤️</div><div class="dCount">98.7K</div></div>
+<div><div class="dIcon">💬</div><div class="dCount">6.2K</div></div>
+<div><div class="dIcon">↗️</div><div class="dCount">21.4K</div></div>
+<div><div class="dIcon">🎁</div><div class="dGiftBtn">Send Gift</div></div>
+</div>
+<div class="dBottom">
+<div class="dUserRow"><div class="dUserLogo">▶</div><b>${v.name||"Dreamer_Official"}</b><span style="color:#38BDF8">✔️</span><span class="dFollow">Follow</span></div>
+<div class="dCaption">${v.caption||"জীবনটা আসলেই সুন্দর,<br>যদি পাশে থাকে ভালো মানুষ...❤️"}</div>
+<div class="dTags"><span>#Life</span><span>#Nature</span><span>#Bangladesh</span><span>#Dream</span></div>
+<div class="dMusic">🎵 Original Sound - ${v.name||"Dreamer_Official"}</div>
+</div>`;
+feed.appendChild(card);
+});
+let obs=new IntersectionObserver((es)=>{
+es.forEach(en=>{
+let video=en.target.querySelector("video");
+if(en.isIntersecting && en.intersectionRatio>0.6){
+en.target.classList.add("active");
+document.querySelectorAll(".dreamCard video").forEach(o=>{ if(o!==video){ o.pause(); o.muted=true; } });
+video.muted=!soundUnlocked; if(soundUnlocked){ video.muted=false; video.volume=1; } video.play().catch(()=>{});
+}else{ en.target.classList.remove("active"); video.pause(); video.muted=true; }
+});
+},{threshold:[0.6]});
+document.querySelectorAll(".dreamCard").forEach(c=>obs.observe(c));
+}
+load();
+if(window.db) db.ref('videos').on('value', load);
+},1200);
+});
+</script>
 </body>
 </html>
