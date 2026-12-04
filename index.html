@@ -1319,5 +1319,42 @@ makeProfessional();
 },1200);
 });
 </script>
+  <script>
+// Home চাপ দিলে Login Page আসবো
+document.addEventListener('DOMContentLoaded', function(){
+  var all = document.querySelectorAll('div,button,span,a');
+  all.forEach(function(el){
+    if(el.innerText && el.innerText.trim() === 'Home'){
+      el.style.cursor = 'pointer';
+      el.onclick = function(){
+        var login = document.getElementById('loginPage');
+        if(login){
+          login.style.display = 'block';
+        } else {
+          // Login Page না থাকলে নতুন কইরা বানাইয়া দেখাইবো
+          var div = document.createElement('div');
+          div.id = 'loginPage';
+          div.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(to bottom,#a100ff 0%,#a100ff 30%,white 30%,white 100%);z-index:9999;text-align:center;padding-top:40px;';
+          div.innerHTML = `
+            <div style="color:white;font-size:45px;font-weight:bold;">Noor</div>
+            <div style="color:white;margin-bottom:20px;">Your Digital Identity</div>
+            <div style="background:white;margin:20px;padding:25px;border-radius:25px;box-shadow:0 5px 20px rgba(0,0,0,0.2);">
+              <h2 style="color:#3b007a;">Welcome Back</h2>
+              <p>Log in to continue to Noor</p>
+              <input type="text" placeholder="Enter your email" style="width:90%;padding:15px;border-radius:30px;border:1px solid #ddd;margin:10px 0;">
+              <input type="password" placeholder="Enter your password" style="width:90%;padding:15px;border-radius:30px;border:1px solid #ddd;margin:10px 0;">
+              <button onclick="document.getElementById('loginPage').style.display='none'" style="width:90%;padding:15px;border:none;border-radius:30px;background:linear-gradient(to right,#a100ff,#3b007a);color:white;font-size:18px;font-weight:bold;">Log In</button>
+            </div>
+          `;
+          document.body.appendChild(div);
+        }
+        // নিচের হোম ফিড লুকাইয়া দিবো
+        var feed = document.getElementById('homeFeed');
+        if(feed) feed.style.display = 'none';
+      };
+    }
+  });
+});
+  </script>
 </body>
 </html>
